@@ -1,0 +1,14 @@
+# Internal & test files excluded from Vercel deployment
+error_screenshot.png
+real_test.png
+test_image.png
+*.py
+*.md
+*.log
+*.txt
+!ads.txt
+!robots.txt
+tests/
+reports/
+scratch/
+.git/

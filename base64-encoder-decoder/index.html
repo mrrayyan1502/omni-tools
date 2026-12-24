@@ -225,7 +225,7 @@
 <span>JSON to CSV</span>
 </a>
 <div class="nav-label">Resources</div>
-<a class="nav-item" href="/guides/" id="nav-blog">
+<a class="nav-item" href="/blog/" id="nav-blog">
 <i data-lucide="book-open"></i>
 <span>Engineering Guides</span>
 </a>
@@ -335,269 +335,21 @@
 </div>
 </div>
 <!-- SEO Guide / FAQs -->
-<article class="seo-guide-section glass-card mt-4" style="padding: 1.75rem; margin-top: 2rem;">
-<h2>Practical Engineering Guide to Base64 Encoding &amp; Binary Serialization</h2>
-<p>Base64 is a binary-to-text encoding algorithm designed to serialize raw 8-bit binary octets into a limited radix-64 subset of human-readable US-ASCII characters. Formalized under the Internet Engineering Task Force (IETF) specification <strong>RFC 4648</strong> (and historically documented in RFC 1421 and RFC 2045 for MIME), Base64 serves as the universal transport bridge across text-exclusive network protocols. Communication layers such as SMTP email, JSON-based REST APIs, XML feeds, HTTP basic access authentication, and CSS stylesheets were architected to safely handle 7-bit printable ASCII characters. Passing raw unencoded binary bytes through these channels causes transmission errors, control-character truncation (such as null bytes <code>0x00</code> or carriage returns <code>0x0D</code>), and data corruption caused by gateway character-set transcoding. Base64 mathematically guarantees that any binary asset—whether a PNG image, compiled WebAssembly module, compressed ZIP archive, or cryptographic signature—survives text-only pipelines intact.</p>
-
-<!-- Developer Monetization Callout Box -->
-<div class="developer-callout-box" style="margin: 1.5rem 0; padding: 1.25rem 1.5rem; background: linear-gradient(135deg, rgba(0, 242, 254, 0.05), rgba(79, 172, 254, 0.08)); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 10px;">
-  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-    <div>
-      <span style="display: inline-block; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: rgba(0, 242, 254, 0.2); color: #00f2fe; border-radius: 4px; margin-bottom: 0.4rem;">Recommended Developer Stack</span>
-      <h4 style="color: #fff; font-size: 1.05rem; margin: 0;">Optimizing Asset Delivery &amp; High-Frequency Binary APIs</h4>
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">When handling Base64 payloads exceeding 50KB in production, consider streaming binary buffers directly via S3-compatible edge storage or Redis binary strings to avoid 33% JSON payload bloat.</p>
-    </div>
-    <a href="/image-compressor/" class="btn btn-outline btn-sm" style="border-color: #00f2fe; color: #00f2fe; white-space: nowrap;">Explore Image Compressor</a>
-  </div>
-</div>
-
-<h3 style="margin-top: 1.75rem; font-size: 1.2rem; color: #fff;">1. The Mathematical Mechanics &amp; Bit-Shift Formula of Base64 Transformation</h3>
-<p>Modern computing architectures represent digital data in 8-bit bytes (octets), yielding 256 possible byte values (from <code>0x00</code> to <code>0xFF</code>). The Base64 system selects a 64-character alphabet, because 64 is the largest power of two (2<sup>6</sup> = 64) that cleanly maps into unreserved printable ASCII characters without clashing with protocol control codes. Consequently, each Base64 digit encapsulates exactly 6 bits of binary information.</p>
-<p>To convert an 8-bit byte stream into a 6-bit Base64 stream, the algorithm concatenates three consecutive 8-bit bytes to form a single 24-bit binary block. This 24-bit block is then sliced into four separate 6-bit numbers:</p>
-<div style="background: rgba(0, 0, 0, 0.4); padding: 1rem 1.25rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); font-family: monospace; font-size: 0.88rem; color: #00f2fe; line-height: 1.6; margin: 1rem 0;">
-  Input Bytes (3 × 8 bits = 24 bits): [ Byte 1: b7 b6 b5 b4 b3 b2 b1 b0 ] [ Byte 2: b7 b6 b5 b4 b3 b2 b1 b0 ] [ Byte 3: b7 b6 b5 b4 b3 b2 b1 b0 ]<br/>
-  Combined 24-bit Word Formula: <code>W = (Byte1 &lt;&lt; 16) | (Byte2 &lt;&lt; 8) | Byte3</code><br/><br/>
-  Partitioned 6-bit Indices (4 × 6 bits = 24 bits):<br/>
-  • Index 0: <code>(W &gt;&gt; 18) &amp; 0x3F</code><br/>
-  • Index 1: <code>(W &gt;&gt; 12) &amp; 0x3F</code><br/>
-  • Index 2: <code>(W &gt;&gt; 6) &amp; 0x3F</code><br/>
-  • Index 3: <code>W &amp; 0x3F</code>
-</div>
-<p>Each resulting 6-bit integer (ranging from 0 to 63) serves as a numeric index into the standardized RFC 4648 Base64 character lookup table.</p>
-
-<h3 style="margin-top: 1.75rem; font-size: 1.2rem; color: #fff;">2. RFC 4648 Base64 Character Index &amp; Binary Mapping Reference Table</h3>
-<p>The following technical reference table outlines the standard Base64 character mapping schema, including binary bit patterns, character representations, and special delimiter roles across protocol implementations:</p>
-
-<div style="overflow-x: auto; margin: 1.25rem 0;">
-  <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;">
-    <thead>
-      <tr style="background: rgba(255,255,255,0.06); color: #fff; border-bottom: 2px solid rgba(0,242,254,0.3);">
-        <th style="padding: 10px 14px;">Index (Decimal)</th>
-        <th style="padding: 10px 14px;">6-Bit Binary</th>
-        <th style="padding: 10px 14px;">Standard Character (RFC 4648)</th>
-        <th style="padding: 10px 14px;">URL-Safe Variant (Base64URL)</th>
-        <th style="padding: 10px 14px;">Character Category / Function</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px;">0 – 25</td>
-        <td style="padding: 9px 14px;"><code>000000</code> – <code>011001</code></td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #38ef7d;">A – Z</td>
-        <td style="padding: 9px 14px; color: #38ef7d;">A – Z</td>
-        <td style="padding: 9px 14px;">Uppercase Latin Alphabet (ASCII 65–90)</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px;">26 – 51</td>
-        <td style="padding: 9px 14px;"><code>011010</code> – <code>110011</code></td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #38ef7d;">a – z</td>
-        <td style="padding: 9px 14px; color: #38ef7d;">a – z</td>
-        <td style="padding: 9px 14px;">Lowercase Latin Alphabet (ASCII 97–122)</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px;">52 – 61</td>
-        <td style="padding: 9px 14px;"><code>110100</code> – <code>111101</code></td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #00f2fe;">0 – 9</td>
-        <td style="padding: 9px 14px; color: #00f2fe;">0 – 9</td>
-        <td style="padding: 9px 14px;">Decimal Digits (ASCII 48–57)</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px;">62</td>
-        <td style="padding: 9px 14px;"><code>111110</code></td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #f12711;">+ (Plus)</td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #f5af19;">- (Hyphen / Minus)</td>
-        <td style="padding: 9px 14px;">Special Character 62 (URL-Safe Substitute)</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px;">63</td>
-        <td style="padding: 9px 14px;"><code>111111</code></td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #f12711;">/ (Slash)</td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #f5af19;">_ (Underscore)</td>
-        <td style="padding: 9px 14px;">Special Character 63 (URL-Safe Substitute)</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px;">Padding (1 byte remainder)</td>
-        <td style="padding: 9px 14px;"><code>b7-b2 | b1-b0 0000</code></td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #eab308;">== (Double Equals)</td>
-        <td style="padding: 9px 14px; color: #94a3b8;">Omitted or <code>==</code></td>
-        <td style="padding: 9px 14px;">Appended when input length mod 3 equals 1</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px;">Padding (2 bytes remainder)</td>
-        <td style="padding: 9px 14px;"><code>... | b3-b0 00</code></td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #eab308;">= (Single Equals)</td>
-        <td style="padding: 9px 14px; color: #94a3b8;">Omitted or <code>=</code></td>
-        <td style="padding: 9px 14px;">Appended when input length mod 3 equals 2</td>
-      </tr>
-      <tr>
-        <td style="padding: 9px 14px;">Size Multiplier Ratio</td>
-        <td style="padding: 9px 14px;">3 bytes → 4 chars</td>
-        <td style="padding: 9px 14px; font-weight: bold; color: #3b82f6;">+33.33% Overhead</td>
-        <td style="padding: 9px 14px; color: #3b82f6;">+33.33% Overhead</td>
-        <td style="padding: 9px 14px;">Theoretical expansion ratio: <code>ceil(n / 3) * 4</code></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h3 style="margin-top: 1.75rem; font-size: 1.2rem; color: #fff;">3. Real-World Developer Production Scenarios</h3>
-<p>Base64 is foundational across modern full-stack web engineering. Below are two architectural production use cases where Base64 serialization is essential:</p>
-
-<div style="margin: 1.25rem 0; padding: 1.25rem; background: rgba(255,255,255,0.02); border-left: 4px solid #00f2fe; border-radius: 0 8px 8px 0;">
-  <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.5rem;">Scenario A: Eliminating HTTP Round-Trips via Data URIs in Single-Page Applications</h4>
-  <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; color: #cbd5e1;">
-    When building latency-critical landing pages or mobile web apps, requesting 20 small UI icons generates 20 separate HTTP/2 multiplexed streams or TLS handshakes. By converting tiny SVG or WebP icons into Base64 Data URIs (e.g., <code>background-image: url('data:image/svg+xml;base64,PHN2Zy...')</code>), web developers embed graphics directly into the critical-path CSS bundle. The browser renders icons synchronously on the first layout paint without network latency, preventing layout shifts (CLS) and flashing empty states.
-  </p>
-</div>
-
-<div style="margin: 1.25rem 0; padding: 1.25rem; background: rgba(255,255,255,0.02); border-left: 4px solid #38ef7d; border-radius: 0 8px 8px 0;">
-  <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.5rem;">Scenario B: Transmitting Cryptographic Public Keys &amp; WebAuthn Tokens over JSON REST APIs</h4>
-  <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; color: #cbd5e1;">
-    Modern authentication systems—including WebAuthn/Passkeys, JSON Web Signatures (JWS), and asymmetric RSA/ECDSA public keys—generate raw binary output buffers. Standard JSON specifications (RFC 8259) do not permit raw binary byte buffers inside key-value strings. By serializing cryptographic signatures and public key DER buffers into Base64URL strings, frontend clients transmit credentials securely to backend Node.js, Python, or Go microservices without character corruption or newline truncation.
-  </p>
-</div>
-
-<h3 style="margin-top: 1.75rem; font-size: 1.2rem; color: #fff;">4. Security Realities: Why Base64 Is Encoding, Never Encryption</h3>
-<p>A prevalent security misconception among junior engineers is confusing encoding with cryptographic encryption. Encoding changes the visual representation of data so it can be consumed safely by text systems; it requires no secret key, passphrase, or initialization vector. Any developer, proxy server, or network packet sniffer can reverse a Base64 string back to its original binary plaintext in less than one millisecond. Never store database credentials, user passwords, or confidential API secrets in plain Base64 without pre-encrypting the data using strong symmetric algorithms such as AES-256-GCM.</p>
-
-
-<!-- Visible "How to Use This Tool (3 Easy Steps)" Guide & Technical Architecture (AdSense & Rich Snippets) -->
-<section class="how-to-guide" id="guide-how-to-use" style="margin-top: 3rem;">
-  <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
-    <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary);">User Guide &amp; Technical Reference</span>
-    <h2 style="font-size: 1.6rem; color: #fff; margin-top: 0.35rem; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">How to Encode and Decode Base64 in 3 Easy Steps</h2>
-    <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin: 0;">Follow this comprehensive step-by-step walkthrough to get the most accurate, secure, and privacy-focused results from our Base64 Encoder & Decoder. Everything executes strictly on your workstation with zero external network overhead.</p>
-  </div>
-
-  <div class="how-to-steps">
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">1</div>
-      <h3 class="how-to-step-title">Paste Your Text, Token or File Payload</h3>
-      <p class="how-to-step-desc">Enter raw UTF-8 text, API secrets, or binary strings into the input area, or drop a small file to convert it into a Base64 data URI.</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">2</div>
-      <h3 class="how-to-step-title">Select Encode or Decode Operation</h3>
-      <p class="how-to-step-desc">Click "Encode" to convert ASCII/UTF-8 strings into standard Base64 representation, or click "Decode" to reconstruct the original plaintext from Base64 ciphertext.</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">3</div>
-      <h3 class="how-to-step-title">Validate Output and Copy to Clipboard</h3>
-      <p class="how-to-step-desc">Review byte count comparisons and encoding integrity. Use the one-click copy button to transfer the result directly into your development workflow.</p>
-    </div>
-  </div>
-
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 2rem; border-left: 3px solid var(--primary); background: rgba(15, 18, 37, 0.65);">
-    <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Technical Architecture &amp; Client-Side Privacy Guarantees</h3>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Unlike conventional web utilities that transmit your sensitive payloads, code snippets, tokens, and documents over public networks to remote cloud servers, the OmniTechTools <strong>Base64 Encoder & Decoder</strong> operates on a strict serverless client-side paradigm. All computational routines, parsing logic, validation passes, and memory allocations occur within your browser's sandboxed JavaScript execution thread (V8 on Chrome/Edge/Brave, SpiderMonkey on Firefox, and JavaScriptCore on Safari).
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Under the hood, this utility leverages <strong>Uint8Array byte buffer transformations and TextEncoder/TextDecoder APIs preserving full multi-byte Unicode and UTF-8 emoji fidelity.</strong>. Compliance with the governing standards specification (<strong>RFC 4648 Base64 Data Encodings</strong>) ensures that mathematical integrity, character encodings, and data boundary handling strictly mirror official enterprise specifications. Because calculation buffers exist exclusively in volatile system RAM, closing this browser tab or navigating away immediately purges all transient variables from memory, eliminating data exposure vectors, cloud database leaks, and server-side log retention risks.
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin: 0;">
-      Whether handling confidential production database queries, proprietary API tokens, employee personal identifiable information (PII), or financial models, security teams and software engineers can confidently use this tool under zero-trust, HIPAA, GDPR Article 25 (Privacy by Design), and SOC 2 Type II operational compliance standards.
-    </p>
-  </div>
+<section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
+  <h2>How to Use the Base64 Encoder &amp; Decoder</h2>
+  <ol>
+    <li>Use the <strong>Plain Text</strong> tab to encode text to Base64 or decode Base64 back to text.</li>
+    <li>Use the <strong>File</strong> tab to convert a local file into a Base64 data URL (decoding is only available on the Plain Text tab).</li>
+    <li>Click <strong>Copy</strong> to copy the result.</li>
+  </ol>
+  <h3>Example</h3>
+  <p>Plain Text Input: <code>hello</code> → Encoded Output: <code>aGVsbG8=</code></p>
+  <h3>Limits &amp; Privacy</h3>
+  <p>Runs locally in your browser. Large files depend on browser memory. Tool inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>Can I decode a Base64 string on the File tab?</strong> No, decoding works only on the Plain Text tab; the File tab converts files to Base64 data URLs.</p>
+  <p><strong>Is Base64 encryption?</strong> No, it is an encoding format.</p>
 </section>
-
-
-  <!-- Real-World Worked Examples (Task 2 Requirement) -->
-  <div style="margin-top: 2.25rem;">
-    <h3 style="font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">Real-World Worked Examples (Inputs &amp; Calculated Outputs)</h3>
-    <p style="color: #94a3b8; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">Explore concrete, practical scenarios demonstrating exact expected inputs, computational transformations, and validated outputs.</p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #3b82f6;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 1: Encoding UTF-8 API Credentials to Standard Base64</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>OmniTechTools:ClientSecretToken_2026!#</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">The input string is converted into a UTF-8 byte stream (36 octets). Every 3 bytes (24 bits) are divided into four 6-bit values (indices 0–63) and mapped onto the RFC 4648 alphabet. With no remainder bytes, zero padding is required.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>T21uaVRlY2hUb29sczpDbGllbnRTZWNyZXRUb2tlbjoyMDI2ISM=</code></pre>
-        </div>
-      </div>
-
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #10b981;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 2: Decoding URL-Safe Base64 Authentication Header</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">The URL-safe Base64 string is normalized by replacing "-" with "+" and "_" with "/", followed by 6-bit chunk reconstruction into an 8-bit ASCII/UTF-8 buffer.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>{&quot;alg&quot;:&quot;HS256&quot;,&quot;typ&quot;:&quot;JWT&quot;}</code></pre>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Underlying Formula, Algorithm & Technical Methodology -->
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 1.5rem; margin-bottom: 2rem; border-left: 3px solid #00f2fe; background: rgba(15, 18, 37, 0.75);">
-    <h3 style="font-size: 1.25rem; color: #fff; margin-top: 0; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Underlying Formula, Algorithm &amp; Technical Methodology</h3>
-    <div style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75;">
-      Base64 encoding operates strictly in accordance with <strong>RFC 4648</strong> specifications. The encoding algorithm takes a sequence of arbitrary 8-bit bytes and groups them into 24-bit blocks (representing 3 input octets). Each 24-bit block is split into four 6-bit integers (values from 0 to 63). These 6-bit values serve as direct table lookup indices into the standard Base64 character alphabet: <code>ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/</code>. If the total input length is not an exact multiple of 3 bytes, padding characters (<code>=</code>) are appended to complete the 4-character output group (one '=' for a 2-byte remainder, or '==' for a 1-byte remainder). Decoding reverses this pipeline by mapping ASCII characters back to their 6-bit numeric values and concatenating them into original byte streams.
-    </div>
-  </div>
-
-<div class="faq-section" style="margin-top: 2.5rem;">
-<h2 style="font-size: 1.3rem; margin-bottom: 1.25rem; color: #fff;">Frequently Asked Questions (FAQ)</h2>
-<div class="faq-grid" style="display: flex; flex-direction: column; gap: 1rem;">
-
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: What is Base64 encoding typically used for?</h3>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Base64 encodes binary or text data into safe ASCII string characters, widely used to embed inline images into HTML/CSS or transmit data across strict text protocols.</p>
-</div>
-
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: Is Base64 an encryption method?</h3>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">No. Base64 is an encoding scheme, not encryption. Anyone can decode a Base64 string without needing an encryption key.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: Is Base64 an encryption algorithm or a security measure?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">No. Base64 is an open, reversible encoding scheme defined by RFC 4648. It provides zero cryptographic security or confidentiality. Anyone with access to the encoded string can immediately reconstruct the original data without a decryption key. Always encrypt sensitive payloads with AES or RSA prior to Base64 serialization.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: Why does Base64 increase data size by approximately 33%?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Base64 maps 3 bytes of binary data (24 bits) into 4 characters (each carrying only 6 bits of data). Because 4 characters require 32 bits of storage in ASCII or UTF-8 systems compared to the original 24 bits, the payload size increases by a factor of 4/3, representing a fixed 33.33% storage and bandwidth expansion (plus up to 2 padding bytes).</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: What is the difference between standard Base64 and URL-Safe Base64 (Base64URL)?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Standard RFC 4648 Base64 uses the plus sign (<code>+</code>) and slash (<code>/</code>), both of which are reserved URL query characters that get misinterpreted by web servers. URL-Safe Base64 replaces <code>+</code> with a hyphen (<code>-</code>) and <code>/</code> with an underscore (<code>_</code>), while frequently omitting trailing padding equals signs (<code>=</code>) so the string can be safely placed in URI parameters and JWT tokens without percent-encoding.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: How does this tool handle multi-byte Unicode characters and emojis?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Legacy browser implementations of <code>btoa()</code> throw a <code>DOMException: The string that is to be encoded contains characters outside of the Latin1 range</code> when encountering emojis, Chinese, Arabic, or Cyrillic characters. OmniTools utilizes modern UTF-8 <code>TextEncoder</code> and <code>TextDecoder</code> byte streams, guaranteeing complete Unicode fidelity across all alphabets.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: Are my confidential files or tokens uploaded to any server during encoding?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Never. OmniTools runs 100% locally in your client-side browser runtime using the JavaScript <code>FileReader</code> API and in-memory typed arrays (Uint8Array). No files, credentials, or strings are ever transmitted over the network or logged on external servers.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: What do the trailing equal signs (= or ==) mean in a Base64 string?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">The equal sign (<code>=</code>) represents padding bytes. Because Base64 processes data in 3-byte groups, if your input has 1 remaining byte, two equal signs (<code>==</code>) are appended to complete the 4-character block. If your input has 2 remaining bytes, one equal sign (<code>=</code>) is appended. If the input is an exact multiple of 3 bytes, no padding is added.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: What is the maximum file size I can encode directly in my browser?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">OmniTools supports files up to 15MB for in-browser client-side Base64 conversion without UI freezing. For multi-gigabyte video or dataset files, native command-line utilities (such as <code>base64 -i input.bin</code> in Linux/macOS or <code>certutil -encode</code> in Windows) are recommended to prevent browser memory exhaustion.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: How do I construct an HTML image Data URI using the Base64 output?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">To render an encoded image inline in HTML without an external source URL, prefix your Base64 string with the MIME type header: <code>&lt;img src="data:image/png;base64,iVBORw0KGgo..." alt="Rendered Graphic" /&gt;</code>. Replace <code>image/png</code> with <code>image/jpeg</code>, <code>image/svg+xml</code>, or <code>image/webp</code> according to your source asset format.</p>
-</div>
-</div>
-</div>
-</article>
 <div class="share-results-block" style="margin-top: 3rem;">
 <div class="share-block-header">Share Results &amp; Help Others! 🤝</div>
 <div class="share-buttons-row">
@@ -640,7 +392,7 @@
 
   <!-- Editorial Attribution Footer -->
   <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    <p style="margin: 0;">Maintained &amp; Verified by the OmniTechTools Engineering Team | Last Updated: November 2026</p>
+    <p style="margin: 0;">Maintained &amp; tested by the OmniTechTools OmniTechTools | Last Updated: November 2026</p>
   </div>
 
 </section>
@@ -744,7 +496,7 @@
 <ul>
 <li><a href="/about/">About Us</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li>
-<li><a href="/terms/">Terms of Service</a></li>
+<li><a href="/terms-of-service/">Terms of Service</a></li>
 <li><a href="/disclaimer/">Disclaimer</a></li>
 <li><a href="/contact/">Contact Us</a></li>
 </ul>

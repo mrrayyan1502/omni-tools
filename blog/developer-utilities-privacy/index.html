@@ -283,7 +283,7 @@
 <h2>4. How to Verify a Tool Is Truly Local (60-Second Test)</h2>
 <p>You do not need to take anyone's word for it. Open your browser's developer tools with F12, switch to the <strong>Network</strong> tab, and clear the log. Now type or paste data into the tool and watch. A client-side tool stays silent — no requests fire as you type. If you see POST requests, fetch calls or pings to unfamiliar domains carrying your input, close the tab. For a definitive test, load the page, enable airplane mode, and use the tool offline; true client-side utilities work perfectly with no connection at all.</p>
 <h2>5. When Cloud Processing Is Still Fine</h2>
-<p>Server-side tools are not inherently evil — some jobs genuinely need them. Converting a 200 MB video, running OCR on scanned documents, or checking a password against breach databases all require serious compute or live data. The rule is proportionality: use the cloud when the task demands it, but never paste secrets, personal data or production credentials into any tool you have not verified. For routine work — formatting, encoding, generating, converting units — local tools are faster <em>and</em> safer.</p>
+<p>Server-side tools are not inherently evil — some jobs genuinely need them. Converting a 200 MB video, running OCR on scanned documents, or checking a password against breach databases all require serious compute or live data. The rule is proportionality: use the cloud when the task demands it, but never paste secrets, personal data or production credentials into any tool you have not tested. For routine work — formatting, encoding, generating, converting units — local tools are faster <em>and</em> safer.</p>
 <h2>6. The Compliance Angle: Why Businesses Are Switching</h2>
 <p>Privacy is no longer just good manners — in the UK and EU it is law. Under GDPR and the UK Data Protection Act, pasting customer data into an unvetted third-party tool can count as an unauthorised data transfer to another processor, complete with audit and breach-notification obligations. Client-side utilities sidestep the entire problem: if personal data never leaves the employee's browser, no processing agreement is needed and no transfer occurs. That is why security-conscious teams increasingly maintain an approved list of local-first tools — and why freelancers can reassure clients that nothing they shared ever touched a stranger's server.</p>
 <h2>6. A Privacy-First Toolbox</h2>
@@ -300,7 +300,7 @@
 </div>
 <div class="faq-item">
 <h4>Q: Is it safe to decode a production JWT online?</h4>
-<p>Only in a verified client-side tool. A JWT payload may contain user IDs, emails and permissions. Decode it in a local tool like the OmniTools JWT Decoder, where the token never leaves your browser.</p>
+<p>Only in a tested client-side tool. A JWT payload may contain user IDs, emails and permissions. Decode it in a local tool like the OmniTools JWT Decoder, where the token never leaves your browser.</p>
 </div>
 <div class="faq-item" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
 <h4>Q: Do client-side tools work offline?</h4>

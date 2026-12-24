@@ -41,6 +41,21 @@
       "source": "/terms/",
       "destination": "/terms-of-service/",
       "permanent": true
+    },
+    {
+      "source": "/private-offline-json-formatter/",
+      "destination": "/json-formatter/",
+      "permanent": true
+    },
+    {
+      "source": "/serverless-string-tools-secops/",
+      "destination": "/base64-encoder-decoder/",
+      "permanent": true
+    },
+    {
+      "source": "/zero-data-logging-text-utilities/",
+      "destination": "/word-counter/",
+      "permanent": true
     }
   ],
   "headers": [

@@ -225,7 +225,7 @@
 <span>JSON to CSV</span>
 </a>
 <div class="nav-label">Resources</div>
-<a class="nav-item" href="/guides/" id="nav-blog">
+<a class="nav-item" href="/blog/" id="nav-blog">
 <i data-lucide="book-open"></i>
 <span>Engineering Guides</span>
 </a>
@@ -309,303 +309,22 @@
 <a class="btn btn-outline" href="/css-box-shadow/" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">CSS Shadows</a>
 </div>
 </div>
-</section><article class="seo-guide-section glass-card" style="line-height: 1.7; color: var(--text-muted); margin-top: 1.5rem; padding: 2rem;">
-<h2 style="color: #fff; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-size: 1.6rem;">Universally Unique Identifier (UUID) Architecture: RFC 4122/9562 Standards, Collision Mathematics &amp; Entropy</h2>
-
-<div style="margin-bottom: 2rem;">
-<h3 style="color: #fff; margin-bottom: 0.75rem; font-family: 'Outfit'; font-size: 1.25rem;">1. Architectural Foundations: Decentralized Identity &amp; The 128-Bit Space</h3>
-<p style="margin-bottom: 1rem;">A Universally Unique Identifier (UUID), standardized under IETF <strong>RFC 4122</strong> and recently modernized in <strong>RFC 9562</strong> (also known as a Globally Unique Identifier or GUID in Microsoft architectures), is a 128-bit integer designed to guarantee global uniqueness across distributed computer networks without relying on a central registration authority or coordination coordinator. In string format, a UUID is canonicalized as a 36-character hexadecimal sequence organized into five hyphen-delimited fields: <code>8-4-4-4-12</code> (e.g., <code>f47ac10b-58cc-4372-a567-0e02b2c3d479</code>).</p>
-<p style="margin-bottom: 1rem;">Centralized auto-incrementing serial IDs (1, 2, 3...) introduce acute scalability bottlenecks in modern distributed systems. Serial integers leak business intelligence (e.g., exposing order volume to competitors via invoice IDs), cause collision deadlocks when merging sharded databases, and prevent offline clients from pre-allocating record identifiers before network synchronization. UUIDs eliminate these limitations by delegating generation to client runtimes using cryptographically secure pseudorandom number generators (CSPRNG).</p>
-</div>
-
-<div style="margin-bottom: 2rem;">
-<h3 style="color: #fff; margin-bottom: 0.75rem; font-family: 'Outfit'; font-size: 1.25rem;">2. Collision Probability Mathematics &amp; UUIDv4 Bit Allocation Model</h3>
-<p style="margin-bottom: 1rem;">A Version 4 UUID is minted entirely from pseudo-random bits, save for 6 structural control bits. Four bits encode the version number (binary <code>0100</code> = 4 in the 13th hex position) and two bits define the RFC 4122 variant (binary <code>10xx</code>, yielding hex characters <code>8, 9, a, b</code> in the 17th position). This leaves exactly <strong>122 bits of pure cryptographic entropy</strong>, yielding a total keyspace of \(2^{122} \approx 5.3169 \times 10^{36}\) possible unique identifiers.</p>
-<div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.25rem; margin: 1.25rem 0; font-family: 'Courier New', monospace; color: #4facfe;">
-<strong>UUIDv4 Collision Probability Mathematical Model (Birthday Paradox):</strong><br/>
-P(collision, n) &approx; 1 - exp(-n^2 / (2 &times; 2^122)) = 1 - exp(-n^2 / 2^123)<br/>
-where n is the total number of independently generated UUIDs.<br/><br/>
-<strong>RFC 4122 128-Bit Layout Syntax Breakdown:</strong><br/>
-Bits 00..31: time_low (32 bits / 8 hex digits)<br/>
-Bits 32..47: time_mid (16 bits / 4 hex digits)<br/>
-Bits 48..63: time_hi_and_version (16 bits / 4 hex digits &rarr; 0100xxxx)<br/>
-Bits 64..79: clock_seq_hi_res_and_variant (16 bits / 4 hex digits &rarr; 10xxxxxx)<br/>
-Bits 80..127: node (48 bits / 12 hex digits)<br/><br/>
-<strong>Threshold Collision Benchmarks:</strong><br/>
-To reach a 50% probability of a single collision: n &approx; 2.71 &times; 10^18 UUIDs (~2.7 Quintillion).<br/>
-Generating 1 billion UUIDs per second continuously requires 85.9 years to reach a 50% collision probability.
-</div>
-<p style="margin-bottom: 1rem;">To prevent duplicate collisions, generation algorithms must avoid deterministic seeds like <code>Math.random()</code>, which relies on 32-bit linear congruential or xorshift PRNGs. OmniTools strictly executes the browser's native <code>crypto.randomUUID()</code> and <code>crypto.getRandomValues()</code> Web Cryptography API, harvesting atmospheric thermal noise and hardware CPU interrupts.</p>
-</div>
-
-<div style="margin-bottom: 2rem;">
-<h3 style="color: #fff; margin-bottom: 0.75rem; font-family: 'Outfit'; font-size: 1.25rem;">3. Comprehensive RFC 4122 &amp; RFC 9562 UUID Versions Reference Table</h3>
-<p style="margin-bottom: 1rem;">This technical reference table details structural specifications, entropy mechanisms, and ideal engineering applications across all established UUID versions.</p>
-<div style="overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
-<table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
-<thead>
-<tr style="background: rgba(255,255,255,0.06); color: #fff; border-bottom: 2px solid var(--border-color);">
-<th style="padding: 0.85rem 1rem;">Version</th>
-<th style="padding: 0.85rem 1rem;">RFC Standard</th>
-<th style="padding: 0.85rem 1rem;">Generation Mechanism &amp; Entropy Source</th>
-<th style="padding: 0.85rem 1rem;">Sorting Property</th>
-<th style="padding: 0.85rem 1rem;">Primary Use-Case &amp; Trade-offs</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.01);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Version 1</td>
-<td style="padding: 0.75rem 1rem;">RFC 4122</td>
-<td style="padding: 0.75rem 1rem;">60-bit 100ns Gregorian timestamp + 48-bit IEEE 802 MAC address.</td>
-<td style="padding: 0.75rem 1rem;">Non-natural (time_low first)</td>
-<td style="padding: 0.75rem 1rem;">Legacy networks; exposes physical hardware MAC address and timestamp.</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.02);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Version 2</td>
-<td style="padding: 0.75rem 1rem;">DCE 1.1</td>
-<td style="padding: 0.75rem 1rem;">POSIX UID/GID user identity + truncated timestamp.</td>
-<td style="padding: 0.75rem 1rem;">Non-natural</td>
-<td style="padding: 0.75rem 1rem;">DCE security systems; rarely used in modern web engineering.</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.01);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Version 3</td>
-<td style="padding: 0.75rem 1rem;">RFC 4122</td>
-<td style="padding: 0.75rem 1rem;">Cryptographic MD5 hash of namespace UUID + name string.</td>
-<td style="padding: 0.75rem 1rem;">None (Deterministic)</td>
-<td style="padding: 0.75rem 1rem;">Deterministic hashing; superseded by SHA-1 (v5) and SHA-256 due to MD5 collisions.</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.02);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Version 4</td>
-<td style="padding: 0.75rem 1rem;">RFC 4122</td>
-<td style="padding: 0.75rem 1rem;">122 bits of pure CSPRNG pseudorandom entropy.</td>
-<td style="padding: 0.75rem 1rem;">Random (No sorting)</td>
-<td style="padding: 0.75rem 1rem;">Universal standard for web sessions, tokens, and general distributed keys.</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.01);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Version 5</td>
-<td style="padding: 0.75rem 1rem;">RFC 4122</td>
-<td style="padding: 0.75rem 1rem;">Cryptographic SHA-1 hash of namespace UUID + name string.</td>
-<td style="padding: 0.75rem 1rem;">None (Deterministic)</td>
-<td style="padding: 0.75rem 1rem;">Deterministic idempotency keys across disparate microservice domains.</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.02);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Version 6</td>
-<td style="padding: 0.75rem 1rem;">RFC 9562</td>
-<td style="padding: 0.75rem 1rem;">Reordered 60-bit Gregorian timestamp (big-endian) + MAC address.</td>
-<td style="padding: 0.75rem 1rem;">Chronologically Sortable</td>
-<td style="padding: 0.75rem 1rem;">Direct drop-in upgrade for legacy v1 systems requiring B-Tree sorting.</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.01);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Version 7</td>
-<td style="padding: 0.75rem 1rem;">RFC 9562</td>
-<td style="padding: 0.75rem 1rem;">48-bit Unix Epoch ms timestamp + 74 bits of random CSPRNG.</td>
-<td style="padding: 0.75rem 1rem;">Chronologically Sortable</td>
-<td style="padding: 0.75rem 1rem;">Modern gold standard for database primary keys; prevents index fragmentation.</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.02);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Version 8</td>
-<td style="padding: 0.75rem 1rem;">RFC 9562</td>
-<td style="padding: 0.75rem 1rem;">Custom vendor-defined payload format within standard 128 bits.</td>
-<td style="padding: 0.75rem 1rem;">Implementation Specific</td>
-<td style="padding: 0.75rem 1rem;">Proprietary enterprise schemas requiring specialized internal bitfields.</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.01);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Nil UUID</td>
-<td style="padding: 0.75rem 1rem;">RFC 4122</td>
-<td style="padding: 0.75rem 1rem;">All 128 bits set to zero (00000000-0000-0000-0000-000000000000).</td>
-<td style="padding: 0.75rem 1rem;">Minimum Value</td>
-<td style="padding: 0.75rem 1rem;">Represents null reference, unassigned identifier, or empty sentinel value.</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.02);">
-<td style="padding: 0.75rem 1rem; font-family: monospace; color: #00f2fe; font-weight: bold;">Max UUID</td>
-<td style="padding: 0.75rem 1rem;">RFC 9562</td>
-<td style="padding: 0.75rem 1rem;">All 128 bits set to one (ffffffff-ffff-ffff-ffff-ffffffffffff).</td>
-<td style="padding: 0.75rem 1rem;">Maximum Value</td>
-<td style="padding: 0.75rem 1rem;">Used as high-boundary sentinel in database range scans and binary masks.</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<div style="margin-bottom: 2rem;">
-<h3 style="color: #fff; margin-bottom: 0.75rem; font-family: 'Outfit'; font-size: 1.25rem;">4. Real-World Engineering Scenarios</h3>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
-<div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.25rem;">
-<h4 style="color: #00f2fe; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">Scenario A: Database B-Tree Index Fragmentation &amp; Migration to UUIDv7</h4>
-<p style="font-size: 0.9rem; margin-bottom: 0.75rem;">A high-scale payments platform uses random UUIDv4 as primary keys across an events table ingesting 50,000 transactions/second. Because v4 UUIDs are uniformly random, inserts land randomly across leaf pages of the database B-Tree index, forcing constant page splits, cache evictions, and severe I/O degradation.</p>
-<pre style="background: rgba(0,0,0,0.4); padding: 0.75rem; border-radius: 4px; font-size: 0.82rem; overflow-x: auto; color: #a0aec0;"><code>// Modern UUIDv7: First 48 bits encode Unix epoch milliseconds
-// New records append strictly to right-most B-Tree node:
-const id = uuidv7(); // 018ec7e2-45e0-7981-8c43-4e892c48e712</code></pre>
-<p style="font-size: 0.85rem; margin-bottom: 0;">Switching to time-ordered UUIDv7 reduces page splits by 95% while retaining decentralized offline generation.</p>
-</div>
-<div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.25rem;">
-<h4 style="color: #00f2fe; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">Scenario B: Idempotent Payment Processing &amp; Webhook Deduplication</h4>
-<p style="font-size: 0.9rem; margin-bottom: 0.75rem;">A checkout service communicates with payment gateways like Stripe over unreliable mobile network connections. When network dropouts cause the client to retry an HTTP request, the gateway uses a client-generated UUIDv4 as an <code>Idempotency-Key</code> header:</p>
-<pre style="background: rgba(0,0,0,0.4); padding: 0.75rem; border-radius: 4px; font-size: 0.82rem; overflow-x: auto; color: #a0aec0;"><code>POST /v1/charges
-Idempotency-Key: e6b41cb8-1f5e-4c47-9279-37651a5c6893
-Content-Type: application/json</code></pre>
-<p style="font-size: 0.85rem; margin-bottom: 0;">Even if the payment request is submitted five times during network retries, the payment gateway executes the transaction once, preventing double charges.</p>
-</div>
-</div>
-</div>
-
-<div style="margin-bottom: 2rem; background: linear-gradient(135deg, rgba(0,242,254,0.06), rgba(79,172,254,0.06)); border: 1px solid rgba(0,242,254,0.25); border-radius: var(--radius-md); padding: 1.5rem;">
-<h4 style="color: #00f2fe; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem;">
-<i data-lucide="shield" style="width: 20px; height: 20px;"></i> Recommended Developer Resource: Cryptographic Entropy Verification
-</h4>
-<p style="font-size: 0.92rem; margin-bottom: 0.75rem; color: #e2e8f0;">
-Never generate security tokens, session keys, or database IDs using pseudorandom engines that can be seeded or predicted. Always verify that UUID generation libraries leverage <code>window.crypto.randomUUID()</code> in browsers or <code>crypto.randomUUID()</code> in Node.js (v14.17+).
-</p>
-<p style="font-size: 0.85rem; margin-bottom: 0; color: var(--text-muted);">
-Need to generate one-way security signatures? Compute SHA-256 and MD5 digests with our <a href="/hash-generator/" style="color: #00f2fe; text-decoration: underline;">Cryptographic Hash Generator</a> or generate secure passwords with our <a href="/password-generator/" style="color: #00f2fe; text-decoration: underline;">Password Generator</a>.
-</p>
-</div>
-
-
-<!-- Visible "How to Use This Tool (3 Easy Steps)" Guide & Technical Architecture (AdSense & Rich Snippets) -->
-<section class="how-to-guide" id="guide-how-to-use" style="margin-top: 3rem;">
-  <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
-    <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary);">User Guide &amp; Technical Reference</span>
-    <h2 style="font-size: 1.6rem; color: #fff; margin-top: 0.35rem; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">How to Generate RFC-Compliant UUIDs in 3 Easy Steps</h2>
-    <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin: 0;">Follow this comprehensive step-by-step walkthrough to get the most accurate, secure, and privacy-focused results from our UUID / GUID Generator. Everything executes strictly on your workstation with zero external network overhead.</p>
-  </div>
-
-  <div class="how-to-steps">
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">1</div>
-      <h3 class="how-to-step-title">Choose UUID Version and Batch Quantity</h3>
-      <p class="how-to-step-desc">Select your preferred UUID version (Version 4 Random or Version 1 Time-based) and specify how many unique identifiers to generate (from 1 to 500).</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">2</div>
-      <h3 class="how-to-step-title">Configure Formatting and Case Options</h3>
-      <p class="how-to-step-desc">Toggle standard hyphenation (8-4-4-4-12 format), uppercase or lowercase output, or wrap in quotes/braces for SQL and JSON insertion.</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">3</div>
-      <h3 class="how-to-step-title">Generate and Copy Unique IDs</h3>
-      <p class="how-to-step-desc">Click "Generate UUIDs" to produce collision-resistant identifiers using cryptographic random entropy. Copy individually or as a complete batch.</p>
-    </div>
-  </div>
-
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 2rem; border-left: 3px solid var(--primary); background: rgba(15, 18, 37, 0.65);">
-    <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Technical Architecture &amp; Client-Side Privacy Guarantees</h3>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Unlike conventional web utilities that transmit your sensitive payloads, code snippets, tokens, and documents over public networks to remote cloud servers, the OmniTechTools <strong>UUID / GUID Generator</strong> operates on a strict serverless client-side paradigm. All computational routines, parsing logic, validation passes, and memory allocations occur within your browser's sandboxed JavaScript execution thread (V8 on Chrome/Edge/Brave, SpiderMonkey on Firefox, and JavaScriptCore on Safari).
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Under the hood, this utility leverages <strong>Crypto.getRandomValues() entropy generation guaranteeing 122 bits of true randomness with collision probability of virtually zero.</strong>. Compliance with the governing standards specification (<strong>RFC 4122 / RFC 9562 A Universally Unique IDentifier (UUID) URN Namespace</strong>) ensures that mathematical integrity, character encodings, and data boundary handling strictly mirror official enterprise specifications. Because calculation buffers exist exclusively in volatile system RAM, closing this browser tab or navigating away immediately purges all transient variables from memory, eliminating data exposure vectors, cloud database leaks, and server-side log retention risks.
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin: 0;">
-      Whether handling confidential production database queries, proprietary API tokens, employee personal identifiable information (PII), or financial models, security teams and software engineers can confidently use this tool under zero-trust, HIPAA, GDPR Article 25 (Privacy by Design), and SOC 2 Type II operational compliance standards.
-    </p>
-  </div>
-
-  <!-- Editorial Attribution Footer -->
-  <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    <p style="margin: 0;">Maintained &amp; Verified by the OmniTechTools Engineering Team | Last Updated: November 2026</p>
-  </div>
-
+</section><section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
+  <h2>How to Use the UUID v4 Generator</h2>
+  <ol>
+    <li>Enter the number of UUIDs you need (1 to 1,000).</li>
+    <li>Click <strong>Generate</strong> to create random Version 4 UUIDs.</li>
+    <li>Click <strong>Copy</strong> to copy all generated identifiers to your clipboard.</li>
+  </ol>
+  <h3>Example</h3>
+  <p>Input: <code>Count = 1</code> → Output: <code>d8ddd5df-2096-475f-886c-a4c78c77fb5d</code> (36-character hyphenated UUID v4).</p>
+  <h3>Limits &amp; Privacy</h3>
+  <p>Generates Version 4 (random) UUIDs only, up to 1,000 per batch, using your browser's Web Crypto API (<code>crypto.randomUUID()</code> / <code>crypto.getRandomValues()</code>). Tool inputs and generated IDs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>Which UUID version is generated?</strong> Version 4 (random) only; there is no v1/v5 selector.</p>
+  <p><strong>What is the maximum batch size?</strong> Up to 1,000 UUIDs at once.</p>
+  <p><strong>Are these suitable for database primary keys?</strong> Yes, 122 random bits make collisions practically negligible.</p>
 </section>
-
-
-  <!-- Real-World Worked Examples (Task 2 Requirement) -->
-  <div style="margin-top: 2.25rem;">
-    <h3 style="font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">Real-World Worked Examples (Inputs &amp; Calculated Outputs)</h3>
-    <p style="color: #94a3b8; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">Explore concrete, practical scenarios demonstrating exact expected inputs, computational transformations, and validated outputs.</p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #3b82f6;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 1: Generating Standard RFC 4122 Version-4 UUID</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Quantity: 1 | Format: Standard Hyphenated Lowercase</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">Fills a 16-byte (128-bit) Uint8Array with cryptographically secure random values via crypto.getRandomValues(). Sets version bits (4) at byte 6 and variant bits (10xx) at byte 8.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Generated UUID: f47ac10b-58cc-4372-a567-0e02b2c3d479 (36 characters including hyphens)</code></pre>
-        </div>
-      </div>
-
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #10b981;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 2: Generating Batch Compact Hex Keys for Database Seeding</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Quantity: 3 | Format: Compact (No Hyphens) Uppercase</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">Generates 3 independent 128-bit UUIDs and strips hyphen delimiters.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>1. 9B1DE05FEEB345028448A8561C1B2A1F\n2. 4E3D8214C9A74E5CB1287B94025110E8\n3. A8B9C10D2E3F4A5B89C0123456789ABC</code></pre>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Underlying Formula, Algorithm & Technical Methodology -->
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 1.5rem; margin-bottom: 2rem; border-left: 3px solid #00f2fe; background: rgba(15, 18, 37, 0.75);">
-    <h3 style="font-size: 1.25rem; color: #fff; margin-top: 0; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Underlying Formula, Algorithm &amp; Technical Methodology</h3>
-    <div style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75;">
-      UUID v4 generation is executed according to <strong>IETF RFC 4122</strong> (A Universally Unique IDentifier URN Namespace). A v4 UUID contains 128 bits: 122 bits are derived from non-deterministic hardware entropy generated via <code>crypto.getRandomValues()</code>. Four bits are fixed to indicate version 4 (<code>0100</code> at bits 48–51, represented by the digit '4' at character index 15), and two bits are fixed to denote the RFC 4122 variant (<code>10xx</code> at bits 64–65, yielding leading hex character '8', '9', 'a', or 'b' at index 20). The collision probability is $p \approx \frac{n^2}{2^{123}}$, meaning generating 1 billion UUIDs per second for 100 years carries less than a one in a billion probability of collision.
-    </div>
-  </div>
-
-<div class="faq-section" style="margin-top: 2rem;">
-<h2 style="color: #fff; margin-bottom: 1.25rem; font-family: 'Outfit'; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; font-size: 1.4rem;">Frequently Asked Questions (UUID &amp; GUID Architecture)</h2>
-<div class="faq-grid" style="display: grid; gap: 1rem;">
-
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: What is UUID version 4?</h3>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">UUID v4 is a 128-bit universally unique identifier generated using random bytes, ensuring unique identification across distributed systems.</p>
-</div>
-
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: Are the generated UUIDs random?</h3>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Yes. They are generated using the Web Cryptography API, making accidental collision statistically negligible.</p>
-</div>
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q1: Are the UUIDs generated by this tool cryptographically secure?</h4>
-<p style="font-size: 0.95rem;">Yes. OmniTools relies exclusively on the browser's hardware-backed Web Cryptography API (crypto.randomUUID() or crypto.getRandomValues()). It does not use predictable pseudorandom functions like Math.random(). Each generated identifier contains 122 bits of true entropy, making it suitable for session keys, security tokens, and critical database primary keys.</p>
-</div>
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q2: What is the exact mathematical probability of a UUIDv4 collision occurring?</h4>
-<p style="font-size: 0.95rem;">With 122 bits of entropy, the total number of unique UUIDv4 combinations is approximately 5.3 &times; 10^36. According to the Birthday Paradox formula, you would need to generate approximately 2.71 quintillion UUIDs (2.71 &times; 10^18) before the mathematical chance of a single collision reaches 50%. In real-world enterprise architectures, the risk of a collision is effectively zero.</p>
-</div>
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q3: What is the technical difference between a UUID and a Microsoft GUID?</h4>
-<p style="font-size: 0.95rem;">Technically, GUID (Globally Unique Identifier) is Microsoft's implementation of the RFC 4122 UUID standard. While both represent 128-bit values formatted as 36-character hexadecimal strings, older Microsoft COM/OLE APIs encoded GUID fields in mixed-endian (little-endian for the first three fields), whereas standard network UUIDs use strict big-endian network byte order. In modern software, UUID and GUID are treated as interchangeable synonyms.</p>
-</div>
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q4: Why should modern databases prefer UUIDv7 over UUIDv4 for primary keys?</h4>
-<p style="font-size: 0.95rem;">UUIDv4 generates pure random numbers. When indexed by relational databases (such as PostgreSQL or MySQL InnoDB), random IDs cause extreme B-Tree index fragmentation and cache misses because inserts scatter randomly across disk blocks. Standardized in RFC 9562, UUIDv7 embeds a 48-bit Unix timestamp at the front, ensuring IDs sort chronologically. This restores append-only sequential writes to B-Tree indexes while preserving decentralized uniqueness.</p>
-</div>
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q5: Can I generate multiple UUIDs in batch mode for testing and seed fixtures?</h4>
-<p style="font-size: 0.95rem;">Yes. OmniTools supports batch generation of up to 1,000 UUIDs in a single click. The entire batch is minted in milliseconds inside your local browser memory and formatted as a clean, newline-delimited list ready for pasting into database migrations, CSV seed files, or API mock fixtures.</p>
-</div>
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q6: Are any generated UUIDs saved, logged, or sent to external servers?</h4>
-<p style="font-size: 0.95rem;">Zero identifiers are logged. Generation runs 100% locally on your computer using client-side JavaScript. Generated UUIDs exist solely in your browser memory until you copy them or refresh the tab. Nothing is uploaded to remote servers or third-party telemetry databases.</p>
-</div>
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q7: How do I validate a UUID string format using regular expressions?</h4>
-<p style="font-size: 0.95rem;">A standard RFC 4122 compliant UUID can be validated using the regular expression: ^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$ (case-insensitive). To specifically enforce UUIDv4 format, check that the 13th character is strictly '4' and the 17th character is one of '8', '9', 'a', or 'b'.</p>
-</div>
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q8: What are deterministic UUIDs (v3 and v5) and when should they be used?</h4>
-<p style="font-size: 0.95rem;">Unlike v4 (random) and v7 (time-based), UUID versions 3 and 5 are deterministic name-based hashes. By combining a namespace UUID with a unique input string (such as a URL or user email), the algorithm produces an identical UUID every time it is evaluated. This enables idempotent foreign key generation across distributed systems without cross-service database lookups.</p>
-</div>
-</div>
-</div>
-</article>
 <!-- TAB: URL ENCODER -->
 <!-- TAB 18: BLOG POST 1 - QR CODES -->
 <!-- TAB 19: BLOG POST 2 - IMAGE COMPRESSION -->
@@ -695,7 +414,7 @@ Need to generate one-way security signatures? Compute SHA-256 and MD5 digests wi
 <ul>
 <li><a href="/about/">About Us</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li>
-<li><a href="/terms/">Terms of Service</a></li>
+<li><a href="/terms-of-service/">Terms of Service</a></li>
 <li><a href="/disclaimer/">Disclaimer</a></li>
 <li><a href="/contact/">Contact Us</a></li>
 </ul>

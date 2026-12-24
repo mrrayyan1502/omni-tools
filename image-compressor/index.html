@@ -225,7 +225,7 @@
 <span>JSON to CSV</span>
 </a>
 <div class="nav-label">Resources</div>
-<a class="nav-item" href="/guides/" id="nav-blog">
+<a class="nav-item" href="/blog/" id="nav-blog">
 <i data-lucide="book-open"></i>
 <span>Engineering Guides</span>
 </a>
@@ -264,7 +264,7 @@
 <section class="tab-panel active" id="panel-image-compressor">
 <div class="panel-header">
 <h1 class="panel-title">Free Image Compressor</h1>
-<p>Reduce image size instantly. Everything runs directly on your computer—100% private, secure, and lightning-fast.</p>
+<p>Reduce image size instantly. Everything runs directly on your computer—tool inputs are processed in your browser (Analytics and ads scripts load), secure, and lightning-fast.</p>
 </div>
 <div class="adsense-placeholder"></div>
 <div class="tool-workspace grid-2">
@@ -340,302 +340,12 @@
 </div>
 </div>
 <!-- SEO Content / Rich Informational Guide -->
-<article class="seo-guide-section glass-card" style="line-height: 1.7; color: var(--text-muted); margin-top: 1.5rem; padding: 1.5rem;">
-<h2 style="color: #fff; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">Comprehensive Guide to Image Compression, Information Entropy &amp; Core Web Vitals</h2>
-
-<div style="margin-bottom: 2rem;">
-<h3 style="color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit';">1. The Critical Role of Image Optimization in Web Performance</h3>
-<p style="margin-bottom: 1rem;">According to HTTP Archive state of the web telemetry, uncompressed raster images account for over 50% of the total page payload transferred across modern web sessions. Serving oversized, multi-megabyte digital photographs directly from high-resolution digital cameras or smartphones catastrophically degrades Google Core Web Vitals—specifically Largest Contentful Paint (LCP) and Interaction to Next Paint (INP). When an uncompressed hero image stalls network execution queues, mobile users experience severe latency, leading to immediate bounce rate spikes and programmatic search ranking penalties under Google's mobile-first indexing algorithms.</p>
-<p style="margin-bottom: 1rem;">Image compression is the science of reducing physical byte volume while preserving perceptual visual fidelity. By eliminating redundant spatial data and exploiting human optical psychophysics (the human eye is substantially less sensitive to high-frequency chroma variations than to subtle changes in luminance), modern encoding algorithms allow web publishers to achieve 70% to 90% bandwidth reductions with zero visible degradation at standard viewing distances.</p>
-</div>
-
-<div style="margin-bottom: 2rem;">
-<h3 style="color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit';">2. Image Compression Algorithm &amp; Mathematical Model</h3>
-<p style="margin-bottom: 1rem;">In lossy image compression standards (including JPEG and lossy WebP), the raw RGB bitmap is transformed into YCbCr color space (Luminance, Blue-Difference Chroma, Red-Difference Chroma). The image is segmented into 8x8 pixel macroblocks, each evaluated through a 2D Discrete Cosine Transform (DCT) to convert spatial luminance distributions into frequency coefficients:</p>
-
-<div style="background: rgba(0, 0, 0, 0.35); border-left: 4px solid var(--accent); padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 0.88rem; color: #e2e8f0; overflow-x: auto;">
-<strong>Discrete Cosine Transform (DCT) &amp; Quantization Matrix Formula:</strong><br>
-2D Forward DCT Equation (8x8 Macroblock):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F(u, v) = (1/4) * C(u) * C(v) * &sum;_{x=0}^{7} &sum;_{y=0}^{7} f(x, y) * cos[((2x + 1) * u * &pi;) / 16] * cos[((2y + 1) * v * &pi;) / 16]<br>
-Where C(u), C(v) = 1/&radic;2 for u,v = 0; else C(u), C(v) = 1.<br><br>
-Lossy Frequency Quantization Step:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F_Q(u, v) = round( F(u, v) / Q(u, v) )<br>
-Compression Ratio (CR) &amp; Shannon Entropy Bounds:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CR = S_uncompressed / S_compressed = (W * H * Bits_per_pixel) / (8 * Total_Bytes)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;H(X) = - &sum; P(x_i) * log_2[ P(x_i) ]&nbsp;&nbsp;&nbsp;&nbsp;(Theoretical Lossless Entropy Limit)
-</div>
-
-<p style="margin-bottom: 1rem;">The lossy magic happens during the <strong>Quantization</strong> phase: high-frequency spatial coefficients in the <code>F(u, v)</code> matrix are divided by higher values in the quantization matrix <code>Q(u, v)</code> and rounded to integer values. This zeros out imperceptible micro-textures. The remaining non-zero coefficients are arranged along a zig-zag trajectory and packed via lossless Huffman encoding or arithmetic entropy coding into the final output file.</p>
-</div>
-
-<div style="margin-bottom: 2rem;">
-<h3 style="color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit';">3. Web Image Format Encoding Benchmark Matrix</h3>
-<p style="margin-bottom: 1rem;">The following reference table compares contemporary raster and vector image formats across structural compression mechanics, transparency support, and real-world web delivery efficacy:</p>
-
-<div style="overflow-x: auto; margin: 1.5rem 0;">
-<table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
-<thead>
-<tr style="background: rgba(255,255,255,0.05); border-bottom: 2px solid var(--border-color); color: #fff;">
-<th style="padding: 0.75rem 1rem;">Image Format</th>
-<th style="padding: 0.75rem 1rem;">Compression Type</th>
-<th style="padding: 0.75rem 1rem;">Typical Size Reduction</th>
-<th style="padding: 0.75rem 1rem;">Alpha Transparency</th>
-<th style="padding: 0.75rem 1rem;">Animation Support</th>
-<th style="padding: 0.75rem 1rem;">Browser Support</th>
-<th style="padding: 0.75rem 1rem;">Ideal Production Use Case</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom: 1px solid var(--border-color);">
-<td style="padding: 0.75rem 1rem; font-weight: 600; color: #fff;">WebP (Modern Standard)</td>
-<td style="padding: 0.75rem 1rem;">Lossy (VP8) / Lossless</td>
-<td style="padding: 0.75rem 1rem; color: #10b981; font-weight: 600;">60% – 85% vs JPG</td>
-<td style="padding: 0.75rem 1rem;">Yes (8-bit alpha)</td>
-<td style="padding: 0.75rem 1rem;">Yes</td>
-<td style="padding: 0.75rem 1rem;">97.5% (Universal)</td>
-<td style="padding: 0.75rem 1rem;">Default for all web photos and graphics</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color);">
-<td style="padding: 0.75rem 1rem; font-weight: 600; color: #fff;">AVIF (Next-Gen AV1)</td>
-<td style="padding: 0.75rem 1rem;">Lossy (AV1) / Lossless</td>
-<td style="padding: 0.75rem 1rem; color: #10b981; font-weight: 600;">75% – 90% vs JPG</td>
-<td style="padding: 0.75rem 1rem;">Yes (10/12-bit HDR)</td>
-<td style="padding: 0.75rem 1rem;">Yes (AVIFS)</td>
-<td style="padding: 0.75rem 1rem;">93.2% (Modern)</td>
-<td style="padding: 0.75rem 1rem;">High-end photography, ultra-light CDN delivery</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color);">
-<td style="padding: 0.75rem 1rem; font-weight: 600; color: #fff;">JPEG / JFIF</td>
-<td style="padding: 0.75rem 1rem;">Lossy (DCT)</td>
-<td style="padding: 0.75rem 1rem;">Baseline Reference</td>
-<td style="padding: 0.75rem 1rem;">No</td>
-<td style="padding: 0.75rem 1rem;">No</td>
-<td style="padding: 0.75rem 1rem;">100% (Universal)</td>
-<td style="padding: 0.75rem 1rem;">Legacy system fallbacks, camera RAW export</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color);">
-<td style="padding: 0.75rem 1rem; font-weight: 600; color: #fff;">PNG-24 (True Color)</td>
-<td style="padding: 0.75rem 1rem;">Lossless (DEFLATE)</td>
-<td style="padding: 0.75rem 1rem; color: #ef4444;">10% – 25% (Large)</td>
-<td style="padding: 0.75rem 1rem;">Yes (256-level alpha)</td>
-<td style="padding: 0.75rem 1rem;">No (APNG separate)</td>
-<td style="padding: 0.75rem 1rem;">100% (Universal)</td>
-<td style="padding: 0.75rem 1rem;">Screenshots, fine typography, transparent UI logos</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color);">
-<td style="padding: 0.75rem 1rem; font-weight: 600; color: #fff;">PNG-8 (Indexed)</td>
-<td style="padding: 0.75rem 1rem;">Lossless (256 Palette)</td>
-<td style="padding: 0.75rem 1rem; color: #10b981;">50% – 70% vs PNG24</td>
-<td style="padding: 0.75rem 1rem;">1-bit binary or indexed</td>
-<td style="padding: 0.75rem 1rem;">No</td>
-<td style="padding: 0.75rem 1rem;">100% (Universal)</td>
-<td style="padding: 0.75rem 1rem;">Flat icons, favicons, simple graphics</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color);">
-<td style="padding: 0.75rem 1rem; font-weight: 600; color: #fff;">SVG (Scalable Vector)</td>
-<td style="padding: 0.75rem 1rem;">Lossless (XML text)</td>
-<td style="padding: 0.75rem 1rem; color: #10b981; font-weight: 600;">80% – 95% vs raster</td>
-<td style="padding: 0.75rem 1rem;">Yes (Native vector)</td>
-<td style="padding: 0.75rem 1rem;">Yes (CSS/SMIL)</td>
-<td style="padding: 0.75rem 1rem;">100% (Universal)</td>
-<td style="padding: 0.75rem 1rem;">Icons, logos, UI badges, responsive line art</td>
-</tr>
-<tr style="border-bottom: 1px solid var(--border-color);">
-<td style="padding: 0.75rem 1rem; font-weight: 600; color: #fff;">GIF89a</td>
-<td style="padding: 0.75rem 1rem;">Lossless (LZW 256 colors)</td>
-<td style="padding: 0.75rem 1rem; color: #ef4444;">Poor (Inefficient)</td>
-<td style="padding: 0.75rem 1rem;">1-bit binary only</td>
-<td style="padding: 0.75rem 1rem;">Yes</td>
-<td style="padding: 0.75rem 1rem;">100% (Universal)</td>
-<td style="padding: 0.75rem 1rem;">Deprecated (replace with animated WebP or MP4)</td>
-</tr>
-<tr>
-<td style="padding: 0.75rem 1rem; font-weight: 600; color: #fff;">JPEG XL (JXL)</td>
-<td style="padding: 0.75rem 1rem;">Lossy &amp; Lossless (VarDCT)</td>
-<td style="padding: 0.75rem 1rem; color: #10b981; font-weight: 600;">60% vs JPEG</td>
-<td style="padding: 0.75rem 1rem;">Yes</td>
-<td style="padding: 0.75rem 1rem;">Yes</td>
-<td style="padding: 0.75rem 1rem; color: #f59e0b;">Safari / Chrome flags</td>
-<td style="padding: 0.75rem 1rem;">Professional photography archiving, high bit-depth</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<div style="margin-bottom: 2rem;">
-<h3 style="color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit';">4. Real-World Developer &amp; Designer Scenarios</h3>
-
-<div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.25rem; margin-bottom: 1.25rem;">
-<h4 style="color: var(--accent); margin-top: 0; margin-bottom: 0.5rem; font-size: 1rem;">Scenario A: Optimizing E-Commerce Product Catalogs to Pass Google LCP</h4>
-<p style="margin-bottom: 0.75rem; font-size: 0.95rem;">An e-commerce clothing retailer noticed their product catalog pages were flagged with a failing 4.8-second Largest Contentful Paint (LCP) score in Google PageSpeed Insights due to uncompressed 3.5MB DSLR product photography. By batch compressing their hero images using OmniTools' client-side WebP converter at 82% quality, the average file size plummeted from 3.5MB to 185KB (a 94.7% bandwidth reduction). Page load times dropped below 1.4 seconds, bringing the store into full Google Core Web Vitals compliance and improving checkout conversion rates by 18%.</p>
-</div>
-
-<div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.25rem;">
-<h4 style="color: var(--accent); margin-top: 0; margin-bottom: 0.5rem; font-size: 1rem;">Scenario B: Client-Side EXIF Metadata Sanitization for Confidential Workflows</h4>
-<p style="margin-bottom: 0.75rem; font-size: 0.95rem;">When photos are captured on modern mobile devices, the raw files embed sensitive Exchangeable Image File (EXIF) metadata—including exact GPS latitude and longitude coordinates, smartphone serial numbers, and capture timestamps. Uploading these directly to cloud storage creates serious security vulnerabilities. OmniTools' HTML5 Canvas compression pipeline reconstructs only raw pixel data, automatically stripping out all unneeded EXIF headers, camera serial numbers, and geolocation tags before saving the optimized file.</p>
-</div>
-</div>
-
-<div style="background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(16,185,129,0.05)); border: 1px solid rgba(37,99,235,0.3); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 2rem;">
-<h4 style="color: #fff; margin-top: 0; margin-bottom: 0.5rem; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-<i data-lucide="image" style="width: 18px; height: 18px; color: var(--accent);"></i> Recommended Developer Resource: Asset Optimization &amp; Media Pipeline
-</h4>
-<p style="font-size: 0.92rem; margin-bottom: 0.75rem; color: #cbd5e1;">Pair your compressed visual assets with our companion utilities: resize exact pixel bounding dimensions using <a href="/image-resizer/" style="color: var(--accent); text-decoration: underline;">Free Image Resizer</a>, generate compliant social graph cards via <a href="/meta-tag-generator/" style="color: var(--accent); text-decoration: underline;">Meta Tag Previewer</a>, or encode data URIs directly into stylesheets using <a href="/base64-encoder-decoder/" style="color: var(--accent); text-decoration: underline;">Base64 Image Encoder</a>.</p>
-</div>
-
-
-<!-- Visible "How to Use This Tool (3 Easy Steps)" Guide & Technical Architecture (AdSense & Rich Snippets) -->
-<section class="how-to-guide" id="guide-how-to-use" style="margin-top: 3rem;">
-  <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
-    <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary);">User Guide &amp; Technical Reference</span>
-    <h2 style="font-size: 1.6rem; color: #fff; margin-top: 0.35rem; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">How to Compress Images Locally in 3 Easy Steps</h2>
-    <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin: 0;">Follow this comprehensive step-by-step walkthrough to get the most accurate, secure, and privacy-focused results from our Private Client-Side Image Compressor. Everything executes strictly on your workstation with zero external network overhead.</p>
-  </div>
-
-  <div class="how-to-steps">
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">1</div>
-      <h3 class="how-to-step-title">Select or Drop Your Image Files</h3>
-      <p class="how-to-step-desc">Drag and drop your JPEG, PNG, or WebP images into the upload dropzone, or click to browse files from your local storage. Files are buffered directly into browser RAM without touching any external cloud server.</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">2</div>
-      <h3 class="how-to-step-title">Adjust Quality and Dimension Settings</h3>
-      <p class="how-to-step-desc">Use the interactive compression slider to balance visual fidelity against file size reduction. Specify custom maximum width/height constraints or convert legacy PNG assets directly into modern WebP format.</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">3</div>
-      <h3 class="how-to-step-title">Preview Compression Ratio and Download</h3>
-      <p class="how-to-step-desc">Review real-time before-and-after side-by-side previews and file size reduction statistics. Click "Download Image" to save your optimized asset instantly with zero upload or download latency.</p>
-    </div>
-  </div>
-
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 2rem; border-left: 3px solid var(--primary); background: rgba(15, 18, 37, 0.65);">
-    <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Technical Architecture &amp; Client-Side Privacy Guarantees</h3>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Unlike conventional web utilities that transmit your sensitive payloads, code snippets, tokens, and documents over public networks to remote cloud servers, the OmniTechTools <strong>Private Client-Side Image Compressor</strong> operates on a strict serverless client-side paradigm. All computational routines, parsing logic, validation passes, and memory allocations occur within your browser's sandboxed JavaScript execution thread (V8 on Chrome/Edge/Brave, SpiderMonkey on Firefox, and JavaScriptCore on Safari).
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Under the hood, this utility leverages <strong>Browser-native canvas rasterization, bicubic downsampling interpolation, and variable WebP/JPEG quantization algorithms running in local device memory.</strong>. Compliance with the governing standards specification (<strong>W3C HTML Canvas 2D Context & OffscreenCanvas</strong>) ensures that mathematical integrity, character encodings, and data boundary handling strictly mirror official enterprise specifications. Because calculation buffers exist exclusively in volatile system RAM, closing this browser tab or navigating away immediately purges all transient variables from memory, eliminating data exposure vectors, cloud database leaks, and server-side log retention risks.
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin: 0;">
-      Whether handling confidential production database queries, proprietary API tokens, employee personal identifiable information (PII), or financial models, security teams and software engineers can confidently use this tool under zero-trust, HIPAA, GDPR Article 25 (Privacy by Design), and SOC 2 Type II operational compliance standards.
-    </p>
-  </div>
+<section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
+  <h2>How to Use Image Compressor</h2>
+  <p>Enter your input or upload your file using the controls above (button, toolSearch, compressFileInput, compressQuality, compressFormat, btnDownloadCompressed, a11yToggleBtn, a11yContrastBtn). Results update in your browser.</p>
+  <h3>Limits &amp; Privacy</h3>
+  <p>Processing runs locally in your browser. Tool inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
 </section>
-
-
-  <!-- Real-World Worked Examples (Task 2 Requirement) -->
-  <div style="margin-top: 2.25rem;">
-    <h3 style="font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">Real-World Worked Examples (Inputs &amp; Calculated Outputs)</h3>
-    <p style="color: #94a3b8; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">Explore concrete, practical scenarios demonstrating exact expected inputs, computational transformations, and validated outputs.</p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #3b82f6;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 1: High-Resolution JPEG Photography Optimization</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Source File: Landscape_Photo.jpg (4032x3024 pixels, 5.2 MB raw JPEG)</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">Decodes JPEG bytes in-memory, mounts bitmap to an offscreen HTML5 canvas buffer, and re-encodes utilizing WebP compression at 82% quality quantization threshold.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Output File: Landscape_Photo.webp (512 KB, 90.1% size reduction, SSIM visual score: 0.982)</code></pre>
-        </div>
-      </div>
-
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #10b981;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 2: Transparent UI PNG Icon Compression</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Source File: App_Icon.png (1024x1024 pixels, 1.8 MB 32-bit RGBA)</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">Preserves 8-bit alpha transparency while compressing uniform color regions using modern lossless canvas quantization.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Output File: App_Icon_compressed.png (240 KB, 86.6% file size savings)</code></pre>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Underlying Formula, Algorithm & Technical Methodology -->
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 1.5rem; margin-bottom: 2rem; border-left: 3px solid #00f2fe; background: rgba(15, 18, 37, 0.75);">
-    <h3 style="font-size: 1.25rem; color: #fff; margin-top: 0; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Underlying Formula, Algorithm &amp; Technical Methodology</h3>
-    <div style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75;">
-      In-browser image compression is accomplished via the HTML5 <strong>Canvas 2D Rendering Context</strong> and the native <code>HTMLCanvasElement.toBlob()</code> API. During lossy compression (JPEG/WebP), the encoder executes Discrete Cosine Transforms (DCT) or intra-frame prediction to convert pixel spatial domains into frequency representations. High-frequency chrominance details imperceptible to human vision (guided by human contrast sensitivity functions) are filtered via quantization matrices, dramatically reducing bit counts while preventing visible blocking artifacts.
-    </div>
-  </div>
-
-<div class="faq-section">
-<h2 style="color: #fff; margin-bottom: 1rem; font-family: 'Outfit'; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Frequently Asked Questions (FAQ)</h2>
-<div class="faq-grid" style="display: grid; gap: 1rem;">
-
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: Are my images uploaded to any remote server during compression?</h3>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">No. OmniTools compresses JPG, PNG, and WebP files entirely within your browser using HTML5 Canvas and local WebAssembly. Your photos never leave your device.</p>
-</div>
-
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: Does compressing an image visibly degrade its quality?</h3>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">OmniTools uses visually lossless compression algorithms that remove unnecessary metadata and optimize color tables, reducing file size by up to 80% without noticeable quality loss.</p>
-</div>
-
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: What image formats are supported?</h3>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">You can compress JPG, JPEG, PNG, and modern WebP image formats with real-time file size comparison.</p>
-</div>
-
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q1: Why is WebP format recommended over legacy JPEG?</h4>
-<p style="font-size: 0.95rem;">WebP uses advanced predictive block coding derived from the VP8 video codec. It routinely compresses photographic images 25% to 35% smaller than JPEG at identical structural similarity (SSIM) quality scores, while offering native support for 8-bit alpha transparency (which JPEG fundamentally lacks).</p>
-</div>
-
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q2: What is the optimal compression quality percentage for web deployment?</h4>
-<p style="font-size: 0.95rem;">Empirical testing demonstrates that setting the compression quality slider between 75% and 82% represents the mathematical "sweet spot." At this threshold, file size is reduced by 70% to 85%, while visual artifacts remain undetectable to the human eye on Retina and standard 1080p/4K displays.</p>
-</div>
-
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q3: Are my private photos or proprietary graphics uploaded to a remote server?</h4>
-<p style="font-size: 0.95rem;">No. OmniTools utilizes the browser's native HTML5 Canvas, WebAssembly, and FileReader APIs. The entire compression and format conversion pipeline executes 100% inside your local device's memory. Your files are never uploaded, stored, or analyzed on external servers.</p>
-</div>
-
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q4: Does compressing a PNG convert it to lossy compression?</h4>
-<p style="font-size: 0.95rem;">When you select PNG as the output format, the compression remains completely lossless—re-indexing color tables and applying DEFLATE filtering without modifying pixel values. If you wish to achieve maximum size reduction, convert PNGs containing photographic imagery into WebP.</p>
-</div>
-
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q5: What is the difference between image compression and image resizing?</h4>
-<p style="font-size: 0.95rem;">Image compression reduces the number of bytes required to store pixel color data while maintaining the image's original pixel dimensions (e.g., 1920x1080). Image resizing alters the physical width and height dimensions, physically resampling the number of pixels in the grid.</p>
-</div>
-
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q6: How does image file size directly impact mobile SEO rankings?</h4>
-<p style="font-size: 0.95rem;">Google's search algorithm incorporates Core Web Vitals as direct ranking signals. The Largest Contentful Paint (LCP) metric measures how quickly the main content of a webpage loads. Reducing hero image size from 2MB to 150KB drastically speeds up LCP, helping achieve the target &lt;2.5s score required for maximum SEO visibility.</p>
-</div>
-
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q7: Can I compress animated GIFs with this tool?</h4>
-<p style="font-size: 0.95rem;">The current client-side canvas engine converts single-frame image formats (JPEG, PNG, WebP) with zero loss of clarity. For animated GIFs, converting them to WebM or MP4 video containers yields up to 90% higher compression efficiency than legacy GIF89a encoding.</p>
-</div>
-
-<div class="faq-item">
-<h4 style="margin-bottom: 0.25rem; color: var(--accent-primary);">Q8: What maximum file size is supported by this compressor?</h4>
-<p style="font-size: 0.95rem;">Because processing occurs directly within local browser memory, OmniTools easily handles high-resolution images up to 25MB per file without browser crashes or latency bottlenecks.</p>
-</div>
-
-</div>
-</div>
-</article>
 <div class="share-results-block" style="margin-top: 3rem;">
 <div class="share-block-header">Share Results &amp; Help Others! 🤝</div>
 <div class="share-buttons-row">
@@ -678,7 +388,7 @@ Compression Ratio (CR) &amp; Shannon Entropy Bounds:<br>
 
   <!-- Editorial Attribution Footer -->
   <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    <p style="margin: 0;">Maintained &amp; Verified by the OmniTechTools Engineering Team | Last Updated: November 2026</p>
+    <p style="margin: 0;">Maintained &amp; tested by the OmniTechTools OmniTechTools | Last Updated: November 2026</p>
   </div>
 
 </section>
@@ -793,7 +503,7 @@ Compression Ratio (CR) &amp; Shannon Entropy Bounds:<br>
 <ul>
 <li><a href="/about/">About Us</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li>
-<li><a href="/terms/">Terms of Service</a></li>
+<li><a href="/terms-of-service/">Terms of Service</a></li>
 <li><a href="/disclaimer/">Disclaimer</a></li>
 <li><a href="/contact/">Contact Us</a></li>
 </ul>

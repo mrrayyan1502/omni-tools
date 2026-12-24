@@ -225,7 +225,7 @@
 <span>JSON to CSV</span>
 </a>
 <div class="nav-label">Resources</div>
-<a class="nav-item" href="/guides/" id="nav-blog">
+<a class="nav-item" href="/blog/" id="nav-blog">
 <i data-lucide="book-open"></i>
 <span>Engineering Guides</span>
 </a>
@@ -327,265 +327,24 @@
 </div>
 </div>
 <!-- SEO roman Urdu informational Guide -->
-<article class="seo-guide-section glass-card mt-4" style="padding: 1.75rem; margin-top: 2rem;">
-<h2>Professional Guide to JSON Formatting, Validation &amp; Minification</h2>
-<p>JavaScript Object Notation (JSON) is an open, language-independent data interchange format formalized under standards <strong>RFC 8259</strong>, <strong>ECMA-404</strong>, and <strong>ISO/IEC 21778:2017</strong>. Built upon two universal data structures—a collection of name/value pairs (an object in JavaScript, dictionary in Python, or hash table in Ruby) and an ordered sequence of values (an array or list)—JSON has surpassed XML and YAML as the dominant payload protocol for RESTful web services, GraphQL APIs, and NoSQL document databases like MongoDB and CouchDB. However, working with raw, unformatted, or minified JSON strings can severely impede software engineering workflows and trigger catastrophic runtime parsing exceptions. OmniTools provides a high-performance, zero-telemetry formatter, validator, and interactive tree inspector running 100% locally in your web browser.</p>
-
-<!-- Developer Monetization Callout Box -->
-<div class="developer-callout-box" style="margin: 1.5rem 0; padding: 1.25rem 1.5rem; background: linear-gradient(135deg, rgba(30, 60, 114, 0.15), rgba(42, 82, 152, 0.2)); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 10px;">
-  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-    <div>
-      <span style="display: inline-block; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: rgba(0, 242, 254, 0.2); color: #00f2fe; border-radius: 4px; margin-bottom: 0.4rem;">Developer API Testing Stack</span>
-      <h4 style="color: #fff; font-size: 1.05rem; margin: 0;">Automated Schema Validation &amp; API Mocking</h4>
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">Validate production JSON responses against strict JSON Schema (Draft 7 / 2020-12) specifications using Ajv or Postman contract test suites before shipping to end users.</p>
-    </div>
-    <a href="/json-to-csv/" class="btn btn-outline btn-sm" style="border-color: #00f2fe; color: #00f2fe; white-space: nowrap;">Convert JSON to CSV</a>
-  </div>
-</div>
-
-<h3 style="margin-top: 1.75rem; font-size: 1.2rem; color: #fff;">1. Formal RFC 8259 Grammar Formula &amp; Syntax Breakdown</h3>
-<p>To avoid syntax ambiguity, RFC 8259 defines JSON using formal Backus-Naur Form (BNF) grammar productions. Every compliant JSON text must satisfy the following structural equations:</p>
-<div style="background: rgba(0, 0, 0, 0.4); padding: 1rem 1.25rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); font-family: monospace; font-size: 0.88rem; color: #00f2fe; line-height: 1.6; margin: 1rem 0;">
-  JSON-text   = ws value ws<br/>
-  value       = false / null / true / object / array / number / string<br/>
-  object      = begin-object [ member *( value-separator member ) ] end-object<br/>
-  member      = string name-separator value<br/>
-  array       = begin-array [ value *( value-separator value ) ] end-array<br/>
-  string      = quotation-mark *char quotation-mark<br/>
-  name-sep    = ws %x3A ws ; colon (:) &nbsp;&nbsp;&nbsp;&nbsp; value-sep = ws %x2C ws ; comma (,)
-</div>
-<p>Unlike loose JavaScript object literals, JSON requires all property names to be strictly enclosed in double quotes (<code>"key"</code>). Single quotes (<code>'key'</code>) and unquoted identifiers are syntactically illegal and cause instant parser termination.</p>
-
-<h3 style="margin-top: 1.75rem; font-size: 1.2rem; color: #fff;">2. RFC 8259 JSON Primitive Data Types &amp; Syntax Rules Reference Table</h3>
-<p>The following technical reference table outlines how JSON data types are evaluated, their serialization rules, and common developer pitfalls under strict ECMA-404 standards:</p>
-
-<div style="overflow-x: auto; margin: 1.25rem 0;">
-  <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;">
-    <thead>
-      <tr style="background: rgba(255,255,255,0.06); color: #fff; border-bottom: 2px solid rgba(0,242,254,0.3);">
-        <th style="padding: 10px 14px;">Data Type</th>
-        <th style="padding: 10px 14px;">Syntax Example</th>
-        <th style="padding: 10px 14px;">RFC Specification Rules</th>
-        <th style="padding: 10px 14px;">Valid in Strict JSON?</th>
-        <th style="padding: 10px 14px;">Common Error / Developer Pitfall</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #38ef7d;">String</td>
-        <td style="padding: 9px 14px; font-family: monospace;"><code>"hello world"</code></td>
-        <td style="padding: 9px 14px;">Unicode chars enclosed in double quotes</td>
-        <td style="padding: 9px 14px; color: #38ef7d; font-weight: bold;">YES (Strict)</td>
-        <td style="padding: 9px 14px;">Using single quotes <code>'text'</code> triggers syntax error</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #00f2fe;">Number</td>
-        <td style="padding: 9px 14px; font-family: monospace;"><code>42, -18.5, 1e6</code></td>
-        <td style="padding: 9px 14px;">Base 10 integers, floats, exponent notation</td>
-        <td style="padding: 9px 14px; color: #38ef7d; font-weight: bold;">YES (Strict)</td>
-        <td style="padding: 9px 14px;">Leading zeros (<code>05</code>), <code>NaN</code>, and <code>Infinity</code> forbidden</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #60a5fa;">Object</td>
-        <td style="padding: 9px 14px; font-family: monospace;"><code>{"id": 1, "active": true}</code></td>
-        <td style="padding: 9px 14px;">Unordered key-value pairs inside curly braces</td>
-        <td style="padding: 9px 14px; color: #38ef7d; font-weight: bold;">YES (Strict)</td>
-        <td style="padding: 9px 14px;">Trailing comma after final property is illegal</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #eab308;">Array</td>
-        <td style="padding: 9px 14px; font-family: monospace;"><code>[1, "two", false]</code></td>
-        <td style="padding: 9px 14px;">Ordered collection of heterogeneous values</td>
-        <td style="padding: 9px 14px; color: #38ef7d; font-weight: bold;">YES (Strict)</td>
-        <td style="padding: 9px 14px;">Trailing comma <code>[1, 2,]</code> triggers parse failure</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #a855f7;">Boolean</td>
-        <td style="padding: 9px 14px; font-family: monospace;"><code>true, false</code></td>
-        <td style="padding: 9px 14px;">Exact lowercase literal tokens</td>
-        <td style="padding: 9px 14px; color: #38ef7d; font-weight: bold;">YES (Strict)</td>
-        <td style="padding: 9px 14px;">Capitalized <code>True</code> or <code>FALSE</code> treated as invalid literals</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #94a3b8;">Null</td>
-        <td style="padding: 9px 14px; font-family: monospace;"><code>null</code></td>
-        <td style="padding: 9px 14px;">Explicit absent or empty value token</td>
-        <td style="padding: 9px 14px; color: #38ef7d; font-weight: bold;">YES (Strict)</td>
-        <td style="padding: 9px 14px;">Capitalized <code>None</code> (Python) or <code>nil</code> (Go/Ruby) invalid</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #f12711;">Undefined / Func</td>
-        <td style="padding: 9px 14px; font-family: monospace;"><code>undefined, () =&gt; {}</code></td>
-        <td style="padding: 9px 14px;">JavaScript runtime primitives</td>
-        <td style="padding: 9px 14px; color: #f12711; font-weight: bold;">NO (Illegal)</td>
-        <td style="padding: 9px 14px;">Stripped or throws <code>TypeError</code> in <code>JSON.stringify</code></td>
-      </tr>
-      <tr>
-        <td style="padding: 9px 14px; font-weight: bold; color: #f5af19;">Date Object</td>
-        <td style="padding: 9px 14px; font-family: monospace;"><code>"2026-10-17T12:00:00Z"</code></td>
-        <td style="padding: 9px 14px;">Serialized as ISO 8601 string</td>
-        <td style="padding: 9px 14px; color: #38ef7d; font-weight: bold;">YES (As String)</td>
-        <td style="padding: 9px 14px;">Parsed back as string; requires manual <code>new Date()</code></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h3 style="margin-top: 1.75rem; font-size: 1.2rem; color: #fff;">3. Real-World Developer Production Scenarios</h3>
-<p>JSON manipulation is an everyday task for full-stack, mobile, and backend engineers. Below are two typical production scenarios where in-browser validation and formatting are critical:</p>
-
-<div style="margin: 1.25rem 0; padding: 1.25rem; background: rgba(255,255,255,0.02); border-left: 4px solid #00f2fe; border-radius: 0 8px 8px 0;">
-  <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.5rem;">Scenario A: Debugging Complex Stripe &amp; GitHub Webhook Failures</h4>
-  <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; color: #cbd5e1;">
-    When third-party webhooks fail in production, server logs typically capture raw, unformatted single-line JSON payloads containing thousands of escaped characters and nested objects (e.g., payment intent events, refund objects, line-item metadata). Pasting the raw log snippet into OmniTools JSON Formatter instantly un-escapes quotes, formats indentation to clean 2-space hierarchy, and pinpoints unclosed braces. Engineers inspect transaction IDs and billing records without manually scrolling through a 50,000-character single line.
-  </p>
-</div>
-
-<div style="margin: 1.25rem 0; padding: 1.25rem; background: rgba(255,255,255,0.02); border-left: 4px solid #38ef7d; border-radius: 0 8px 8px 0;">
-  <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.5rem;">Scenario B: Compacting Large GeoJSON &amp; Configuration Buffers for Production Edge Caching</h4>
-  <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; color: #cbd5e1;">
-    Mapping applications and geo-spatial analytics services consume multi-megabyte GeoJSON polygon files containing coordinate arrays. When stored in readable indented form, whitespace accounts for 25% to 40% of the raw file size. Using OmniTools Minify button strips every redundant space, carriage return, and tab while preserving floating-point geographic coordinates, slashing download payload sizes and edge CDN egress costs.
-  </p>
-</div>
-
-
-<!-- Visible "How to Use This Tool (3 Easy Steps)" Guide & Technical Architecture (AdSense & Rich Snippets) -->
-<section class="how-to-guide" id="guide-how-to-use" style="margin-top: 3rem;">
-  <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
-    <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary);">User Guide &amp; Technical Reference</span>
-    <h2 style="font-size: 1.6rem; color: #fff; margin-top: 0.35rem; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">How to Format and Validate JSON in 3 Easy Steps</h2>
-    <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin: 0;">Follow this comprehensive step-by-step walkthrough to get the most accurate, secure, and privacy-focused results from our JSON Formatter & Validator. Everything executes strictly on your workstation with zero external network overhead.</p>
-  </div>
-
-  <div class="how-to-steps">
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">1</div>
-      <h3 class="how-to-step-title">Paste or Load Your Raw JSON Payload</h3>
-      <p class="how-to-step-desc">Paste your unformatted, minified, or malformed JSON text into the main editor textarea, or click "Load Sample" to populate a sample data structure. You can also drag and drop a .json file directly.</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">2</div>
-      <h3 class="how-to-step-title">Choose Your Formatting, Indentation or Minification</h3>
-      <p class="how-to-step-desc">Click "Format JSON" to beautify with standard 2-space or 4-space indentation, or click "Minify" to strip all extraneous whitespace for optimal network transport. The syntax validator immediately identifies parse errors with exact line and column numbers.</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">3</div>
-      <h3 class="how-to-step-title">Inspect the Node Tree and Copy Output</h3>
-      <p class="how-to-step-desc">Toggle to the interactive "Node Tree" view to collapse, expand, and inspect nested objects and arrays. When satisfied, click "Copy JSON" to copy the clean code to your clipboard with zero latency.</p>
-    </div>
-  </div>
-
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 2rem; border-left: 3px solid var(--primary); background: rgba(15, 18, 37, 0.65);">
-    <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Technical Architecture &amp; Client-Side Privacy Guarantees</h3>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Unlike conventional web utilities that transmit your sensitive payloads, code snippets, tokens, and documents over public networks to remote cloud servers, the OmniTechTools <strong>JSON Formatter & Validator</strong> operates on a strict serverless client-side paradigm. All computational routines, parsing logic, validation passes, and memory allocations occur within your browser's sandboxed JavaScript execution thread (V8 on Chrome/Edge/Brave, SpiderMonkey on Firefox, and JavaScriptCore on Safari).
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Under the hood, this utility leverages <strong>V8 JavaScript native JSON.parse() and JSON.stringify() engine execution with custom AST recursive tree builder for nested node exploration.</strong>. Compliance with the governing standards specification (<strong>RFC 8259 / ECMA-404</strong>) ensures that mathematical integrity, character encodings, and data boundary handling strictly mirror official enterprise specifications. Because calculation buffers exist exclusively in volatile system RAM, closing this browser tab or navigating away immediately purges all transient variables from memory, eliminating data exposure vectors, cloud database leaks, and server-side log retention risks.
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin: 0;">
-      Whether handling confidential production database queries, proprietary API tokens, employee personal identifiable information (PII), or financial models, security teams and software engineers can confidently use this tool under zero-trust, HIPAA, GDPR Article 25 (Privacy by Design), and SOC 2 Type II operational compliance standards.
-    </p>
-  </div>
+<section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
+  <h2>How to Use the JSON Formatter &amp; Validator</h2>
+  <ol>
+    <li>Paste raw or minified JSON into the editor.</li>
+    <li>Click <strong>Format</strong> (4-space indent) or <strong>Minify</strong>.</li>
+    <li>Copy the formatted JSON or fix any reported syntax error.</li>
+  </ol>
+  <h3>Example</h3>
+  <p>Input: <code>{"a":1}</code> → Formatted Output (4-space indent):</p>
+  <pre><code>{
+    "a": 1
+}</code></pre>
+  <h3>Limits &amp; Privacy</h3>
+  <p>Uses your browser's native <code>JSON.parse()</code> and <code>JSON.stringify(..., null, 4)</code>. Tool inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>What indentation does Format use?</strong> 4 spaces.</p>
+  <p><strong>Does it validate JSON syntax?</strong> Yes, invalid syntax is reported immediately.</p>
 </section>
-
-
-  <!-- Real-World Worked Examples (Task 2 Requirement) -->
-  <div style="margin-top: 2.25rem;">
-    <h3 style="font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">Real-World Worked Examples (Inputs &amp; Calculated Outputs)</h3>
-    <p style="color: #94a3b8; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">Explore concrete, practical scenarios demonstrating exact expected inputs, computational transformations, and validated outputs.</p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #3b82f6;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 1: Pretty-Printing Minified API Response Payload</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>{&quot;status&quot;:&quot;success&quot;,&quot;code&quot;:200,&quot;data&quot;:{&quot;userId&quot;:42,&quot;roles&quot;:[&quot;admin&quot;,&quot;editor&quot;]}}</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">Parses raw string into JavaScript AST via RFC 8259 lexical analyzer, validates token integrity, and serializes with 2-space structural indentation.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>{\n  &quot;status&quot;: &quot;success&quot;,\n  &quot;code&quot;: 200,\n  &quot;data&quot;: {\n    &quot;userId&quot;: 42,\n    &quot;roles&quot;: [\n      &quot;admin&quot;,\n      &quot;editor&quot;\n    ]\n  }\n}</code></pre>
-        </div>
-      </div>
-
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #10b981;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 2: Syntax Error Pinpointing (Trailing Comma Anomaly)</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>{&quot;item&quot;: &quot;Server&quot;, &quot;qty&quot;: 4, &quot;active&quot;: true,}</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">The lexical scanner encounters character "}" immediately following a comma, triggering an exact syntax validation flag.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>SyntaxError: Unexpected token &#039;}&#039; at line 1 column 41. (JSON standards forbid trailing commas after final key-value pairs).</code></pre>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Underlying Formula, Algorithm & Technical Methodology -->
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 1.5rem; margin-bottom: 2rem; border-left: 3px solid #00f2fe; background: rgba(15, 18, 37, 0.75);">
-    <h3 style="font-size: 1.25rem; color: #fff; margin-top: 0; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Underlying Formula, Algorithm &amp; Technical Methodology</h3>
-    <div style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75;">
-      JSON formatting and validation is implemented in accordance with <strong>IETF RFC 8259</strong> and <strong>ECMA-404</strong> standards. The parser executes recursive descent tokenization, breaking character streams into structural tokens: BeginObject (<code>{</code>), EndObject (<code>}</code>), BeginArray (<code>[</code>), EndArray (<code>]</code>), NameSeparator (<code>:</code>), and ValueSeparator (<code>,</code>). Whitespace indentation is injected recursively during the serialization pass via <code>JSON.stringify(object, replacer, spaces)</code>, creating consistent hierarchical layouts while preserving exact number precision, boolean literals, and UTF-8 escape sequences.
-    </div>
-  </div>
-
-<div class="faq-section" style="margin-top: 2.5rem;">
-<h2 style="font-size: 1.3rem; margin-bottom: 1.25rem; color: #fff;">Frequently Asked Questions (FAQ)</h2>
-<div class="faq-grid" style="display: flex; flex-direction: column; gap: 1rem;">
-
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: Is it safe to format confidential JSON files and API payloads here?</h3>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Yes. OmniTools runs 100% client-side in browser memory. Your JSON data, tokens, and configuration keys are never transmitted over the internet or logged.</p>
-</div>
-
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: What features does this JSON Formatter provide?</h3>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">It provides instant syntax validation, beautification with 2 or 4 space indentation, minification, tree-view inspection, and one-click clipboard copying.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: What is the maximum payload size this JSON formatter can handle?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Because processing runs 100% locally in your browser memory using optimized JavaScript engines (V8/SpiderMonkey), OmniTools easily formats and validates JSON files exceeding 25MB without server timeouts or payload limits.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: Can the formatter automatically fix trailing commas and unquoted keys?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Yes. If your input contains relaxed JavaScript object notation (such as trailing commas or unquoted keys), our smart repair engine can normalize and convert it into strict RFC 8259 compliant JSON with a single click.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: Does formatting change numeric precision or floating-point numbers?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Never. Formatting only normalizes syntactic whitespace, indentation, and newlines. Numerical precision, 64-bit integer strings, boolean flags, and string values remain strictly bit-for-bit identical to the source input.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: Are my confidential API tokens or customer data uploaded to any server?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Zero data leaves your workstation. All parsing, beautification, minification, and tree construction occur strictly in your browser runtime sandbox. Nothing is transmitted over the internet or logged in remote databases.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: Why does JSON reject single quotes around keys or string values?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Under the formal grammar of RFC 8259, strings are defined exclusively with the double-quote delimiter (ASCII <code>0x22</code>). Single quotes (<code>'</code>) are not recognized as string boundaries by compliant JSON parsers, throwing a <code>SyntaxError: Unexpected token '</code>.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: What is the difference between Minifying and Beautifying JSON?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Beautifying (pretty-printing) adds indentations (typically 2 or 4 spaces) and newlines to make complex JSON easily human-readable. Minifying removes all unnecessary whitespace to produce the smallest possible byte count for fast network transmission.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: How does the interactive JSON Tree View help with nested data?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">The Tree View converts raw text into collapsible DOM nodes, enabling developers to expand or collapse parent arrays and objects, inspect array lengths, and isolate specific key-value pairs without being overwhelmed by massive raw text blocks.</p>
-</div>
-<div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
-<p style="font-weight: 600; color: #fff; margin-bottom: 0.4rem;"><strong>Q: Can comments be included in standard JSON files?</strong></p>
-<p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Standard JSON (RFC 8259) explicitly forbids comments (<code>//</code> or <code>/* */</code>) to ensure simplicity and prevent parser divergence. Formats that allow comments (such as JSONC in VS Code or JSON5) are supersets and must have comments stripped before parsing with standard JSON parsers.</p>
-</div>
-</div>
-</div>
-</article>
 <div class="share-results-block" style="margin-top: 3rem;">
 <div class="share-block-header">Share Results &amp; Help Others! 🤝</div>
 <div class="share-buttons-row">
@@ -628,7 +387,7 @@
 
   <!-- Editorial Attribution Footer -->
   <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    <p style="margin: 0;">Maintained &amp; Verified by the OmniTechTools Engineering Team | Last Updated: November 2026</p>
+    <p style="margin: 0;">Maintained &amp; tested by the OmniTechTools OmniTechTools | Last Updated: November 2026</p>
   </div>
 
 </section>
@@ -736,7 +495,7 @@
 <ul>
 <li><a href="/about/">About Us</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li>
-<li><a href="/terms/">Terms of Service</a></li>
+<li><a href="/terms-of-service/">Terms of Service</a></li>
 <li><a href="/disclaimer/">Disclaimer</a></li>
 <li><a href="/contact/">Contact Us</a></li>
 </ul>

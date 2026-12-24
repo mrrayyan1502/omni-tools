@@ -225,7 +225,7 @@
 <span>JSON to CSV</span>
 </a>
 <div class="nav-label">Resources</div>
-<a class="nav-item" href="/guides/" id="nav-blog">
+<a class="nav-item" href="/blog/" id="nav-blog">
 <i data-lucide="book-open"></i>
 <span>Engineering Guides</span>
 </a>
@@ -387,37 +387,12 @@
 </div>
 <!-- SEO Educational Guide & FAQ Section -->
 <div class="tool-content glass-card mt-5" style="padding: 2rem;">
-<article class="tool-guide">
-<h2>What is an Online Diff Checker?</h2>
-<p>An online diff checker is an essential developer and writer utility that calculates and visualizes the precise differences (additions, deletions, and modifications) between two pieces of text, source code files, or configuration scripts. Utilizing a robust Longest Common Subsequence (LCS) algorithm, this tool highlights alterations line by line without sending any data over the internet.</p>
-<h3 class="mt-4">Key Features of OmniTools Diff Checker</h3>
-<ul style="line-height: 1.8; color: #cbd5e1; padding-left: 1.25rem;">
-<li><strong>100% Client-Side Privacy:</strong> Your text, confidential source code, and API keys are processed locally inside your web browser. Nothing is ever uploaded to external servers.</li>
-<li><strong>Side-by-Side &amp; Unified Views:</strong> Toggle seamlessly between dual-column split view (ideal for comparing wide code layouts) and unified git-style patches.</li>
-<li><strong>Whitespace &amp; Case Tolerance:</strong> Option to ignore trailing whitespace, carriage returns, or letter case when tracking semantic code changes.</li>
-<li><strong>Direct Unified Patch Export:</strong> Copy standard unified diff format (with <code>---</code> and <code>+++</code> headers) directly into your clipboard for pull requests or terminal patching.</li>
-</ul>
-<h3 class="mt-4">How to Compare Files Online</h3>
-<ol style="line-height: 1.8; color: #cbd5e1; padding-left: 1.25rem;">
-<li>Paste your base or original content into the left panel labeled <strong>Original Text / Code</strong>.</li>
-<li>Paste the updated or revised version into the right panel labeled <strong>Modified Text / Code</strong>.</li>
-<li>The comparison runs immediately. Review the additions highlighted in green and removals highlighted in red.</li>
-<li>Switch between <em>Side by Side</em> and <em>Unified</em> modes as desired, or click <em>Copy Diff Patch</em> to export.</li>
-</ol>
-<h2 class="mt-4">Frequently Asked Questions</h2>
-<div class="faq-item mt-3">
-<h4>Is my code or sensitive data secure?</h4>
-<p>Yes, completely secure. All diff computations are executed in your browser's JavaScript engine. Zero data leaves your computer, making it compliant for proprietary code, NDA documents, and private configurations.</p>
-</div>
-<div class="faq-item mt-3">
-<h4>What file types and programming languages are supported?</h4>
-<p>You can compare any plaintext or programming language file, including JavaScript, TypeScript, Python, HTML/CSS, JSON, YAML, SQL, Markdown, C++, PHP, and raw plain text.</p>
-</div>
-<div class="faq-item mt-3">
-<h4>What is the difference between Side-by-Side and Unified views?</h4>
-<p><strong>Side-by-Side</strong> places original and modified lines in parallel side-by-side columns, making visual inspection intuitive. <strong>Unified view</strong> lists all lines in a single continuous stream with <code>+</code> and <code>-</code> indicators, identical to Git commit diffs.</p>
-</div>
-</article>
+<section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
+  <h2>How to Use Diff Checker</h2>
+  <p>Enter your input or upload your file using the controls above (button, toolSearch, diffViewSideBySideBtn, diffViewUnifiedBtn, diffIgnoreWhitespace, diffIgnoreCase, diffInputOriginal, diffInputModified). Results update in your browser.</p>
+  <h3>Limits &amp; Privacy</h3>
+  <p>Processing runs locally in your browser. Tool inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+</section>
 </div>
 <article class="seo-guide-section glass-card mt-4" style="padding: 1.75rem; margin-top: 2rem;">
 <h2>In-Depth Guide to Text &amp; Code Diff Comparison Algorithms</h2>
@@ -578,13 +553,13 @@
       Under the hood, this utility leverages <strong>Linear-space Myers diff engine calculating the Shortest Edit Script (SES) and Longest Common Subsequence (LCS) directly in client JavaScript.</strong>. Compliance with the governing standards specification (<strong>Myers Difference Algorithm (O(ND))</strong>) ensures that mathematical integrity, character encodings, and data boundary handling strictly mirror official enterprise specifications. Because calculation buffers exist exclusively in volatile system RAM, closing this browser tab or navigating away immediately purges all transient variables from memory, eliminating data exposure vectors, cloud database leaks, and server-side log retention risks.
     </p>
     <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin: 0;">
-      Whether handling confidential production database queries, proprietary API tokens, employee personal identifiable information (PII), or financial models, security teams and software engineers can confidently use this tool under zero-trust, HIPAA, GDPR Article 25 (Privacy by Design), and SOC 2 Type II operational compliance standards.
+      Whether handling confidential production database queries, proprietary API tokens, employee personal identifiable information (PII), or financial models, security teams and OmniTechTools can confidently use this tool under zero-trust, HIPAA, GDPR Article 25 (Privacy by Design), and SOC 2 Type II operational compliance standards.
     </p>
   </div>
 
   <!-- Editorial Attribution Footer -->
   <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    <p style="margin: 0;">Maintained &amp; Verified by the OmniTechTools Engineering Team | Last Updated: November 2026</p>
+    <p style="margin: 0;">Maintained &amp; tested by the OmniTechTools OmniTechTools | Last Updated: November 2026</p>
   </div>
 
 </section>
@@ -761,7 +736,7 @@
 <ul>
 <li><a href="/about/">About Us</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li>
-<li><a href="/terms/">Terms of Service</a></li>
+<li><a href="/terms-of-service/">Terms of Service</a></li>
 <li><a href="/disclaimer/">Disclaimer</a></li>
 <li><a href="/contact/">Contact Us</a></li>
 </ul>
