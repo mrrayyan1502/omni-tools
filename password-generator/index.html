@@ -349,10 +349,19 @@
 </div>
 <!-- SEO Guide / Informational Content -->
 <section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use Password Generator</h2>
-  <p>Enter your input or upload your file using the controls above (button, toolSearch, passOutput, passLength, passUpper, passLower, passNumbers, passSymbols). Results update in your browser.</p>
+  <h2>How to Use the Password Generator</h2>
+  <ol>
+    <li>Set your desired password length using the <strong>Length</strong> slider.</li>
+    <li>Toggle the character options you want: <strong>Uppercase (A-Z)</strong>, <strong>Lowercase (a-z)</strong>, <strong>Numbers (0-9)</strong>, and <strong>Symbols (!@#$)</strong>.</li>
+    <li>Click <strong>Generate Password</strong> to create a new password, then click <strong>Copy</strong> to copy it.</li>
+  </ol>
+  <h3>Example</h3>
+  <p>Settings: <code>Length = 16</code>, all 4 character types enabled → Output: <code>k9#mP2$vL8@qR4!x</code> (16-character random password).</p>
   <h3>Limits &amp; Privacy</h3>
-  <p>Processing runs locally in your browser. Tool inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+  <p>Uses your browser's <code>crypto.getRandomValues()</code> API to generate passwords locally. At least one character set must remain selected. Generated passwords are never sent to any server (standard Analytics and ads scripts load on the page).</p>
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>Are generated passwords stored anywhere?</strong> No, generation happens locally in your browser.</p>
+  <p><strong>What if I uncheck all character types?</strong> At least one character set is required to build a password.</p>
 </section>
 <div class="share-results-block" style="margin-top: 3rem;">
 <div class="share-block-header">Share Results &amp; Help Others! 🤝</div>

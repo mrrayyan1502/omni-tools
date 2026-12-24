@@ -341,10 +341,19 @@
 </div>
 <!-- SEO Content / Rich Informational Guide -->
 <section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use Image Compressor</h2>
-  <p>Enter your input or upload your file using the controls above (button, toolSearch, compressFileInput, compressQuality, compressFormat, btnDownloadCompressed, a11yToggleBtn, a11yContrastBtn). Results update in your browser.</p>
+  <h2>How to Use the Image Compressor</h2>
+  <ol>
+    <li>Select or drop a JPG, PNG, or WebP image into the upload box.</li>
+    <li>Adjust the <strong>Quality</strong> slider and choose your output format (<strong>WebP</strong>, <strong>JPEG</strong>, or <strong>PNG</strong>).</li>
+    <li>Compare the original vs. compressed file size, then click <strong>Download Compressed Image</strong>.</li>
+  </ol>
+  <h3>Example</h3>
+  <p>Input: <code>800×600 PNG</code> at <code>Quality = 0.8</code> (WebP) → Output: Smaller WebP file ready for instant download.</p>
   <h3>Limits &amp; Privacy</h3>
-  <p>Processing runs locally in your browser. Tool inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+  <p>Uses HTML5 Canvas <code>toBlob()</code> in your browser. JPEG and WebP use lossy compression when quality is below 1.0; PNG ignores the quality slider. Images stay in your browser (standard Analytics and ads scripts load on the page).</p>
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>Which format gives the smallest file size?</strong> WebP usually produces the smallest files for web use.</p>
+  <p><strong>Are my photos uploaded?</strong> No, compression runs locally in your browser.</p>
 </section>
 <div class="share-results-block" style="margin-top: 3rem;">
 <div class="share-block-header">Share Results &amp; Help Others! 🤝</div>
