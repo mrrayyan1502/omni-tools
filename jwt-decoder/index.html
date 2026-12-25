@@ -306,10 +306,17 @@
 </div>
 </div>
 </section><section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use Jwt Decoder</h2>
-  <p>Enter your input or upload your file using the controls above (button, toolSearch, jwtInput, a11yToggleBtn, a11yContrastBtn, a11yDyslexicBtn). Results update in your browser.</p>
+  <h2>How to Use the JWT Decoder</h2>
+  <ol>
+    <li>Paste a JSON Web Token (<code>header.payload.signature</code>) into the token input box.</li>
+    <li>The decoded <strong>Header</strong> and <strong>Payload</strong> JSON appear automatically.</li>
+  </ol>
+  <h3>Example</h3>
+  <p>Input: <code>eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.sig</code> → Header: <code>{"alg": "HS256"}</code>, Payload: <code>{"sub": "123"}</code>.</p>
   <h3>Limits &amp; Privacy</h3>
-  <p>Processing runs locally in your browser. Tool inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+  <p>Decodes Base64Url segments in your browser without verifying cryptographic signatures. Tokens stay in your browser (standard Analytics and ads scripts load on the page).</p>
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>Does this verify the JWT signature?</strong> No, it only decodes and displays the Header and Payload.</p>
 </section>
 <!-- TAB: MARKDOWN EDITOR -->
 <!-- TAB: REGEX TESTER -->
