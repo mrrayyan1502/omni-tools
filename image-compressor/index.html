@@ -51,39 +51,49 @@
 <!-- Lucide Icons for clean UI vectors (Critical) -->
 <script defer="" src="https://unpkg.com/lucide@latest"></script>
 <!-- Dynamic SEO Meta Tags (per route) -->
-<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.omnitechtools.com/image-compressor/#app", "name": "Free Image Compressor", "url": "https://www.omnitechtools.com/image-compressor/", "description": "Compress JPG, PNG and WebP images securely in your browser. Reduce image size without uploading files or creating an account.", "applicationCategory": "DeveloperApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "@id": "https://www.omnitechtools.com/image-compressor/#faq", "mainEntity": [{"@type": "Question", "name": "Are my images uploaded to any remote server during compression?", "acceptedAnswer": {"@type": "Answer", "text": "No. OmniTools compresses JPG, PNG, and WebP files entirely within your browser using HTML5 Canvas and local WebAssembly. Your photos never leave your device."}}, {"@type": "Question", "name": "Does compressing an image visibly degrade its quality?", "acceptedAnswer": {"@type": "Answer", "text": "OmniTools uses visually lossless compression algorithms that remove unnecessary metadata and optimize color tables, reducing file size by up to 80% without noticeable quality loss."}}, {"@type": "Question", "name": "What image formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "You can compress JPG, JPEG, PNG, and modern WebP image formats with real-time file size comparison."}}]}]}</script>
-<script type="application/ld+json">
-{
+<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Compress Images Locally in 3 Easy Steps",
-  "description": "Step-by-step instructions for using the Private Client-Side Image Compressor securely in your web browser with zero server data logging.",
-  "totalTime": "PT1M",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Select or Drop Your Image Files",
-      "text": "Drag and drop your JPEG, PNG, or WebP images into the upload dropzone, or click to browse files from your local storage. Files are buffered directly into browser RAM without touching any external cloud server.",
-      "url": "https://www.omnitechtools.com/image-compressor/#guide-how-to-use"
+      "@type": "WebApplication",
+      "@id": "https://www.omnitechtools.com/image-compressor/#app",
+      "name": "Free Image Compressor",
+      "url": "https://www.omnitechtools.com/image-compressor/",
+      "description": "Compress JPG, PNG and WebP images securely in your browser. Reduce image size without uploading files or creating an account.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Adjust Quality and Dimension Settings",
-      "text": "Use the interactive compression slider to balance visual fidelity against file size reduction. Specify custom maximum width/height constraints or convert legacy PNG assets directly into modern WebP format.",
-      "url": "https://www.omnitechtools.com/image-compressor/#guide-how-to-use"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Preview Compression Ratio and Download",
-      "text": "Review real-time before-and-after side-by-side previews and file size reduction statistics. Click \"Download Image\" to save your optimized asset instantly with zero upload or download latency.",
-      "url": "https://www.omnitechtools.com/image-compressor/#guide-how-to-use"
+      "@type": "FAQPage",
+      "@id": "https://www.omnitechtools.com/image-compressor/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which format gives the smallest file size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WebP usually produces the smallest files for web use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my photos uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, compression runs locally in your browser."
+          }
+        }
+      ]
     }
   ]
-}
-</script>
+}</script>
 
 </head>
 <body>
@@ -341,19 +351,19 @@
 </div>
 <!-- SEO Content / Rich Informational Guide -->
 <section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use the Image Compressor</h2>
-  <ol>
-    <li>Select or drop a JPG, PNG, or WebP image into the upload box.</li>
-    <li>Adjust the <strong>Quality</strong> slider and choose your output format (<strong>WebP</strong>, <strong>JPEG</strong>, or <strong>PNG</strong>).</li>
-    <li>Compare the original vs. compressed file size, then click <strong>Download Optimized Image</strong>.</li>
-  </ol>
-  <h3>Example</h3>
-  <p>Input: <code>800×600 PNG</code> at <code>Quality = 0.8</code> (WebP) → Output: Smaller WebP file ready for instant download.</p>
-  <h3>Limits &amp; Privacy</h3>
-  <p>Uses HTML5 Canvas <code>toBlob()</code> in your browser. JPEG and WebP use lossy compression when quality is below 1.0; PNG ignores the quality slider. Images stay in your browser (standard Analytics and ads scripts load on the page).</p>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>Which format gives the smallest file size?</strong> WebP usually produces the smallest files for web use.</p>
-  <p><strong>Are my photos uploaded?</strong> No, compression runs locally in your browser.</p>
+<h2>How to Use the Image Compressor</h2>
+<ol>
+<li>Select or drop a JPG, PNG, or WebP image into the upload box.</li>
+<li>Adjust the <strong>Quality</strong> slider and choose your output format (<strong>WebP</strong>, <strong>JPEG</strong>, or <strong>PNG</strong>).</li>
+<li>Compare the original vs. compressed file size, then click <strong>Download Optimized Image</strong>.</li>
+</ol>
+<h3>Example</h3>
+<p>Input: <code>800×600 PNG</code> at <code>Quality = 0.8</code> (WebP) → Output: Smaller WebP file ready for instant download.</p>
+<h3>Limits &amp; Privacy</h3>
+<p>Uses HTML5 Canvas <code>toBlob()</code> in your browser. JPEG and WebP use lossy compression when quality is below 1.0; PNG ignores the quality slider. Images stay in your browser (standard Analytics and ads scripts load on the page).</p>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Which format gives the smallest file size?</strong> WebP usually produces the smallest files for web use.</p>
+<p><strong>Are my photos uploaded?</strong> No, compression runs locally in your browser.</p>
 </section>
 <div class="share-results-block" style="margin-top: 3rem;">
 <div class="share-block-header">Share Results &amp; Help Others! 🤝</div>
@@ -394,12 +404,9 @@
 <a class="btn btn-outline" href="/css-box-shadow/" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">CSS Shadows</a>
 </div>
 </div>
-
-  <!-- Editorial Attribution Footer -->
-  <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    
-  </div>
-
+<!-- Editorial Attribution Footer -->
+<div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
+</div>
 </section>
 <!-- TAB 4: CSS STUDIO -->
 <!-- TAB 5: FINANCE CALCULATOR -->
@@ -552,7 +559,7 @@
 </div>
 </div>
 </div>
-<aside aria-label="Privacy & Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
+<aside aria-label="Privacy &amp; Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
 <p><strong>Privacy &amp; Cookie Choices (GDPR &amp; CCPA Compliant)</strong><br/>OmniTechTools uses essential client-side storage and optional analytics/advertising cookies to deliver serverless utilities and support free access. We never access, log, or share your locally processed tool inputs. You can accept or decline non-essential cookies at any time. <a href="/privacy-policy/" style="color: var(--primary); text-decoration: underline;">Read Privacy Policy</a>.</p>
 <div>
 <button class="btn btn-outline" onclick="setAnalyticsConsent(false)" type="button">Decline All</button>

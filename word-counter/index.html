@@ -51,39 +51,41 @@
 <!-- Lucide Icons for clean UI vectors (Critical) -->
 <script defer="" src="https://unpkg.com/lucide@latest"></script>
 <!-- Dynamic SEO Meta Tags (per route) -->
-<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.omnitechtools.com/word-counter/#app", "name": "Free Word & Character Counter with Reading Time", "url": "https://www.omnitechtools.com/word-counter/", "description": "Count words, characters, sentences and estimated reading time instantly in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "@id": "https://www.omnitechtools.com/word-counter/#faq", "mainEntity": [{"@type": "Question", "name": "What metrics does this word counter track?", "acceptedAnswer": {"@type": "Answer", "text": "It counts words, total characters, characters without spaces, sentences, paragraphs, reading time, and speaking time."}}, {"@type": "Question", "name": "Is there any text character limit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Because text is processed in your local browser memory, you can analyze articles or code documents of any length."}}]}]}</script>
-<script type="application/ld+json">
-{
+<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Analyze Word, Character and Reading Metrics in 3 Easy Steps",
-  "description": "Step-by-step instructions for using the Word & Character Counter securely in your web browser with zero server data logging.",
-  "totalTime": "PT1M",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Paste or Type Your Draft Text",
-      "text": "Type or paste your blog post, essay, social media caption, or technical documentation into the input editor. Analysis occurs in real time with zero keystroke delay.",
-      "url": "https://www.omnitechtools.com/word-counter/#guide-how-to-use"
+      "@type": "WebApplication",
+      "@id": "https://www.omnitechtools.com/word-counter/#app",
+      "name": "Free Word & Character Counter with Reading Time",
+      "url": "https://www.omnitechtools.com/word-counter/",
+      "description": "Count words, characters, sentences and estimated reading time instantly in your browser.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Review Instant Statistical Metrics",
-      "text": "Inspect live metrics including word count, character count (with and without whitespace), sentence count, paragraph count, and average reading time estimated at 200 words per minute.",
-      "url": "https://www.omnitechtools.com/word-counter/#guide-how-to-use"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Verify Social Platform Character Limits",
-      "text": "Check progress bars against popular platform constraints including Twitter/X (280 chars), LinkedIn post limits, meta description thresholds (160 chars), and title tag limits (60 chars).",
-      "url": "https://www.omnitechtools.com/word-counter/#guide-how-to-use"
+      "@type": "FAQPage",
+      "@id": "https://www.omnitechtools.com/word-counter/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is reading time estimated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Based on an average reading speed of ~200 words per minute."
+          }
+        }
+      ]
     }
   ]
-}
-</script>
+}</script>
 
 </head>
 <body>
@@ -318,17 +320,17 @@
 </div>
 </div>
 </section><section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use the Word &amp; Character Counter</h2>
-  <ol>
-    <li>Paste or type your text into the editor box.</li>
-    <li>Word count, character count, sentences, and estimated reading time update automatically as you type.</li>
-  </ol>
-  <h3>Example</h3>
-  <p>Input: <code>one two three four five</code> → Output: <code>5</code> words, <code>23</code> characters.</p>
-  <h3>Limits &amp; Privacy</h3>
-  <p>Runs locally in your browser with no character limit beyond browser memory. Inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>How is reading time estimated?</strong> Based on an average reading speed of ~200 words per minute.</p>
+<h2>How to Use the Word &amp; Character Counter</h2>
+<ol>
+<li>Paste or type your text into the editor box.</li>
+<li>Word count, character count, sentences, and estimated reading time update automatically as you type.</li>
+</ol>
+<h3>Example</h3>
+<p>Input: <code>one two three four five</code> → Output: <code>5</code> words, <code>23</code> characters.</p>
+<h3>Limits &amp; Privacy</h3>
+<p>Runs locally in your browser with no character limit beyond browser memory. Inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+<h3>Frequently Asked Questions</h3>
+<p><strong>How is reading time estimated?</strong> Based on an average reading speed of ~200 words per minute.</p>
 </section>
 <!-- TAB: LOREM IPSUM -->
 <!-- TAB: UUID GENERATOR -->
@@ -461,7 +463,7 @@
 </div>
 </div>
 </div>
-<aside aria-label="Privacy & Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
+<aside aria-label="Privacy &amp; Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
 <p><strong>Privacy &amp; Cookie Choices (GDPR &amp; CCPA Compliant)</strong><br/>OmniTechTools uses essential client-side storage and optional analytics/advertising cookies to deliver serverless utilities and support free access. We never access, log, or share your locally processed tool inputs. You can accept or decline non-essential cookies at any time. <a href="/privacy-policy/" style="color: var(--primary); text-decoration: underline;">Read Privacy Policy</a>.</p>
 <div>
 <button class="btn btn-outline" onclick="setAnalyticsConsent(false)" type="button">Decline All</button>

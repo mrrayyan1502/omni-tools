@@ -51,39 +51,49 @@
 <!-- Lucide Icons for clean UI vectors (Critical) -->
 <script defer="" src="https://unpkg.com/lucide@latest"></script>
 <!-- Dynamic SEO Meta Tags (per route) -->
-<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.omnitechtools.com/url-encoder/#app", "name": "Free URL Encoder & Decoder Online", "url": "https://www.omnitechtools.com/url-encoder/", "description": "Encode or decode URL components and special characters safely in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "@id": "https://www.omnitechtools.com/url-encoder/#faq", "mainEntity": [{"@type": "Question", "name": "Why is URL encoding necessary?", "acceptedAnswer": {"@type": "Answer", "text": "Certain characters like spaces, query delimiters, and ampersands have special meanings in URLs. Encoding converts them into safe percent-encoded escape sequences."}}, {"@type": "Question", "name": "Can I decode percent-encoded URLs back to plain text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can instantly toggle between URL encoding and decoding with one click."}}]}]}</script>
-<script type="application/ld+json">
-{
+<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Encode and Decode URL Strings in 3 Easy Steps",
-  "description": "Step-by-step instructions for using the URL Encoder & Decoder securely in your web browser with zero server data logging.",
-  "totalTime": "PT1M",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Paste Your URL or Query Parameter String",
-      "text": "Enter raw URLs, query strings, or URI components containing special characters, non-ASCII symbols, or reserved delimiters.",
-      "url": "https://www.omnitechtools.com/url-encoder/#guide-how-to-use"
+      "@type": "WebApplication",
+      "@id": "https://www.omnitechtools.com/url-encoder/#app",
+      "name": "Free URL Encoder & Decoder Online",
+      "url": "https://www.omnitechtools.com/url-encoder/",
+      "description": "Encode or decode URL components and special characters safely in your browser.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Choose Encode or Decode Mode",
-      "text": "Select \"Encode\" to replace reserved characters with percent-encoded octets (e.g. spaces become %20), or \"Decode\" to restore human-readable text.",
-      "url": "https://www.omnitechtools.com/url-encoder/#guide-how-to-use"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Inspect and Copy Result",
-      "text": "Review the encoded URI components, verify parameter parsing, and copy the clean output for API endpoints, HTTP requests, or web links.",
-      "url": "https://www.omnitechtools.com/url-encoder/#guide-how-to-use"
+      "@type": "FAQPage",
+      "@id": "https://www.omnitechtools.com/url-encoder/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why are spaces encoded as %20?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard encodeURIComponent encodes spaces as %20 for safe URL query parameters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this send my URLs to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, encoding and decoding happen locally in your browser."
+          }
+        }
+      ]
     }
   ]
-}
-</script>
+}</script>
 
 </head>
 <body>
@@ -315,19 +325,19 @@
 </div>
 </div>
 </section><section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use the URL Encoder &amp; Decoder</h2>
-  <ol>
-    <li>Paste a URL or query string into the input box.</li>
-    <li>Choose <strong>Encode</strong> (uses <code>encodeURIComponent</code>) or <strong>Decode</strong> (uses <code>decodeURIComponent</code>).</li>
-    <li>Copy the converted result.</li>
-  </ol>
-  <h3>Example</h3>
-  <p>Input: <code>hello world?</code> → Encoded Output: <code>hello%20world%3F</code></p>
-  <h3>Limits &amp; Privacy</h3>
-  <p>Processes strings locally in your browser using standard JavaScript URI encoding. Malformed percent-sequences will show an error. Tool inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>Why are spaces encoded as %20?</strong> Standard <code>encodeURIComponent</code> encodes spaces as <code>%20</code> for safe URL query parameters.</p>
-  <p><strong>Does this send my URLs to a server?</strong> No, encoding and decoding happen locally in your browser.</p>
+<h2>How to Use the URL Encoder &amp; Decoder</h2>
+<ol>
+<li>Paste a URL or query string into the input box.</li>
+<li>Choose <strong>Encode</strong> (uses <code>encodeURIComponent</code>) or <strong>Decode</strong> (uses <code>decodeURIComponent</code>).</li>
+<li>Copy the converted result.</li>
+</ol>
+<h3>Example</h3>
+<p>Input: <code>hello world?</code> → Encoded Output: <code>hello%20world%3F</code></p>
+<h3>Limits &amp; Privacy</h3>
+<p>Processes strings locally in your browser using standard JavaScript URI encoding. Malformed percent-sequences will show an error. Tool inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Why are spaces encoded as %20?</strong> Standard <code>encodeURIComponent</code> encodes spaces as <code>%20</code> for safe URL query parameters.</p>
+<p><strong>Does this send my URLs to a server?</strong> No, encoding and decoding happen locally in your browser.</p>
 </section>
 <!-- TAB 18: BLOG POST 1 - QR CODES -->
 <!-- TAB 19: BLOG POST 2 - IMAGE COMPRESSION -->
@@ -457,7 +467,7 @@
 </div>
 </div>
 </div>
-<aside aria-label="Privacy & Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
+<aside aria-label="Privacy &amp; Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
 <p><strong>Privacy &amp; Cookie Choices (GDPR &amp; CCPA Compliant)</strong><br/>OmniTechTools uses essential client-side storage and optional analytics/advertising cookies to deliver serverless utilities and support free access. We never access, log, or share your locally processed tool inputs. You can accept or decline non-essential cookies at any time. <a href="/privacy-policy/" style="color: var(--primary); text-decoration: underline;">Read Privacy Policy</a>.</p>
 <div>
 <button class="btn btn-outline" onclick="setAnalyticsConsent(false)" type="button">Decline All</button>

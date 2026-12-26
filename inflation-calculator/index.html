@@ -51,39 +51,41 @@
 <!-- Lucide Icons for clean UI vectors (Critical) -->
 <script defer="" src="https://unpkg.com/lucide@latest"></script>
 <!-- Dynamic SEO Meta Tags (per route) -->
-<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.omnitechtools.com/inflation-calculator/#app", "name": "Inflation Calculator", "url": "https://www.omnitechtools.com/inflation-calculator/", "description": "Estimate how inflation may affect future purchasing power using your chosen amount, rate and time period.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "@id": "https://www.omnitechtools.com/inflation-calculator/#faq", "mainEntity": [{"@type": "Question", "name": "How does inflation affect future purchasing power?", "acceptedAnswer": {"@type": "Answer", "text": "Inflation erodes money's purchasing power over time, meaning future dollars will buy fewer goods and services than they do today."}}, {"@type": "Question", "name": "What formula is used for inflation calculation?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator applies standard compound inflation rate formulas across your specified timeframe to compute future purchasing power equivalents."}}]}]}</script>
-<script type="application/ld+json">
-{
+<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Calculate Inflation and Purchasing Power in 3 Easy Steps",
-  "description": "Step-by-step instructions for using the Historical Inflation & Purchasing Power Calculator securely in your web browser with zero server data logging.",
-  "totalTime": "PT1M",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Enter Monetary Amount and Starting Year",
-      "text": "Input the original dollar amount you want to evaluate and select the historical baseline start year from available historical records.",
-      "url": "https://www.omnitechtools.com/inflation-calculator/#guide-how-to-use"
+      "@type": "WebApplication",
+      "@id": "https://www.omnitechtools.com/inflation-calculator/#app",
+      "name": "Inflation Calculator",
+      "url": "https://www.omnitechtools.com/inflation-calculator/",
+      "description": "Estimate how inflation may affect future purchasing power using your chosen amount, rate and time period.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Select Target Comparison Year",
-      "text": "Choose your target comparison year (including current year) to observe cumulative purchasing power depreciation and cost-of-living adjustments.",
-      "url": "https://www.omnitechtools.com/inflation-calculator/#guide-how-to-use"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Review Cumulative Inflation Rate and Equivalent Worth",
-      "text": "Inspect the inflation multiplier, cumulative percentage increase, and the equivalent purchasing power required today to match historic value.",
-      "url": "https://www.omnitechtools.com/inflation-calculator/#guide-how-to-use"
+      "@type": "FAQPage",
+      "@id": "https://www.omnitechtools.com/inflation-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does it use live CPI data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it projects purchasing power using the annual rate you enter."
+          }
+        }
+      ]
     }
   ]
-}
-</script>
+}</script>
 
 </head>
 <body>
@@ -334,18 +336,18 @@
 </div>
 <p class="calculator-disclaimer" role="note"><strong>Important:</strong> Results are illustrative estimates, not financial advice or a guarantee of future returns. Rates, inflation, taxes, fees and market performance can change.</p><!-- SEO Guide / Informational Content -->
 <section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use the Inflation Calculator</h2>
-  <ol>
-    <li>Select your currency and enter your <strong>Starting Capital</strong>.</li>
-    <li>Set the <strong>Expected Annual Inflation Rate (%)</strong> and <strong>Number of Years</strong>.</li>
-    <li>View the projected future purchasing power and cumulative value loss immediately.</li>
-  </ol>
-  <h3>Example</h3>
-  <p>Input: <code>Capital = 1,000</code>, <code>Inflation = 3%</code>, <code>Years = 10</code> → Output: Purchasing power drops to ~<code>744.09</code>.</p>
-  <h3>Limits &amp; Privacy</h3>
-  <p>Uses a constant annual inflation rate formula in your browser. Inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>Does it use live CPI data?</strong> No, it projects purchasing power using the annual rate you enter.</p>
+<h2>How to Use the Inflation Calculator</h2>
+<ol>
+<li>Select your currency and enter your <strong>Starting Capital</strong>.</li>
+<li>Set the <strong>Expected Annual Inflation Rate (%)</strong> and <strong>Number of Years</strong>.</li>
+<li>View the projected future purchasing power and cumulative value loss immediately.</li>
+</ol>
+<h3>Example</h3>
+<p>Input: <code>Capital = 1,000</code>, <code>Inflation = 3%</code>, <code>Years = 10</code> → Output: Purchasing power drops to ~<code>744.09</code>.</p>
+<h3>Limits &amp; Privacy</h3>
+<p>Uses a constant annual inflation rate formula in your browser. Inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Does it use live CPI data?</strong> No, it projects purchasing power using the annual rate you enter.</p>
 </section>
 <div class="share-results-block" style="margin-top: 3rem;">
 <div class="share-block-header">Share Results &amp; Help Others! 🤝</div>
@@ -386,12 +388,9 @@
 <a class="btn btn-outline" href="/css-box-shadow/" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">CSS Shadows</a>
 </div>
 </div>
-
-  <!-- Editorial Attribution Footer -->
-  <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    
-  </div>
-
+<!-- Editorial Attribution Footer -->
+<div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
+</div>
 </section>
 <!-- TAB 17: BLOG MAIN VIEW -->
 <!-- TAB: JWT DECODER -->
@@ -531,7 +530,7 @@
 </div>
 </div>
 </div>
-<aside aria-label="Privacy & Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
+<aside aria-label="Privacy &amp; Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
 <p><strong>Privacy &amp; Cookie Choices (GDPR &amp; CCPA Compliant)</strong><br/>OmniTechTools uses essential client-side storage and optional analytics/advertising cookies to deliver serverless utilities and support free access. We never access, log, or share your locally processed tool inputs. You can accept or decline non-essential cookies at any time. <a href="/privacy-policy/" style="color: var(--primary); text-decoration: underline;">Read Privacy Policy</a>.</p>
 <div>
 <button class="btn btn-outline" onclick="setAnalyticsConsent(false)" type="button">Decline All</button>

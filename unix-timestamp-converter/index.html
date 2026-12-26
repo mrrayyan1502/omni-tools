@@ -51,39 +51,41 @@
 <!-- Lucide Icons for clean UI vectors (Critical) -->
 <script defer="" src="https://unpkg.com/lucide@latest"></script>
 <!-- Dynamic SEO Meta Tags (per route) -->
-<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.omnitechtools.com/unix-timestamp-converter/#app", "name": "Unix Timestamp & Epoch Converter Online", "url": "https://www.omnitechtools.com/unix-timestamp-converter/", "description": "Convert Unix epoch timestamps to human-readable UTC and local dates. Live clock, millisecond support and relative time tracking.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "@id": "https://www.omnitechtools.com/unix-timestamp-converter/#faq", "mainEntity": [{"@type": "Question", "name": "What is Unix Epoch time?", "acceptedAnswer": {"@type": "Answer", "text": "Unix time is the number of elapsed seconds since 00:00:00 UTC on January 1, 1970. It provides a timezone-independent integer format widely used across operating systems, databases, and APIs."}}, {"@type": "Question", "name": "Does this converter support milliseconds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tool automatically detects whether your timestamp input is in seconds (10 digits) or milliseconds (13 digits) and converts it accurately."}}, {"@type": "Question", "name": "What is the Year 2038 Problem?", "acceptedAnswer": {"@type": "Answer", "text": "Legacy 32-bit systems store timestamps as signed 32-bit integers, which will overflow on January 19, 2038. Modern 64-bit systems are completely immune to this limitation."}}]}]}</script>
-<script type="application/ld+json">
-{
+<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Convert Unix Timestamps and Human Dates in 3 Easy Steps",
-  "description": "Step-by-step instructions for using the Unix Timestamp Converter securely in your web browser with zero server data logging.",
-  "totalTime": "PT1M",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Enter Epoch Timestamp or Calendar Date",
-      "text": "Input a 10-digit (seconds) or 13-digit (milliseconds) Unix timestamp, or pick a human-readable date and time from the interactive picker.",
-      "url": "https://www.omnitechtools.com/unix-timestamp-converter/#guide-how-to-use"
+      "@type": "WebApplication",
+      "@id": "https://www.omnitechtools.com/unix-timestamp-converter/#app",
+      "name": "Unix Timestamp & Epoch Converter Online",
+      "url": "https://www.omnitechtools.com/unix-timestamp-converter/",
+      "description": "Convert Unix epoch timestamps to human-readable UTC and local dates. Live clock, millisecond support and relative time tracking.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Select Target Timezones and Formats",
-      "text": "View conversion results across UTC, ISO 8601, RFC 2822, and your local workstation timezone with daylight saving time calculations.",
-      "url": "https://www.omnitechtools.com/unix-timestamp-converter/#guide-how-to-use"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Inspect Relative Time and Copy Timestamp",
-      "text": "Review elapsed or remaining relative time (e.g. \"2 hours ago\" or \"in 3 days\") and copy the epoch timestamp for database and API records.",
-      "url": "https://www.omnitechtools.com/unix-timestamp-converter/#guide-how-to-use"
+      "@type": "FAQPage",
+      "@id": "https://www.omnitechtools.com/unix-timestamp-converter/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does it support both seconds and milliseconds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, 10-digit (seconds) and 13-digit (milliseconds) timestamps are supported."
+          }
+        }
+      ]
     }
   ]
-}
-</script>
+}</script>
 
 </head>
 <body>
@@ -367,24 +369,21 @@
 </div>
 <!-- SEO & Educational Guide Section -->
 <section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use the Unix Timestamp Converter</h2>
-  <ol>
-    <li>Enter a Unix epoch timestamp (seconds or milliseconds) to convert it to UTC and local date/time.</li>
-    <li>Or pick a human-readable date and time to convert it into a Unix timestamp.</li>
-  </ol>
-  <h3>Example</h3>
-  <p>Input: <code>1700000000</code> → Output: <code>2023-11-14 22:13:20 UTC</code>.</p>
-  <h3>Limits &amp; Privacy</h3>
-  <p>Uses your browser's JavaScript <code>Date</code> object locally (standard Analytics and ads scripts load on the page).</p>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>Does it support both seconds and milliseconds?</strong> Yes, 10-digit (seconds) and 13-digit (milliseconds) timestamps are supported.</p>
+<h2>How to Use the Unix Timestamp Converter</h2>
+<ol>
+<li>Enter a Unix epoch timestamp (seconds or milliseconds) to convert it to UTC and local date/time.</li>
+<li>Or pick a human-readable date and time to convert it into a Unix timestamp.</li>
+</ol>
+<h3>Example</h3>
+<p>Input: <code>1700000000</code> → Output: <code>2023-11-14 22:13:20 UTC</code>.</p>
+<h3>Limits &amp; Privacy</h3>
+<p>Uses your browser's JavaScript <code>Date</code> object locally (standard Analytics and ads scripts load on the page).</p>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Does it support both seconds and milliseconds?</strong> Yes, 10-digit (seconds) and 13-digit (milliseconds) timestamps are supported.</p>
 </section>
-
-  <!-- Editorial Attribution Footer -->
-  <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    
-  </div>
-
+<!-- Editorial Attribution Footer -->
+<div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
+</div>
 </section>
 <!-- TAB: CRYPTOGRAPHIC HASH GENERATOR -->
 <!-- TAB: JSON TO CSV & CSV TO JSON CONVERTER -->
@@ -500,7 +499,7 @@
 </div>
 </div>
 </div>
-<aside aria-label="Privacy & Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
+<aside aria-label="Privacy &amp; Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
 <p><strong>Privacy &amp; Cookie Choices (GDPR &amp; CCPA Compliant)</strong><br/>OmniTechTools uses essential client-side storage and optional analytics/advertising cookies to deliver serverless utilities and support free access. We never access, log, or share your locally processed tool inputs. You can accept or decline non-essential cookies at any time. <a href="/privacy-policy/" style="color: var(--primary); text-decoration: underline;">Read Privacy Policy</a>.</p>
 <div>
 <button class="btn btn-outline" onclick="setAnalyticsConsent(false)" type="button">Decline All</button>

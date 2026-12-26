@@ -51,39 +51,41 @@
 <!-- Lucide Icons for clean UI vectors (Critical) -->
 <script defer="" src="https://unpkg.com/lucide@latest"></script>
 <!-- Dynamic SEO Meta Tags (per route) -->
-<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.omnitechtools.com/diff-checker/#app", "name": "Free Online Diff Checker", "url": "https://www.omnitechtools.com/diff-checker/", "description": "Compare two text or code files side-by-side online. Highlight character and line-by-line differences with additions and deletions instantly in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "@id": "https://www.omnitechtools.com/diff-checker/#faq", "mainEntity": [{"@type": "Question", "name": "Is my code or sensitive text uploaded to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All comparison and diff calculations occur 100% locally in your web browser. Nothing is ever sent to or stored on any server."}}, {"@type": "Question", "name": "What is the difference between Side-by-Side and Unified view?", "acceptedAnswer": {"@type": "Answer", "text": "Side-by-Side mode presents the original and modified texts in two parallel columns. Unified mode merges the changes into a single stream with + and - line markers, just like Git diffs."}}, {"@type": "Question", "name": "Can I copy the diff results as a patch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can click the Copy Diff Patch button to instantly copy standard unified diff text ready for code reviews or terminal patching."}}]}]}</script>
-<script type="application/ld+json">
-{
+<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Compare Text and Code Differences in 3 Easy Steps",
-  "description": "Step-by-step instructions for using the Text & Code Diff Checker securely in your web browser with zero server data logging.",
-  "totalTime": "PT1M",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Input Your Original Text or Source Code",
-      "text": "Paste the base or original version of your text, JSON, configuration file, or source code into the left pane, or click \"Load Sample\" to explore example data.",
-      "url": "https://www.omnitechtools.com/diff-checker/#guide-how-to-use"
+      "@type": "WebApplication",
+      "@id": "https://www.omnitechtools.com/diff-checker/#app",
+      "name": "Free Online Diff Checker",
+      "url": "https://www.omnitechtools.com/diff-checker/",
+      "description": "Compare two text or code files side-by-side online. Highlight character and line-by-line differences with additions and deletions instantly in your browser.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Input the Modified Version and Configure Options",
-      "text": "Paste the altered or updated version into the right pane. Configure comparison parameters such as ignoring trailing whitespace, ignoring letter casing, or stripping blank lines.",
-      "url": "https://www.omnitechtools.com/diff-checker/#guide-how-to-use"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Analyze Highlighted Diffs in Split or Unified View",
-      "text": "Toggle between Side-by-Side (Split) and Unified diff perspectives. Green highlights denote additions, red highlights denote deletions, and line numbers provide immediate reference for code reviews.",
-      "url": "https://www.omnitechtools.com/diff-checker/#guide-how-to-use"
+      "@type": "FAQPage",
+      "@id": "https://www.omnitechtools.com/diff-checker/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I ignore whitespace or case differences?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, use the Ignore Whitespace and Ignore Case checkboxes."
+          }
+        }
+      ]
     }
   ]
-}
-</script>
+}</script>
 
 </head>
 <body>
@@ -297,339 +299,58 @@
 <!-- TAB: BLOG ARTICLE - META TAGS -->
 <!-- TAB: BLOG ARTICLE - INFLATION -->
 <!-- 5 HIGH-TRAFFIC TOOLS PANELS -->
-<section class="tab-panel active" id="panel-diff-checker">
-<div class="panel-header">
-<h1 class="panel-title">Free Online Diff Checker</h1>
-<p>Compare two text or code files side-by-side or unified. Detect additions, removals, and modifications line-by-line with 100% client-side privacy.</p>
+
+<!-- Real-World Worked Examples (Task 2 Requirement) -->
+<div style="margin-top: 2.25rem;">
+<h3 style="font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">Real-World Worked Examples (Inputs &amp; Calculated Outputs)</h3>
+<p style="color: #94a3b8; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">Explore concrete, practical scenarios demonstrating exact expected inputs, computational transformations, and validated outputs.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+<div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #3b82f6;">
+<h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 1: Software Configuration Parameter Modification</h4>
+<div style="margin-bottom: 0.75rem;">
+<span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
+<pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Left Original: "max_connections = 100\ntimeout_seconds = 30\nenable_ssl = false"\nRight Modified: "max_connections = 250\ntimeout_seconds = 30\nenable_ssl = true\nretry_limit = 5"</code></pre>
 </div>
-<!-- Diff Toolbar -->
-<div class="glass-card mb-4" style="padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
-<div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-<div class="btn-group" role="group" style="display: flex; background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 2px; border: 1px solid rgba(255, 255, 255, 0.08);">
-<button class="btn btn-sm active" id="diffViewSideBySideBtn" onclick="setDiffViewMode('split')" style="border-radius: 6px; font-size: 0.82rem; padding: 6px 12px;" type="button">
-<i data-lucide="columns"></i> Side by Side
-                                </button>
-<button class="btn btn-sm" id="diffViewUnifiedBtn" onclick="setDiffViewMode('unified')" style="border-radius: 6px; font-size: 0.82rem; padding: 6px 12px;" type="button">
-<i data-lucide="align-justify"></i> Unified
-                                </button>
-</div>
-<label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #94a3b8; cursor: pointer; margin-left: 0.5rem;">
-<input id="diffIgnoreWhitespace" onchange="compareDiff()" style="accent-color: #3b82f6;" type="checkbox"/>
-                                Ignore Whitespace
-                            </label>
-<label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #94a3b8; cursor: pointer; margin-left: 0.25rem;">
-<input id="diffIgnoreCase" onchange="compareDiff()" style="accent-color: #3b82f6;" type="checkbox"/>
-                                Ignore Case
-                            </label>
-</div>
-<div style="display: flex; align-items: center; gap: 0.5rem;">
-<button class="btn btn-outline btn-sm" onclick="loadDiffSample('code')" type="button">
-<i data-lucide="code-2"></i> Sample Code
-                            </button>
-<button class="btn btn-outline btn-sm" onclick="loadDiffSample('text')" type="button">
-<i data-lucide="file-text"></i> Sample Text
-                            </button>
-<button class="btn btn-outline btn-sm" onclick="swapDiffText()" title="Swap Original &amp; Modified" type="button">
-<i data-lucide="arrow-left-right"></i> Swap
-                            </button>
-<button class="btn btn-outline btn-sm" onclick="clearDiffInputs()" title="Clear all" type="button">
-<i data-lucide="trash-2"></i> Clear
-                            </button>
-</div>
-</div>
-<!-- Input Grid -->
-<div class="tool-workspace grid-2 mb-4">
-<div class="glass-card" style="padding: 1.25rem;">
-<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-<label style="font-weight: 600; font-size: 0.9rem; color: #f87171; display: flex; align-items: center; gap: 0.4rem;">
-<i data-lucide="file-minus" style="width: 16px; height: 16px;"></i> Original Text / Code
-                                </label>
-<span class="text-muted" id="diffOrigLineCount" style="font-size: 0.78rem;">0 lines</span>
-</div>
-<textarea class="input-field" id="diffInputOriginal" oninput="compareDiff()" placeholder="Paste original text or code here..." rows="12" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; resize: vertical; line-height: 1.5;"></textarea>
-</div>
-<div class="glass-card" style="padding: 1.25rem;">
-<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-<label style="font-weight: 600; font-size: 0.9rem; color: #4ade80; display: flex; align-items: center; gap: 0.4rem;">
-<i data-lucide="file-plus" style="width: 16px; height: 16px;"></i> Modified Text / Code
-                                </label>
-<span class="text-muted" id="diffModLineCount" style="font-size: 0.78rem;">0 lines</span>
-</div>
-<textarea class="input-field" id="diffInputModified" oninput="compareDiff()" placeholder="Paste modified text or code here..." rows="12" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; resize: vertical; line-height: 1.5;"></textarea>
-</div>
-</div>
-<!-- Stats Bar -->
-<div class="glass-card mb-4" id="diffStatsBar" style="padding: 0.85rem 1.25rem; display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-left: 4px solid #3b82f6;">
-<div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.9rem;">
-<span>Added: <strong id="diffStatAdded" style="color: #22c55e;">+0</strong></span>
-<span>Removed: <strong id="diffStatRemoved" style="color: #ef4444;">-0</strong></span>
-<span>Unchanged: <strong id="diffStatUnchanged" style="color: #94a3b8;">0</strong></span>
-<span>Similarity: <strong id="diffStatSimilarity" style="color: #60a5fa;">100%</strong></span>
+<div style="margin-bottom: 0.75rem;">
+<span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
+<p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">Tokenizes each payload by newline characters, constructs a two-dimensional comparison grid, calculates the Longest Common Subsequence (LCS), and flags modified lines 1 and 3, identical line 2, and added line 4.</p>
 </div>
 <div>
-<button class="btn btn-outline btn-sm" onclick="copyDiffOutput()">
-<i data-lucide="copy"></i> Copy Diff Patch
-                            </button>
+<span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
+<pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Identified: 2 Line Replacements, 1 Line Insertion (retry_limit = 5), 0 Deletions. Net diff: +2 lines.</code></pre>
 </div>
 </div>
-<!-- Diff Output Container -->
-<div class="glass-card mb-4" id="diffOutputContainer" style="display: none; padding: 1.25rem;">
-<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-<h3 style="font-size: 1rem; font-weight: 600; color: #f1f5f9; display: flex; align-items: center; gap: 0.5rem;">
-<i data-lucide="check-circle-2" style="color: #22c55e;"></i> Comparison Results
-                            </h3>
-<div style="display: flex; gap: 0.75rem; font-size: 0.78rem;">
-<span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span style="display:inline-block; width:10px; height:10px; border-radius:2px; background:rgba(239, 68, 68, 0.4);"></span> Removed</span>
-<span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span style="display:inline-block; width:10px; height:10px; border-radius:2px; background:rgba(34, 197, 94, 0.4);"></span> Added</span>
+<div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #10b981;">
+<h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 2: In-Line Word-Level Copywriting Comparison</h4>
+<div style="margin-bottom: 0.75rem;">
+<span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
+<pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Original: "Our software is the fastest tool on the market."\nModified: "Our platform is the most secure tool on the market."</code></pre>
+</div>
+<div style="margin-bottom: 0.75rem;">
+<span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
+<p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">Executes word-level whitespace tokenization to detect intra-line edits without replacing the entire sentence block.</p>
+</div>
+<div>
+<span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
+<pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Replaced "software" with "platform" and "fastest" with "most secure".</code></pre>
 </div>
 </div>
-<div class="diff-container" id="diffOutputContent"></div>
 </div>
-<!-- SEO Educational Guide & FAQ Section -->
-<div class="tool-content glass-card mt-5" style="padding: 2rem;">
-<section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use the Diff Checker</h2>
-  <ol>
-    <li>Paste your original text/code on the left and modified text/code on the right.</li>
-    <li>Switch between <strong>Side by Side</strong> and <strong>Unified</strong> view, or toggle <strong>Ignore Whitespace</strong> / <strong>Ignore Case</strong>.</li>
-    <li>Added and removed lines are highlighted automatically.</li>
-  </ol>
-  <h3>Example</h3>
-  <p>Original: <code>line 1</code> vs. Modified: <code>line 2</code> → Output: <code>line 1</code> marked removed, <code>line 2</code> marked added.</p>
-  <h3>Limits &amp; Privacy</h3>
-  <p>Compares text locally in your browser. Inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>Can I ignore whitespace or case differences?</strong> Yes, use the Ignore Whitespace and Ignore Case checkboxes.</p>
-</section>
 </div>
-<article class="seo-guide-section glass-card mt-4" style="padding: 1.75rem; margin-top: 2rem;">
-<h2>In-Depth Guide to Text &amp; Code Diff Comparison Algorithms</h2>
-<p>A diff checker is an essential developer and writer tool designed to calculate, visualize, and analyze differences between two versions of text, source code, configuration files, or data schemas. From version control systems like Git to legal contract redlining and editorial revisions, identifying insertions, deletions, and line-by-line modifications with typographic precision saves hours of manual review and prevents costly production bugs.</p>
-
-<!-- Developer Monetization Callout Box -->
-<div class="developer-callout-box" style="margin: 1.5rem 0; padding: 1.25rem 1.5rem; background: linear-gradient(135deg, rgba(34, 197, 94, 0.05), rgba(59, 130, 246, 0.08)); border: 1px solid rgba(34, 197, 94, 0.2); border-radius: 10px;">
-  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-    <div>
-      <span style="display: inline-block; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: rgba(34, 197, 94, 0.2); color: #22c55e; border-radius: 4px; margin-bottom: 0.4rem;">Developer Collaboration Stack</span>
-      <h4 style="color: #fff; font-size: 1.05rem; margin: 0;">Automated Code Reviews &amp; Git Patch Workflows</h4>
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">For team-wide continuous integration and automated branch diffing, pipe your unified patches directly into GitHub Actions or GitLab CI runners with automated linting checks.</p>
-    </div>
-    <a href="/markdown-editor/" class="btn btn-outline btn-sm" style="border-color: #22c55e; color: #22c55e; white-space: nowrap;">Open Markdown Editor</a>
-  </div>
-</div>
-
-<h3 style="margin-top: 1.5rem; font-size: 1.15rem; color: #fff;">1. How Difference Algorithms Compute Changes</h3>
-<p>Under the hood, difference engines rely on classic computer science algorithms, primarily variations of the <strong>Longest Common Subsequence (LCS)</strong> problem and Eugene Myers' O(ND) Difference Algorithm:</p>
-<ul style="line-height: 1.8; color: #cbd5e1; padding-left: 1.25rem;">
-<li><strong>Myers' Difference Algorithm:</strong> The gold standard used by Git and OmniTools. It treats the comparison problem as finding the shortest edit path through an edit graph, minimizing both time complexity and memory overhead. The computational complexity is bounded by <code>O((N+M)D)</code>, where <code>N</code> and <code>M</code> represent document lengths and <code>D</code> is the total edit distance.</li>
-<li><strong>Character-Level vs. Word-Level Granularity:</strong> While standard diff tools only highlight entire lines, OmniTools performs sub-line inline highlighting to spotlight the exact word, punctuation mark, or variable name that was edited.</li>
-<li><strong>Whitespace &amp; Line Ending Normalization:</strong> Operating systems differ in line endings (Windows CRLF <code>\r\n</code> vs. Unix LF <code>\n</code>). Our tool provides options to normalize line endings and ignore trailing whitespace so false positives don't clutter your inspection.</li>
-</ul>
-
-<h3 style="margin-top: 1.75rem; font-size: 1.2rem; color: #fff;">2. Comparison of Text Difference &amp; Similarity Algorithms</h3>
-<p>Selecting the appropriate difference engine depends on whether your payload is code, natural language, or raw binary. The following reference table outlines how difference algorithms behave across technical metrics:</p>
-
-<div style="overflow-x: auto; margin: 1.25rem 0;">
-  <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;">
-    <thead>
-      <tr style="background: rgba(255,255,255,0.06); color: #fff; border-bottom: 2px solid rgba(34,197,94,0.3);">
-        <th style="padding: 10px 14px;">Algorithm Name</th>
-        <th style="padding: 10px 14px;">Time Complexity</th>
-        <th style="padding: 10px 14px;">Space Complexity</th>
-        <th style="padding: 10px 14px;">Granularity Type</th>
-        <th style="padding: 10px 14px;">Primary Industry Application</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #22c55e;">Myers O(ND) Algorithm</td>
-        <td style="padding: 9px 14px;"><code>O((N+M)D)</code></td>
-        <td style="padding: 9px 14px;"><code>O(N+M)</code></td>
-        <td style="padding: 9px 14px;">Line &amp; Character</td>
-        <td style="padding: 9px 14px;">Git version control, Linux diff utility, OmniTools</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #60a5fa;">Hunt-Szymanski LCS</td>
-        <td style="padding: 9px 14px;"><code>O((r + N) log N)</code></td>
-        <td style="padding: 9px 14px;"><code>O(r)</code></td>
-        <td style="padding: 9px 14px;">Line-based LCS</td>
-        <td style="padding: 9px 14px;">Early UNIX diff implementations, sparse file differences</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #f5af19;">Levenshtein Distance</td>
-        <td style="padding: 9px 14px;"><code>O(N × M)</code></td>
-        <td style="padding: 9px 14px;"><code>O(min(N,M))</code></td>
-        <td style="padding: 9px 14px;">Single Character</td>
-        <td style="padding: 9px 14px;">Spell checkers, fuzzy string search, bioinformatics DNA</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #eab308;">Patience Diff</td>
-        <td style="padding: 9px 14px;"><code>O(N log N)</code></td>
-        <td style="padding: 9px 14px;"><code>O(N)</code></td>
-        <td style="padding: 9px 14px;">Semantic Blocks</td>
-        <td style="padding: 9px 14px;">Bazaar VCS, Git option for heavily refactored code blocks</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #a855f7;">Histogram Diff</td>
-        <td style="padding: 9px 14px;"><code>O(N × D)</code></td>
-        <td style="padding: 9px 14px;"><code>O(N)</code></td>
-        <td style="padding: 9px 14px;">Frequency Matching</td>
-        <td style="padding: 9px 14px;">JGit diff engine, low-occurrence anchor matching</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #ec4899;">Jaccard Similarity</td>
-        <td style="padding: 9px 14px;"><code>O(N + M)</code></td>
-        <td style="padding: 9px 14px;"><code>O(N + M)</code></td>
-        <td style="padding: 9px 14px;">Token Set Overlap</td>
-        <td style="padding: 9px 14px;">Plagiarism detection, document deduplication, SEO audits</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-        <td style="padding: 9px 14px; font-weight: bold; color: #14b8a6;">Unified Diff Format</td>
-        <td style="padding: 9px 14px;">N/A (Format)</td>
-        <td style="padding: 9px 14px;">Linear stream</td>
-        <td style="padding: 9px 14px;">Hunk Headers (<code>@@</code>)</td>
-        <td style="padding: 9px 14px;">Pull request code reviews, terminal patch utility (RFC 3284)</td>
-      </tr>
-      <tr>
-        <td style="padding: 9px 14px; font-weight: bold; color: #00f2fe;">Split (Side-by-Side)</td>
-        <td style="padding: 9px 14px;">N/A (Visual)</td>
-        <td style="padding: 9px 14px;">Dual scroll buffer</td>
-        <td style="padding: 9px 14px;">Parallel line grid</td>
-        <td style="padding: 9px 14px;">IDE code merging, legal contract redlining, editorial QA</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h3 style="margin-top: 1.75rem; font-size: 1.2rem; color: #fff;">3. Real-World Developer Production Scenarios</h3>
-<p>Diff inspection is a critical phase of professional software development and technical editing. Below are two typical production scenarios where private in-browser diffing is vital:</p>
-
-<div style="margin: 1.25rem 0; padding: 1.25rem; background: rgba(255,255,255,0.02); border-left: 4px solid #22c55e; border-radius: 0 8px 8px 0;">
-  <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.5rem;">Scenario A: Resolving Subtle Kubernetes Manifest &amp; Terraform State Drift</h4>
-  <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; color: #cbd5e1;">
-    DevOps engineers maintaining cloud infrastructure frequently face configuration drift between staging and production Kubernetes YAML manifests. An unintended change in a resource memory limit (e.g., <code>512Mi</code> vs <code>512M</code>) or an inverted boolean flag (<code>readOnlyRootFilesystem: true</code>) can trigger cascading container crashes. Pasting production configs into OmniTools Diff Checker highlights the exact character change in green and red with whitespace normalization enabled, catching deployment regressions before pushing code to cluster orchestrators.
-  </p>
-</div>
-
-<div style="margin: 1.25rem 0; padding: 1.25rem; background: rgba(255,255,255,0.02); border-left: 4px solid #60a5fa; border-radius: 0 8px 8px 0;">
-  <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.5rem;">Scenario B: Reviewing Proprietary API Contracts &amp; NDA Redlines Offline</h4>
-  <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; color: #cbd5e1;">
-    Legal counsel and enterprise architects routinely review confidential master service agreements (MSAs) and unreleased GraphQL/OpenAPI schema specifications. Uploading these documents to public cloud diff websites creates severe data leak liabilities and breaches non-disclosure agreements. Because OmniTools executes entirely within local browser memory with zero network requests, enterprise teams inspect confidential clauses and API payload schemas with complete peace of mind.
-  </p>
-</div>
-
-<h3 style="margin-top: 1.5rem; font-size: 1.15rem; color: #fff;">4. Unified vs. Split (Side-by-Side) Comparison Views</h3>
-<p>OmniTools offers two distinct visual comparison modes tailored to different workflows:</p>
-<ul style="line-height: 1.8; color: #cbd5e1; padding-left: 1.25rem;">
-<li><strong>Side-by-Side (Split) View:</strong> Positions the original text on the left and the modified version on the right. Synchronized scrollbars allow you to visually align large paragraphs, making it ideal for code reviews and prose editing.</li>
-<li><strong>Unified Inline View:</strong> Merges both versions into a single chronological stream, marking deleted lines with a red background and minus sign (<code>-</code>) and inserted lines with a green background and plus sign (<code>+</code>), matching the standard <code>git diff</code> output.</li>
-</ul>
-
-
-<!-- Visible "How to Use This Tool (3 Easy Steps)" Guide & Technical Architecture (AdSense & Rich Snippets) -->
-<section class="how-to-guide" id="guide-how-to-use" style="margin-top: 3rem;">
-  <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
-    <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary);">User Guide &amp; Technical Reference</span>
-    <h2 style="font-size: 1.6rem; color: #fff; margin-top: 0.35rem; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">How to Compare Text and Code Differences in 3 Easy Steps</h2>
-    <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin: 0;">Follow this comprehensive step-by-step walkthrough to get the most accurate, secure, and privacy-focused results from our Text & Code Diff Checker. Everything executes strictly on your workstation with zero external network overhead.</p>
-  </div>
-
-  <div class="how-to-steps">
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">1</div>
-      <h3 class="how-to-step-title">Input Your Original Text or Source Code</h3>
-      <p class="how-to-step-desc">Paste the base or original version of your text, JSON, configuration file, or source code into the left pane, or click "Load Sample" to explore example data.</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">2</div>
-      <h3 class="how-to-step-title">Input the Modified Version and Configure Options</h3>
-      <p class="how-to-step-desc">Paste the altered or updated version into the right pane. Configure comparison parameters such as ignoring trailing whitespace, ignoring letter casing, or stripping blank lines.</p>
-    </div>
-    <div class="how-to-step-card">
-      <div class="how-to-step-badge">3</div>
-      <h3 class="how-to-step-title">Analyze Highlighted Diffs in Split or Unified View</h3>
-      <p class="how-to-step-desc">Toggle between Side-by-Side (Split) and Unified diff perspectives. Green highlights denote additions, red highlights denote deletions, and line numbers provide immediate reference for code reviews.</p>
-    </div>
-  </div>
-
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 2rem; border-left: 3px solid var(--primary); background: rgba(15, 18, 37, 0.65);">
-    <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Technical Architecture &amp; Client-Side Privacy Guarantees</h3>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Unlike conventional web utilities that transmit your sensitive payloads, code snippets, tokens, and documents over public networks to remote cloud servers, the OmniTechTools <strong>Text & Code Diff Checker</strong> operates on a strict serverless client-side paradigm. All computational routines, parsing logic, validation passes, and memory allocations occur within your browser's sandboxed JavaScript execution thread (V8 on Chrome/Edge/Brave, SpiderMonkey on Firefox, and JavaScriptCore on Safari).
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin-bottom: 1rem;">
-      Under the hood, this utility leverages <strong>Linear-space Myers diff engine calculating the Shortest Edit Script (SES) and Longest Common Subsequence (LCS) directly in client JavaScript.</strong>. Compliance with the governing standards specification (<strong>Myers Difference Algorithm (O(ND))</strong>) ensures that mathematical integrity, character encodings, and data boundary handling strictly mirror official enterprise specifications. Because calculation buffers exist exclusively in volatile system RAM, closing this browser tab or navigating away immediately purges all transient variables from memory, eliminating data exposure vectors, cloud database leaks, and server-side log retention risks.
-    </p>
-    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75; margin: 0;">
-      Whether handling confidential production database queries, proprietary API tokens, employee personal identifiable information (PII), or financial models, security teams and OmniTechTools can confidently use this tool under zero-trust, HIPAA, GDPR Article 25 (Privacy by Design), and SOC 2 Type II operational compliance standards.
-    </p>
-  </div>
-
-  <!-- Editorial Attribution Footer -->
-  <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    
-  </div>
-
-</section>
-
-
-  <!-- Real-World Worked Examples (Task 2 Requirement) -->
-  <div style="margin-top: 2.25rem;">
-    <h3 style="font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">Real-World Worked Examples (Inputs &amp; Calculated Outputs)</h3>
-    <p style="color: #94a3b8; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">Explore concrete, practical scenarios demonstrating exact expected inputs, computational transformations, and validated outputs.</p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #3b82f6;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 1: Software Configuration Parameter Modification</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Left Original: &quot;max_connections = 100\ntimeout_seconds = 30\nenable_ssl = false&quot;\nRight Modified: &quot;max_connections = 250\ntimeout_seconds = 30\nenable_ssl = true\nretry_limit = 5&quot;</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">Tokenizes each payload by newline characters, constructs a two-dimensional comparison grid, calculates the Longest Common Subsequence (LCS), and flags modified lines 1 and 3, identical line 2, and added line 4.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Identified: 2 Line Replacements, 1 Line Insertion (retry_limit = 5), 0 Deletions. Net diff: +2 lines.</code></pre>
-        </div>
-      </div>
-
-      <div class="glass-card" style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #10b981;">
-        <h4 style="color: #fff; font-size: 1.05rem; margin-top: 0; margin-bottom: 0.75rem;">Example 2: In-Line Word-Level Copywriting Comparison</h4>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #38bdf8;">Sample Input:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Original: &quot;Our software is the fastest tool on the market.&quot;\nModified: &quot;Our platform is the most secure tool on the market.&quot;</code></pre>
-        </div>
-        <div style="margin-bottom: 0.75rem;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #a78bfa;">Step-by-Step Processing:</span>
-          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0.25rem 0 0 0;">Executes word-level whitespace tokenization to detect intra-line edits without replacing the entire sentence block.</p>
-        </div>
-        <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: #34d399;">Calculated Output:</span>
-          <pre style="background: rgba(0,0,0,0.3); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto; margin-top: 0.25rem; white-space: pre-wrap;"><code>Replaced &quot;software&quot; with &quot;platform&quot; and &quot;fastest&quot; with &quot;most secure&quot;.</code></pre>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Underlying Formula, Algorithm & Technical Methodology -->
-  <div class="glass-card" style="padding: 1.75rem; margin-top: 1.5rem; margin-bottom: 2rem; border-left: 3px solid #00f2fe; background: rgba(15, 18, 37, 0.75);">
-    <h3 style="font-size: 1.25rem; color: #fff; margin-top: 0; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Underlying Formula, Algorithm &amp; Technical Methodology</h3>
-    <div style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75;">
+<!-- Underlying Formula, Algorithm & Technical Methodology -->
+<div class="glass-card" style="padding: 1.75rem; margin-top: 1.5rem; margin-bottom: 2rem; border-left: 3px solid #00f2fe; background: rgba(15, 18, 37, 0.75);">
+<h3 style="font-size: 1.25rem; color: #fff; margin-top: 0; margin-bottom: 0.75rem; font-family: 'Outfit', sans-serif;">Underlying Formula, Algorithm &amp; Technical Methodology</h3>
+<div style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.75;">
       Our diff engine executes an optimized implementation of the <strong>Myers Difference Algorithm</strong> ($O(ND)$ time complexity where $N$ is the sum of text lengths and $D$ is the size of the minimum edit script). The algorithm models the comparison as a directed acyclic graph (DAG) where horizontal edges represent character/token deletions, vertical edges represent insertions, and diagonal edges represent matching tokens. By computing the shortest path across this edit graph, the engine produces minimal edit scripts guaranteeing the most intuitive representation of additions and deletions.
     </div>
-  </div>
-
+</div>
 <div class="faq-section" style="margin-top: 2rem;">
 <h2 style="font-size: 1.2rem; margin-bottom: 1rem; color: #fff;">Frequently Asked Questions (FAQ)</h2>
 <div class="faq-grid" style="display: flex; flex-direction: column; gap: 1rem;">
-
 <div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
 <h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: Is my code or sensitive text uploaded to any server?</h3>
 <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">No. All comparison and diff calculations occur 100% locally in your web browser. Nothing is ever sent to or stored on any server.</p>
 </div>
-
 <div class="faq-item glass-card" style="padding: 1.25rem 1.5rem;">
 <h3 style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; font-family: 'Outfit';">Q: Can I copy the diff results as a patch?</h3>
 <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin: 0;">Yes. You can click the Copy Diff Patch button to instantly copy standard unified diff text ready for code reviews or terminal patching.</p>
@@ -754,6 +475,20 @@
 <p>© 2026 OmniTools Suite. Privacy-focused browser tools for creators and developers.</p>
 </div>
 </footer>
+</section><section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
+  <h2>How to Use the Diff Checker</h2>
+  <ol>
+    <li>Paste your original text/code on the left and modified text/code on the right.</li>
+    <li>Switch between <strong>Side by Side</strong> and <strong>Unified</strong> view, or toggle <strong>Ignore Whitespace</strong> / <strong>Ignore Case</strong>.</li>
+    <li>Added and removed lines are highlighted automatically.</li>
+  </ol>
+  <h3>Example</h3>
+  <p>Original: <code>line 1</code> vs. Modified: <code>line 2</code> → Output: <code>line 1</code> marked removed, <code>line 2</code> marked added.</p>
+  <h3>Limits &amp; Privacy</h3>
+  <p>Compares text locally in your browser. Inputs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>Can I ignore whitespace or case differences?</strong> Yes, use the Ignore Whitespace and Ignore Case checkboxes.</p>
+</section>
 </main></div>
 </div>
 <!-- Accessibility Widget -->
@@ -784,7 +519,7 @@
 </div>
 </div>
 </div>
-<aside aria-label="Privacy & Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
+<aside aria-label="Privacy &amp; Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
 <p><strong>Privacy &amp; Cookie Choices (GDPR &amp; CCPA Compliant)</strong><br/>OmniTechTools uses essential client-side storage and optional analytics/advertising cookies to deliver serverless utilities and support free access. We never access, log, or share your locally processed tool inputs. You can accept or decline non-essential cookies at any time. <a href="/privacy-policy/" style="color: var(--primary); text-decoration: underline;">Read Privacy Policy</a>.</p>
 <div>
 <button class="btn btn-outline" onclick="setAnalyticsConsent(false)" type="button">Decline All</button>

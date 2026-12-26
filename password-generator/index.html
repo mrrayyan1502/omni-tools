@@ -51,39 +51,49 @@
 <!-- Lucide Icons for clean UI vectors (Critical) -->
 <script defer="" src="https://unpkg.com/lucide@latest"></script>
 <!-- Dynamic SEO Meta Tags (per route) -->
-<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.omnitechtools.com/password-generator/#app", "name": "Secure Password Generator & Strength Checker", "url": "https://www.omnitechtools.com/password-generator/", "description": "Generate strong random passwords locally with custom length, characters and an easy-to-understand strength estimate.", "applicationCategory": "DeveloperApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "@id": "https://www.omnitechtools.com/password-generator/#faq", "mainEntity": [{"@type": "Question", "name": "How cryptographically secure are passwords created by OmniTools?", "acceptedAnswer": {"@type": "Answer", "text": "OmniTools uses the browser's crypto.getRandomValues API, providing cryptographically strong pseudo-random numbers that resist brute-force and dictionary attacks."}}, {"@type": "Question", "name": "Are generated passwords saved anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Never. Passwords are generated exclusively on your local device. Once you close or reload the browser tab, the data is completely purged from memory."}}]}]}</script>
-<script type="application/ld+json">
-{
+<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Generate Cryptographically Secure Passwords in 3 Easy Steps",
-  "description": "Step-by-step instructions for using the Cryptographic Secure Password Generator securely in your web browser with zero server data logging.",
-  "totalTime": "PT1M",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Configure Password Length and Entropy Requirements",
-      "text": "Select your target password character length (from 8 to 128 characters) using the interactive slider. For high-security master credentials and API tokens, 20+ characters is recommended.",
-      "url": "https://www.omnitechtools.com/password-generator/#guide-how-to-use"
+      "@type": "WebApplication",
+      "@id": "https://www.omnitechtools.com/password-generator/#app",
+      "name": "Secure Password Generator & Strength Checker",
+      "url": "https://www.omnitechtools.com/password-generator/",
+      "description": "Generate strong random passwords locally with custom length, characters and an easy-to-understand strength estimate.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Select Character Sets and Entropy Rules",
-      "text": "Toggle uppercase letters (A-Z), lowercase letters (a-z), decimal numerals (0-9), and high-entropy special symbols (!@#$%^&*). Exclude ambiguous characters (like 0, O, l, 1) if physical transcription is required.",
-      "url": "https://www.omnitechtools.com/password-generator/#guide-how-to-use"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Generate and Copy via Web Cryptography API",
-      "text": "Click \"Generate Password\" to produce an unguessable token using cryptographically secure pseudorandom number generators. Click \"Copy Password\" to safely transfer it to your password manager.",
-      "url": "https://www.omnitechtools.com/password-generator/#guide-how-to-use"
+      "@type": "FAQPage",
+      "@id": "https://www.omnitechtools.com/password-generator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are generated passwords stored anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, generation happens locally in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I uncheck all character types?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least one character set is required to build a password."
+          }
+        }
+      ]
     }
   ]
-}
-</script>
+}</script>
 
 </head>
 <body>
@@ -349,19 +359,19 @@
 </div>
 <!-- SEO Guide / Informational Content -->
 <section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use the Password Generator</h2>
-  <ol>
-    <li>Set your desired password length using the <strong>Length</strong> slider.</li>
-    <li>Toggle <strong>Uppercase (A-Z)</strong>, <strong>Lowercase (a-z)</strong>, <strong>Numbers (0-9)</strong>, and <strong>Symbols (!@#$)</strong> — the password updates automatically whenever any option changes.</li>
-    <li>Click the <strong>Copy</strong> icon button next to the password field to copy it to your clipboard.</li>
-  </ol>
-  <h3>Example</h3>
-  <p>Settings: <code>Length = 16</code>, all 4 character types enabled → Output: <code>k9#mP2$vL8@qR4!x</code> (16-character random password).</p>
-  <h3>Limits &amp; Privacy</h3>
-  <p>Uses your browser's <code>crypto.getRandomValues()</code> API to generate passwords locally. At least one character set must remain selected. Generated passwords are never sent to any server (standard Analytics and ads scripts load on the page).</p>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>Are generated passwords stored anywhere?</strong> No, generation happens locally in your browser.</p>
-  <p><strong>What if I uncheck all character types?</strong> At least one character set is required to build a password.</p>
+<h2>How to Use the Password Generator</h2>
+<ol>
+<li>Set your desired password length using the <strong>Length</strong> slider.</li>
+<li>Toggle <strong>Uppercase (A-Z)</strong>, <strong>Lowercase (a-z)</strong>, <strong>Numbers (0-9)</strong>, and <strong>Symbols (!@#$)</strong> — the password updates automatically whenever any option changes.</li>
+<li>Click the <strong>Copy</strong> icon button next to the password field to copy it to your clipboard.</li>
+</ol>
+<h3>Example</h3>
+<p>Settings: <code>Length = 16</code>, all 4 character types enabled → Output: <code>k9#mP2$vL8@qR4!x</code> (16-character random password).</p>
+<h3>Limits &amp; Privacy</h3>
+<p>Uses your browser's <code>crypto.getRandomValues()</code> API to generate passwords locally. At least one character set must remain selected. Generated passwords are never sent to any server (standard Analytics and ads scripts load on the page).</p>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Are generated passwords stored anywhere?</strong> No, generation happens locally in your browser.</p>
+<p><strong>What if I uncheck all character types?</strong> At least one character set is required to build a password.</p>
 </section>
 <div class="share-results-block" style="margin-top: 3rem;">
 <div class="share-block-header">Share Results &amp; Help Others! 🤝</div>
@@ -402,12 +412,9 @@
 <a class="btn btn-outline" href="/css-box-shadow/" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">CSS Shadows</a>
 </div>
 </div>
-
-  <!-- Editorial Attribution Footer -->
-  <div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
-    
-  </div>
-
+<!-- Editorial Attribution Footer -->
+<div class="editorial-attribution" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; font-size: 0.88rem; color: #94a3b8;">
+</div>
 </section>
 <!-- TAB 14: BASE64 ENCODER & DECODER -->
 <!-- TAB 15: META TAG GENERATOR & PREVIEWER -->
@@ -550,7 +557,7 @@
 </div>
 </div>
 </div>
-<aside aria-label="Privacy & Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
+<aside aria-label="Privacy &amp; Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
 <p><strong>Privacy &amp; Cookie Choices (GDPR &amp; CCPA Compliant)</strong><br/>OmniTechTools uses essential client-side storage and optional analytics/advertising cookies to deliver serverless utilities and support free access. We never access, log, or share your locally processed tool inputs. You can accept or decline non-essential cookies at any time. <a href="/privacy-policy/" style="color: var(--primary); text-decoration: underline;">Read Privacy Policy</a>.</p>
 <div>
 <button class="btn btn-outline" onclick="setAnalyticsConsent(false)" type="button">Decline All</button>

@@ -51,39 +51,57 @@
 <!-- Lucide Icons for clean UI vectors (Critical) -->
 <script defer="" src="https://unpkg.com/lucide@latest"></script>
 <!-- Dynamic SEO Meta Tags (per route) -->
-<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.omnitechtools.com/uuid-generator/#app", "name": "Free UUID v4 Generator", "url": "https://www.omnitechtools.com/uuid-generator/", "description": "Generate cryptographically random UUID v4 identifiers locally in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "@id": "https://www.omnitechtools.com/uuid-generator/#faq", "mainEntity": [{"@type": "Question", "name": "What is UUID version 4?", "acceptedAnswer": {"@type": "Answer", "text": "UUID v4 is a 128-bit universally unique identifier generated using random bytes, ensuring unique identification across distributed systems."}}, {"@type": "Question", "name": "Are the generated UUIDs random?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They are generated using the Web Cryptography API, making accidental collision statistically negligible."}}]}]}</script>
-<script type="application/ld+json">
-{
+<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Generate RFC-Compliant UUIDs in 3 Easy Steps",
-  "description": "Step-by-step instructions for using the UUID / GUID Generator securely in your web browser with zero server data logging.",
-  "totalTime": "PT1M",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Choose UUID Version and Batch Quantity",
-      "text": "Select your preferred UUID version (Version 4 Random or Version 1 Time-based) and specify how many unique identifiers to generate (from 1 to 500).",
-      "url": "https://www.omnitechtools.com/uuid-generator/#guide-how-to-use"
+      "@type": "WebApplication",
+      "@id": "https://www.omnitechtools.com/uuid-generator/#app",
+      "name": "Free UUID v4 Generator",
+      "url": "https://www.omnitechtools.com/uuid-generator/",
+      "description": "Generate cryptographically random UUID v4 identifiers locally in your browser.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Configure Formatting and Case Options",
-      "text": "Toggle standard hyphenation (8-4-4-4-12 format), uppercase or lowercase output, or wrap in quotes/braces for SQL and JSON insertion.",
-      "url": "https://www.omnitechtools.com/uuid-generator/#guide-how-to-use"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Generate and Copy Unique IDs",
-      "text": "Click \"Generate UUIDs\" to produce collision-resistant identifiers using cryptographic random entropy. Copy individually or as a complete batch.",
-      "url": "https://www.omnitechtools.com/uuid-generator/#guide-how-to-use"
+      "@type": "FAQPage",
+      "@id": "https://www.omnitechtools.com/uuid-generator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which UUID version is generated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Version 4 (random) only; there is no v1/v5 selector."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the maximum batch size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 1,000 UUIDs at once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are these suitable for database primary keys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, 122 random bits make collisions practically negligible."
+          }
+        }
+      ]
     }
   ]
-}
-</script>
+}</script>
 
 </head>
 <body>
@@ -310,20 +328,20 @@
 </div>
 </div>
 </section><section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use the UUID v4 Generator</h2>
-  <ol>
-    <li>Enter the number of UUIDs you need (1 to 1,000).</li>
-    <li>Click <strong>Generate</strong> to create random Version 4 UUIDs.</li>
-    <li>Click <strong>Copy</strong> to copy all generated identifiers to your clipboard.</li>
-  </ol>
-  <h3>Example</h3>
-  <p>Input: <code>Count = 1</code> → Output: <code>d8ddd5df-2096-475f-886c-a4c78c77fb5d</code> (36-character hyphenated UUID v4).</p>
-  <h3>Limits &amp; Privacy</h3>
-  <p>Generates Version 4 (random) UUIDs only, up to 1,000 per batch, using your browser's Web Crypto API (<code>crypto.randomUUID()</code> / <code>crypto.getRandomValues()</code>). Tool inputs and generated IDs stay in your browser (standard Analytics and ads scripts load on the page).</p>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>Which UUID version is generated?</strong> Version 4 (random) only; there is no v1/v5 selector.</p>
-  <p><strong>What is the maximum batch size?</strong> Up to 1,000 UUIDs at once.</p>
-  <p><strong>Are these suitable for database primary keys?</strong> Yes, 122 random bits make collisions practically negligible.</p>
+<h2>How to Use the UUID v4 Generator</h2>
+<ol>
+<li>Enter the number of UUIDs you need (1 to 1,000).</li>
+<li>Click <strong>Generate</strong> to create random Version 4 UUIDs.</li>
+<li>Click <strong>Copy</strong> to copy all generated identifiers to your clipboard.</li>
+</ol>
+<h3>Example</h3>
+<p>Input: <code>Count = 1</code> → Output: <code>d8ddd5df-2096-475f-886c-a4c78c77fb5d</code> (36-character hyphenated UUID v4).</p>
+<h3>Limits &amp; Privacy</h3>
+<p>Generates Version 4 (random) UUIDs only, up to 1,000 per batch, using your browser's Web Crypto API (<code>crypto.randomUUID()</code> / <code>crypto.getRandomValues()</code>). Tool inputs and generated IDs stay in your browser (standard Analytics and ads scripts load on the page).</p>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Which UUID version is generated?</strong> Version 4 (random) only; there is no v1/v5 selector.</p>
+<p><strong>What is the maximum batch size?</strong> Up to 1,000 UUIDs at once.</p>
+<p><strong>Are these suitable for database primary keys?</strong> Yes, 122 random bits make collisions practically negligible.</p>
 </section>
 <!-- TAB: URL ENCODER -->
 <!-- TAB 18: BLOG POST 1 - QR CODES -->
@@ -454,7 +472,7 @@
 </div>
 </div>
 </div>
-<aside aria-label="Privacy & Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
+<aside aria-label="Privacy &amp; Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
 <p><strong>Privacy &amp; Cookie Choices (GDPR &amp; CCPA Compliant)</strong><br/>OmniTechTools uses essential client-side storage and optional analytics/advertising cookies to deliver serverless utilities and support free access. We never access, log, or share your locally processed tool inputs. You can accept or decline non-essential cookies at any time. <a href="/privacy-policy/" style="color: var(--primary); text-decoration: underline;">Read Privacy Policy</a>.</p>
 <div>
 <button class="btn btn-outline" onclick="setAnalyticsConsent(false)" type="button">Decline All</button>

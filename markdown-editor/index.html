@@ -51,39 +51,41 @@
 <!-- Lucide Icons for clean UI vectors (Critical) -->
 <script defer="" src="https://unpkg.com/lucide@latest"></script>
 <!-- Dynamic SEO Meta Tags (per route) -->
-<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.omnitechtools.com/markdown-editor/#app", "name": "Free Live Markdown Editor & Preview", "url": "https://www.omnitechtools.com/markdown-editor/", "description": "Write Markdown and preview the formatted result live in your browser with no signup or document upload.", "applicationCategory": "DeveloperApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "@id": "https://www.omnitechtools.com/markdown-editor/#faq", "mainEntity": [{"@type": "Question", "name": "Does the OmniTools Markdown editor support live preview?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It offers a live split-screen editor with instant formatting, table rendering, task lists, code block syntax highlighting, and export to MD or HTML."}}, {"@type": "Question", "name": "Are my drafts saved if I close the tab?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, active markdown drafts are automatically stored in your browser's localStorage so you can resume writing without losing work."}}]}]}</script>
-<script type="application/ld+json">
-{
+<meta content="index,follow,max-image-preview:large" name="robots"/><script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Write, Preview and Export Markdown in 3 Easy Steps",
-  "description": "Step-by-step instructions for using the Live Markdown Editor & Previewer securely in your web browser with zero server data logging.",
-  "totalTime": "PT1M",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Write or Paste Your Markdown Source",
-      "text": "Enter your GitHub Flavored Markdown (GFM) text into the left pane. Syntax support includes headings, tables, blockquotes, fenced code blocks, task lists, and math notation.",
-      "url": "https://www.omnitechtools.com/markdown-editor/#guide-how-to-use"
+      "@type": "WebApplication",
+      "@id": "https://www.omnitechtools.com/markdown-editor/#app",
+      "name": "Free Live Markdown Editor & Preview",
+      "url": "https://www.omnitechtools.com/markdown-editor/",
+      "description": "Write Markdown and preview the formatted result live in your browser with no signup or document upload.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Review Real-Time Rendered HTML",
-      "text": "Watch your formatted output render instantly in the right preview pane with synchronized scrolling, typography styling, and syntax-highlighted code blocks.",
-      "url": "https://www.omnitechtools.com/markdown-editor/#guide-how-to-use"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Export Formatted HTML or Markdown Document",
-      "text": "Click \"Copy HTML\" to transfer the raw markup directly to your CMS or website builder, or click \"Download Markdown\" to save your clean .md file locally.",
-      "url": "https://www.omnitechtools.com/markdown-editor/#guide-how-to-use"
+      "@type": "FAQPage",
+      "@id": "https://www.omnitechtools.com/markdown-editor/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does it update live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, the preview updates as you type."
+          }
+        }
+      ]
     }
   ]
-}
-</script>
+}</script>
 
 </head>
 <body>
@@ -303,17 +305,17 @@
 </div>
 </div>
 </section><section class="seo-article-section glass-card" style="margin-top:2rem;padding:2rem;">
-  <h2>How to Use the Live Markdown Editor</h2>
-  <ol>
-    <li>Type or paste Markdown syntax into the left editor pane.</li>
-    <li>View the rendered HTML preview on the right in real time.</li>
-  </ol>
-  <h3>Example</h3>
-  <p>Input: <code># Hello</code> → Output: A top-level <code>&lt;h1&gt;Hello&lt;/h1&gt;</code> heading in the preview pane.</p>
-  <h3>Limits &amp; Privacy</h3>
-  <p>Renders Markdown locally in your browser. Text stays in your browser (standard Analytics and ads scripts load on the page).</p>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>Does it update live?</strong> Yes, the preview updates as you type.</p>
+<h2>How to Use the Live Markdown Editor</h2>
+<ol>
+<li>Type or paste Markdown syntax into the left editor pane.</li>
+<li>View the rendered HTML preview on the right in real time.</li>
+</ol>
+<h3>Example</h3>
+<p>Input: <code># Hello</code> → Output: A top-level <code>&lt;h1&gt;Hello&lt;/h1&gt;</code> heading in the preview pane.</p>
+<h3>Limits &amp; Privacy</h3>
+<p>Renders Markdown locally in your browser. Text stays in your browser (standard Analytics and ads scripts load on the page).</p>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Does it update live?</strong> Yes, the preview updates as you type.</p>
 </section>
 <!-- TAB: REGEX TESTER -->
 <!-- TAB: SQL FORMATTER -->
@@ -450,7 +452,7 @@
 </div>
 </div>
 </div>
-<aside aria-label="Privacy & Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
+<aside aria-label="Privacy &amp; Cookie choices" class="cookie-notice glass-card" hidden="" id="cookieNotice">
 <p><strong>Privacy &amp; Cookie Choices (GDPR &amp; CCPA Compliant)</strong><br/>OmniTechTools uses essential client-side storage and optional analytics/advertising cookies to deliver serverless utilities and support free access. We never access, log, or share your locally processed tool inputs. You can accept or decline non-essential cookies at any time. <a href="/privacy-policy/" style="color: var(--primary); text-decoration: underline;">Read Privacy Policy</a>.</p>
 <div>
 <button class="btn btn-outline" onclick="setAnalyticsConsent(false)" type="button">Decline All</button>
