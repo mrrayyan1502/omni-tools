@@ -280,7 +280,7 @@ function switchTab(tabId, pushToHistory = true) {
 
     // Dynamic SEO Titles & Meta Descriptions
     let prettyTitle = "OmniTools - Free Premium Creator & Developer Utility Hub 2026";
-    let metaDesc = "OmniTools is a 100% free, private, and offline-first creator & developer utility hub. Generate custom QR codes, compress images, and more.";
+    let metaDesc = "OmniTools is a 100% free, private, and creator & developer utility hub. Generate custom QR codes, compress images, and more.";
     let schemaJson = [
         {
             "@context": "https://schema.org",
@@ -294,7 +294,7 @@ function switchTab(tabId, pushToHistory = true) {
             "name": "OmniTools Suite",
             "url": "https://www.omnitechtools.com/",
             "logo": "https://www.omnitechtools.com/logo.svg",
-            "description": "Premium Offline-First Developer Utilities and Creator Tools"
+            "description": "Premium Developer Utilities and Creator Tools"
         },
         {
             "@context": "https://schema.org",
@@ -313,7 +313,7 @@ function switchTab(tabId, pushToHistory = true) {
 
     if (tabId === 'qr-generator') {
         prettyTitle = "Free Custom QR Code Generator Online 2026 | Make QR Instantly";
-        metaDesc = "Generate highly stylized QR codes with gradient fills, round custom corners, and upload your brand logo for free completely offline.";
+        metaDesc = "Generate highly stylized QR codes with gradient fills, round custom corners, and upload your brand logo for free.";
         ogImageUrl = "https://www.omnitechtools.com/og-qr.jpg";
         schemaJson.push({
             "@context": "https://schema.org",
@@ -327,13 +327,13 @@ function switchTab(tabId, pushToHistory = true) {
             "@type": "FAQPage",
             "mainEntity": [
                 { "@type": "Question", "name": "Is this QR Code generator completely free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, our custom QR code generator is 100% free with no scanning limits and no expiration dates." } },
-                { "@type": "Question", "name": "Can I add my logo to the QR code?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. You can securely upload your brand logo and embed it in the center of the QR code offline." } },
-                { "@type": "Question", "name": "Are these QR codes safe to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our tool works entirely offline in your browser, meaning your data and URLs are never sent to external servers." } }
+                { "@type": "Question", "name": "Can I add my logo to the QR code?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. You can securely upload your brand logo and embed it in the center of the QR code." } },
+                { "@type": "Question", "name": "Are these QR codes safe to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our tool works in your browser, so your data and URLs are never sent to external servers." } }
             ]
         });
     } else if (tabId === 'image-compressor') {
         prettyTitle = "Free Image Compressor Online 2026 | Compress JPG PNG WebP Fast";
-        metaDesc = "Reduce file size of your JPEG, PNG, or convert them directly to WebP completely offline without losing quality.";
+        metaDesc = "Reduce file size of your JPEG, PNG, or convert them directly to WebP in your browser.";
         ogImageUrl = "https://www.omnitechtools.com/og-image.jpg";
         schemaJson.push({
             "@context": "https://schema.org",
@@ -346,7 +346,7 @@ function switchTab(tabId, pushToHistory = true) {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "mainEntity": [
-                { "@type": "Question", "name": "How does the image compressor work offline?", "acceptedAnswer": { "@type": "Answer", "text": "It uses your browser's native HTML5 Canvas API to redraw and compress the image locally, ensuring zero data leaves your device." } },
+                { "@type": "Question", "name": "How does the image compressor work?", "acceptedAnswer": { "@type": "Answer", "text": "It uses your browser's native HTML5 Canvas API to redraw and compress the image locally, ensuring zero data leaves your device." } },
                 { "@type": "Question", "name": "Does image compression reduce quality?", "acceptedAnswer": { "@type": "Answer", "text": "You have full control over the quality slider. Small reductions in size usually have zero visible impact on image quality." } },
                 { "@type": "Question", "name": "Can I convert PNG to WebP?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can upload PNG or JPEG formats and instantly export them as next-generation WebP files." } }
             ]
@@ -412,8 +412,8 @@ function switchTab(tabId, pushToHistory = true) {
         prettyTitle = "Contact Us & Support Helpdesk | OmniTools";
         metaDesc = "Get in touch with the OmniTools creators for partnership opportunities, feedback, bug reporting, or developer utility support.";
     } else if (tabId === 'json-formatter') {
-        prettyTitle = "Free JSON Formatter & Validator Online 2026 | Secure & Offline";
-        metaDesc = "Clean, syntax-highlight, compress, and validate JSON strings offline with interactive nodes tree parsing.";
+        prettyTitle = "Free JSON Formatter & Validator Online 2026 | Secure";
+        metaDesc = "Clean, syntax-highlight, compress, and validate JSON strings with interactive nodes tree parsing.";
         ogImageUrl = "https://www.omnitechtools.com/og-json.jpg";
         schemaJson.push({
             "@context": "https://schema.org",
@@ -449,7 +449,7 @@ function switchTab(tabId, pushToHistory = true) {
         });
     } else if (tabId === 'password-generator') {
         prettyTitle = "Free Secure Password Generator 2026 | Unbreakable Passwords";
-        metaDesc = "Create unbreakable passwords offline using Web Crypto API. Tweak lengths, analyze entropy, and track crack time.";
+        metaDesc = "Create unbreakable passwords using Web Crypto API. Tweak lengths, analyze entropy, and track crack time.";
         ogImageUrl = "https://www.omnitechtools.com/og-password.jpg";
         schemaJson.push({
             "@context": "https://schema.org",
@@ -460,8 +460,8 @@ function switchTab(tabId, pushToHistory = true) {
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         });
         } else if (tabId === 'jwt-decoder') {
-        prettyTitle = "Free JWT Decoder Offline 2026 | JSON Web Token Inspector";
-        metaDesc = "Decode and inspect JSON Web Tokens (JWT) 100% offline in your browser. Keep your authentication secrets private.";
+        prettyTitle = "Free JWT Decoder 2026 | JSON Web Token Inspector";
+        metaDesc = "Decode and inspect JSON Web Tokens (JWT) in your browser. Keep your authentication secrets private.";
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JWT Decoder", "applicationCategory": "DeveloperApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
     } else if (tabId === 'markdown-editor') {
         loadScript("https://cdn.jsdelivr.net/npm/marked/marked.min.js", () => {
@@ -471,10 +471,10 @@ function switchTab(tabId, pushToHistory = true) {
             }
         });
         prettyTitle = "Free Online Markdown Editor with Live Preview 2026";
-        metaDesc = "Write, edit, and preview Markdown to HTML instantly. 100% free offline-first markdown viewer.";
+        metaDesc = "Write, edit, and preview Markdown to HTML instantly. 100% free markdown viewer.";
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Markdown Editor", "applicationCategory": "DeveloperApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
     } else if (tabId === 'regex-tester') {
-        prettyTitle = "Free Regex Tester & Debugger Offline 2026";
+        prettyTitle = "Free Regex Tester & Debugger 2026";
         metaDesc = "Test, build, and debug Regular Expressions instantly in your browser. Perfect visual regex tester for developers.";
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Regex Tester", "applicationCategory": "DeveloperApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
     } else if (tabId === 'sql-formatter') {
@@ -484,7 +484,7 @@ function switchTab(tabId, pushToHistory = true) {
                 formatSQL();
             }
         });
-        prettyTitle = "Free SQL Formatter & Beautifier Offline 2026";
+        prettyTitle = "Free SQL Formatter & Beautifier 2026";
         metaDesc = "Format and beautify complex SQL queries instantly. Supports MySQL, PostgreSQL, and standard SQL formatting.";
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SQL Formatter", "applicationCategory": "DeveloperApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
     } else if (tabId === 'css-box-shadow') {
@@ -493,14 +493,14 @@ function switchTab(tabId, pushToHistory = true) {
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CSS Box Shadow Generator", "applicationCategory": "DeveloperApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
     } else if (tabId === 'word-counter') {
         prettyTitle = "Free SEO Word & Character Counter 2026";
-        metaDesc = "Count words, characters, sentences, and calculate reading time instantly offline.";
+        metaDesc = "Count words, characters, sentences, and calculate reading time instantly.";
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Word Counter", "applicationCategory": "UtilitiesApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
     } else if (tabId === 'lorem-ipsum') {
         prettyTitle = "Lorem Ipsum Generator Online 2026";
         metaDesc = "Generate random Lorem Ipsum placeholder text for UI mockups and web design quickly and free.";
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lorem Ipsum Generator", "applicationCategory": "DeveloperApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
     } else if (tabId === 'uuid-generator') {
-        prettyTitle = "Secure UUID / GUID Generator Offline 2026";
+        prettyTitle = "Secure UUID / GUID Generator 2026";
         metaDesc = "Generate cryptographically secure v4 UUIDs and GUIDs instantly in your browser.";
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "UUID Generator", "applicationCategory": "DeveloperApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
         } else if (tabId === 'image-resizer') {
@@ -517,12 +517,12 @@ function switchTab(tabId, pushToHistory = true) {
     } else if (tabId === 'text-to-speech') {
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Text to Speech Converter", "applicationCategory": "MultimediaApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
     } else if (tabId === 'url-encoder') {
-        prettyTitle = "Free URL Encoder & Decoder Offline 2026";
-        metaDesc = "Safely encode and decode URL components and strings instantly offline.";
+        prettyTitle = "Free URL Encoder & Decoder 2026";
+        metaDesc = "Safely encode and decode URL components and strings instantly.";
         schemaJson.push({ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "URL Encoder Decoder", "applicationCategory": "DeveloperApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } });
     } else if (tabId === 'base64') {
         prettyTitle = "Free Base64 Encoder Online 2026 | Decode Text & Binary Files";
-        metaDesc = "Encode plain text or binary files to Base64 strings, or decode Base64 back securely and completely offline.";
+        metaDesc = "Encode plain text or binary files to Base64 strings, or decode Base64 back securely.";
         ogImageUrl = "https://www.omnitechtools.com/og-base64.jpg";
         schemaJson.push({
             "@context": "https://schema.org",
@@ -580,7 +580,7 @@ function switchTab(tabId, pushToHistory = true) {
         });
     } else if (tabId === 'blog-article-compress') {
         prettyTitle = "Web Image Compression: Optimizing Speed & Core Web Vitals | OmniTools";
-        metaDesc = "The definitive technical guide on offline JPEG, PNG, and WebP compression. Optimize site loading speeds and enhance Core Web Vitals automatically.";
+        metaDesc = "The definitive technical guide on JPEG, PNG, and WebP compression. Optimize site loading speeds and enhance Core Web Vitals automatically.";
         schemaJson.push({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
@@ -610,7 +610,7 @@ function switchTab(tabId, pushToHistory = true) {
         });
     } else if (tabId === 'blog-article-privacy') {
         prettyTitle = "Browser Privacy & Serverless Client-Side Web Tools | OmniTools";
-        metaDesc = "Explore why serverless, client-side web utility architectures are the future of user privacy. Learn how offline FileReader and Web Crypto APIs protect data.";
+        metaDesc = "Explore why serverless, client-side web utility architectures are the future of user privacy. Learn how browser FileReader and Web Crypto APIs protect data.";
         schemaJson.push({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
@@ -2572,7 +2572,7 @@ function renderInflationChart(labels, originalData, futureData) {
 function shareTool(toolId) {
     const messages = {
         'qr-generator': "I just created an awesome custom QR Code instantly! Try this 100% free, private tool here: ",
-        'image-compressor': "I just optimized my images without losing quality! Try this blazing fast offline tool: "
+        'image-compressor': "I just optimized my images without losing quality! Try this fast browser tool: "
     };
     
     const baseText = messages[toolId] || "Check out this amazing free developer utility hub: ";
@@ -2618,13 +2618,13 @@ function shareToolResult(platform, btnElement = null) {
     if (activeTabId === 'qr-generator') {
         shareMessage = "Just created a stunning custom premium QR Code for free on OmniTools! Try it here:";
     } else if (activeTabId === 'image-compressor') {
-        shareMessage = "Optimized my website images offline using OmniTools. Lightning fast and secure! Check it out:";
+        shareMessage = "Optimized my website images using OmniTools. Lightning fast and secure! Check it out:";
     } else if (activeTabId === 'css-builder') {
         shareMessage = "Built a beautiful Glassmorphism UI component for free on OmniTools! Try the generator:";
     } else if (activeTabId === 'finance-calc') {
         shareMessage = "Just ran my FIRE retirement numbers on OmniTools! Calculate your financial freedom timeline here:";
     } else if (activeTabId === 'password-generator') {
-        shareMessage = "Generated a cryptographically secure password entirely offline using OmniTools! Stay secure:";
+        shareMessage = "Generated a cryptographically secure password using OmniTools! Stay secure:";
     } else if (activeTabId === 'color-palette') {
         shareMessage = "Exploring beautiful WCAG-compliant color palettes on OmniTools! See the combinations:";
     } else if (activeTabId === 'svg-blob') {
