@@ -56,6 +56,11 @@
       "source": "/zero-data-logging-text-utilities/",
       "destination": "/word-counter/",
       "permanent": true
+    },
+    {
+      "source": "/blog/developer-utilities-privacy/",
+      "destination": "/about/",
+      "permanent": true
     }
   ],
   "headers": [
