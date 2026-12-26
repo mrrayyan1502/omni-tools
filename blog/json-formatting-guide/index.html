@@ -265,7 +265,7 @@
 </div>
 <article class="blog-post-content">
 <p class="lead" style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 2rem; line-height: 1.8;">
-                                A single misplaced comma can bring down an entire API integration. JSON is the universal language of modern web data, but its syntax is unforgiving — one invalid character and everything stops parsing. This guide covers the five common syntax errors in <a href="https://datatracker.ietf.org/doc/html/rfc8259" target="_blank" rel="noopener">RFC 8259 JSON</a>, how to debug them in seconds, and why validating sensitive payloads in a browser-based tool beats pasting them into random websites.
+                                A single misplaced comma can stop an API request from being parsed. JSON is the universal language of modern web data, but its syntax is unforgiving — one invalid character and everything stops parsing. This guide covers the five common syntax errors in <a href="https://datatracker.ietf.org/doc/html/rfc8259" target="_blank" rel="noopener">RFC 8259 JSON</a>, how to debug them in seconds, and why validating sensitive payloads in a browser-based tool beats pasting them into random websites.
                             </p>
 <h2>1. Why JSON Rules the Web</h2>
 <p>JSON (JavaScript Object Notation) won the data-format war because it hits a rare sweet spot: human-readable, machine-friendly and natively understood by every programming language. REST APIs speak it, config files use it, databases store it. But that simplicity hides strict rules — JSON is a <em>data format</em>, not a programming language, and it tolerates none of the conveniences developers enjoy in JavaScript itself.</p>
@@ -281,16 +281,16 @@
                                 "JSON's strictness is a feature, not a flaw: a format that forgives nothing can be parsed identically by every system on earth."
                             </blockquote>
 <h2>3. Formatting: The Fastest Debugger You Own</h2>
-<p>Minified JSON — one endless line of brackets — is how APIs deliver data and how errors hide. Pretty-printing with consistent indentation instantly reveals structure: missing braces become visible, wrong nesting jumps out, and you can count depth at a glance. Professional workflow: paste the raw payload into a <a href="/json-formatter/">JSON formatter</a>, fix what the structure exposes, then re-validate before shipping. Two clicks replace twenty minutes of squinting.</p>
+<p>Minified JSON — one endless line of brackets — is how APIs deliver data and how errors hide. Pretty-printing with consistent indentation instantly reveals structure: missing braces become visible, wrong nesting jumps out, and you can count depth at a glance. Professional workflow: paste the raw payload into a <a href="/json-formatter/">JSON formatter</a>, fix what the structure exposes, then re-validate before shipping. This makes mistakes much easier to find.</p>
 <h2>4. Validation Errors: Reading the Message Like a Pro</h2>
-<p>Error messages look cryptic but follow a pattern. "Unexpected token } in JSON at position 1,247" means the parser reached character 1,247 expecting data and found a closing brace — almost always a trailing comma just before it. "Unexpected end of JSON input" means something opened and never closed. The technique: jump to the reported position, then look <em>backwards</em>, because the parser reports where it gave up, not where you made the mistake. A validator with line numbers turns this hunt into a ten-second fix.</p>
+<p>Error messages look cryptic but follow a pattern. "Unexpected token } in JSON at position 1,247" means the parser reached character 1,247 expecting data and found a closing brace — almost always a trailing comma just before it. "Unexpected end of JSON input" means something opened and never closed. The technique: jump to the reported position, then look <em>backwards</em>, because the parser reports where it gave up, not where you made the mistake. An error message with a position narrows down where to look.</p>
 <h2>5. The Security Angle: Validate Before You Trust</h2>
-<p>JSON parsing has a darker side. Attackers craft malformed payloads to crash services or exploit parser differences between systems (a technique behind several API breaches). Defensively: validate input against a schema, reject unknown fields, and never <code>eval()</code> JSON — always use a real parser. And when debugging production payloads that contain user data, use a client-side validator like the <a href="/json-formatter/">OmniTools JSON Formatter</a>, where the data never leaves your browser — pasting customer data into unknown online tools is a privacy incident waiting to happen (see our guide on <a href="/blog/developer-utilities-privacy/">client-side tools and data privacy</a>).</p>
+<p>JSON parsing has a darker side. Attackers craft malformed payloads to crash services or exploit parser differences between systems . Defensively: validate input against a schema, reject unknown fields, and never <code>eval()</code> JSON — always use a real parser. And when debugging production payloads that contain user data, use a client-side validator like the <a href="/json-formatter/">OmniTools JSON Formatter</a>, where the data never leaves your browser — pasting customer data into unknown online tools is a privacy incident waiting to happen (see our guide on <a href="/blog/developer-utilities-privacy/">client-side tools and data privacy</a>).</p>
 <h2>6. Minify or Pretty-Print: Knowing When</h2>
 <p>Formatting is not just cosmetic — it is a workflow decision. Pretty-printed JSON with indentation is for humans: debugging, code review, documentation. Minified JSON is for machines: smaller payloads mean faster API responses and lower bandwidth. Ship minified in production, but always expand before debugging, and never edit minified JSON by hand — that is how trailing commas are born. A good formatter toggles between both views instantly, so the same payload serves both audiences.
 
 <h2>7. Debug Your Next Payload in Seconds</h2>
-<p>Open the <a href="/json-formatter/">JSON Formatter &amp; Validator</a>, paste any payload, and get instant formatting plus precise error locations — in your browser-capable and private. Working with API tokens? The payload of a JWT is Base64URL-encoded JSON; inspect it safely with the <a href="/jwt-decoder/">JWT Decoder</a> and the <a href="/base64-encoder-decoder/">Base64 tool</a>.</p>
+<p>Open the <a href="/json-formatter/">JSON Formatter &amp; Validator</a>, paste any payload, and get formatting or the parser’s error message. Your text is processed in your browser. Working with API tokens? The payload of a JWT is Base64URL-encoded JSON; inspect it safely with the <a href="/jwt-decoder/">JWT Decoder</a> and the <a href="/base64-encoder-decoder/">Base64 tool</a>.</p>
 <div class="blog-faq-box glass-card mt-5" style="padding: 2rem; background: rgba(99, 102, 241, 0.05);">
 <h3 style="margin-top: 0; margin-bottom: 1.5rem;">Frequently Asked Questions</h3>
 <div class="faq-item">
@@ -307,7 +307,7 @@
 </div>
 <div class="faq-item" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
 <h4>Q: Is it safe to paste API responses into online JSON tools?</h4>
-<p>Only if the tool processes data client-side. Responses may contain tokens or personal data. Browser-based validators like OmniTools parse everything locally, so nothing is transmitted anywhere.</p>
+<p>Only if the tool processes data client-side. Responses may contain tokens or personal data. Browser-based validators like OmniTools parse everything locally, so the JSON you paste is not sent to our servers; analytics and ads scripts still load.</p>
 </div>
 </div>
 </p></article>

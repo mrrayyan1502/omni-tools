@@ -267,14 +267,14 @@
 <h2>1. Why Image Weight Rules Web Performance</h2>
 <p>Large, unoptimized images directly delay <a href="https://web.dev/articles/lcp" target="_blank" rel="noopener">Largest Contentful Paint (web.dev)</a>, one of Google's Core Web Vitals. A multi-megabyte hero photo straight from a phone camera slows down rendering for mobile visitors.</p>
 <h2>2. Lossy vs Lossless: Choosing the Right Trade-Off</h2>
-<p><strong>Lossless</strong> compression (PNG, lossless WebP) shrinks files by finding patterns in the data while keeping every pixel mathematically identical. It is ideal for screenshots, logos and graphics with sharp text. <strong>Lossy</strong> compression (JPEG, lossy WebP, AVIF) permanently discards detail the human eye barely notices, achieving far bigger savings — typically 60–80% at quality settings of 75–85. For photographs on the web, lossy is almost always the right answer; viewers cannot tell the difference, but your bandwidth bill can.</p>
+<p><strong>Lossless</strong> compression (PNG, lossless WebP) shrinks files by finding patterns in the data while keeping every pixel mathematically identical. It is ideal for screenshots, logos and graphics with sharp text. <strong>Lossy</strong> compression (JPEG, lossy WebP, AVIF) permanently discards detail the human eye barely notices, usually producing much smaller files. It suits most photographs, but check the preview, because savings and visible quality differ from image to image.</p>
 <blockquote>
                                 "The best image optimisation is invisible: visitors see the same picture, while the server delivers a tenth of the bytes."
                             </blockquote>
 <h2>3. Modern Formats: WebP and AVIF Change the Game</h2>
-<p>JPEG dates from 1992 and PNG from 1996; both are showing their age. <strong>WebP</strong> delivers equivalent quality at roughly 25–35% smaller sizes than JPEG and supports transparency like PNG. <strong>AVIF</strong> goes further still, often halving JPEG sizes, at the cost of slower encoding. Both are supported by all modern browsers. The practical workflow: convert photographic content to WebP, keep SVG for icons and illustrations, and reserve PNG for cases where pixel-perfect losslessness genuinely matters.</p>
+<p>JPEG dates from 1992 and PNG from 1996; both are showing their age. <strong>WebP</strong> also supports transparency like PNG, and Google reports that <a href="https://developers.google.com/speed/webp" target="_blank" rel="noopener">lossy WebP files are 25-34% smaller than comparable JPEGs</a>. <strong>AVIF</strong> can compress further, at the cost of slower encoding. Both are supported by all modern browsers. The practical workflow: convert photographic content to WebP, keep SVG for icons and illustrations, and reserve PNG for cases where pixel-perfect losslessness genuinely matters.</p>
 <h2>4. Dimensions Matter as Much as Compression</h2>
-<p>Compression cannot rescue a wrongly-sized image. A 4000-pixel-wide photo displayed in a 600-pixel column forces every visitor to download four million wasted pixels. Resize images to the largest dimensions they will actually render at — ideally with responsive <code>srcset</code> variants for mobile and desktop — then compress. Our <a href="/image-resizer/">image resizer</a> handles the dimension step in seconds, entirely in your browser. For automated compression, try our client-side <a href="/image-compressor/">free image compressor</a>.</p>
+<p>Compression cannot rescue a wrongly-sized image. A 4000-pixel-wide photo displayed in a 600-pixel column forces every visitor to download many pixels that are never shown. Resize images to the largest dimensions they will actually render at — ideally with responsive <code>srcset</code> variants for mobile and desktop — then compress. Our <a href="/image-resizer/">image resizer</a> handles the dimension step in seconds, entirely in your browser. For automated compression, try our client-side <a href="/image-compressor/">free image compressor</a>.</p>
 <h2>5. A Practical Optimisation Workflow</h2>
 <ul>
 <li><strong>Step 1 — Resize:</strong> Scale the image to its real display size (e.g. 1200px wide for a hero, 800px for content images).</li>
@@ -284,18 +284,18 @@
 <li><strong>Step 5 — Measure:</strong> Re-test with PageSpeed Insights and confirm LCP drops under 2.5 seconds.</li>
 </ul>
 <h2>6. Common Image Mistakes That Quietly Kill Speed</h2>
-<p>Beyond file size, a few repeat offenders keep slowing sites down. Uploading straight from a camera or phone is the classic: those files carry megabytes of data no web page needs. Serving the same full-size asset to mobiles is another — a phone on 4G receives a desktop-sized image it will render at a third of the width. Missing <code>width</code> and <code>height</code> attributes cause layout shift (the CLS vital) because the browser cannot reserve space before the image loads. And forgetting caching headers forces repeat visitors to re-download unchanged images. Fixing these four issues often halves a page's weight before you touch a single compression slider.</p>
+<p>Beyond file size, a few repeat offenders keep slowing sites down. Uploading straight from a camera or phone is the classic: those files carry megabytes of data no web page needs. Serving the same full-size asset to mobiles is another — a phone on 4G receives a desktop-sized image it will render at a third of the width. Missing <code>width</code> and <code>height</code> attributes cause layout shift (the CLS vital) because the browser cannot reserve space before the image loads. And forgetting caching headers forces repeat visitors to re-download unchanged images. Fix these before adjusting compression settings.</p>
 <h2>7. Optimise Your First Image Right Now</h2>
-<p>Theory aside, the whole process takes under a minute. Drop any photo into the <a href="/image-compressor/">OmniTools Image Compressor</a>, watch the before-and-after sizes, and download the result. Your original file never leaves your device — compression happens locally in the browser. Then resize dimensions with the <a href="/image-resizer/">Image Resizer</a> and your page is already faster than most of the web.</p>
+<p>Theory aside, the whole process takes under a minute. Drop any photo into the <a href="/image-compressor/">OmniTools Image Compressor</a>, watch the before-and-after sizes, and download the result. Your original file never leaves your device — compression happens locally in the browser. Then resize dimensions with the <a href="/image-resizer/">Image Resizer</a> then measure the page again.</p>
 <div class="blog-faq-box glass-card mt-5" style="padding: 2rem; background: rgba(99, 102, 241, 0.05);">
 <h3 style="margin-top: 0; margin-bottom: 1.5rem;">Frequently Asked Questions</h3>
 <div class="faq-item">
 <h4>Q: Does compressing images reduce visible quality?</h4>
-<p>Not when done correctly. Lossy compression at quality 75–85 removes data the eye cannot detect, cutting file size by 60–80%. Only extreme settings introduce visible artefacts like banding or blockiness.</p>
+<p>Not when done correctly. Lossy compression removes some image data. At higher quality settings this is often hard to see, but compare the preview with your original before publishing.</p>
 </div>
 <div class="faq-item">
 <h4>Q: Which is better for websites: WebP or JPEG?</h4>
-<p>WebP typically produces files 25–35% smaller than JPEG at equivalent quality and also supports transparency. All modern browsers support it, making WebP the default choice for photographic web content.</p>
+<p>Google reports that lossy WebP files are 25-34% smaller than comparable JPEGs and also supports transparency. All modern browsers support it, making WebP the default choice for photographic web content.</p>
 </div>
 <div class="faq-item">
 <h4>Q: What image size is best for website speed?</h4>
@@ -303,7 +303,7 @@
 </div>
 <div class="faq-item" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
 <h4>Q: Do compressed images help SEO?</h4>
-<p>Yes. Smaller images improve Largest Contentful Paint, one of Google's Core Web Vitals ranking signals. Faster pages also reduce bounce rates, which correlates with better search performance.</p>
+<p>Yes. Smaller images improve Largest Contentful Paint, one of Google's Core Web Vitals ranking signals. Speed is one of several things that affect how visitors experience a page.</p>
 </div>
 </div>
 </article>
