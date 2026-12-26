@@ -265,11 +265,11 @@
 </div>
 <article class="blog-post-content">
 <p class="lead" style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 2rem; line-height: 1.8;">
-                                A single misplaced comma can bring down an entire API integration. JSON is the universal language of modern web data, but its syntax is unforgiving — one invalid character and everything stops parsing. This guide covers the five errors that cause 90% of JSON failures, how to debug them in seconds, and why validating sensitive payloads in a browser-based tool beats pasting them into random websites.
+                                A single misplaced comma can bring down an entire API integration. JSON is the universal language of modern web data, but its syntax is unforgiving — one invalid character and everything stops parsing. This guide covers the five common syntax errors in <a href="https://datatracker.ietf.org/doc/html/rfc8259" target="_blank" rel="noopener">RFC 8259 JSON</a>, how to debug them in seconds, and why validating sensitive payloads in a browser-based tool beats pasting them into random websites.
                             </p>
 <h2>1. Why JSON Rules the Web</h2>
 <p>JSON (JavaScript Object Notation) won the data-format war because it hits a rare sweet spot: human-readable, machine-friendly and natively understood by every programming language. REST APIs speak it, config files use it, databases store it. But that simplicity hides strict rules — JSON is a <em>data format</em>, not a programming language, and it tolerates none of the conveniences developers enjoy in JavaScript itself.</p>
-<h2>2. The Five Errors Behind 90% of JSON Failures</h2>
+<h2>2. Five Common JSON Syntax Errors</h2>
 <ul>
 <li><strong>Trailing commas:</strong> JavaScript allows <code>[1, 2,]</code>; JSON rejects it outright. The most common error by far, usually introduced when deleting the last item of a list.</li>
 <li><strong>Single quotes:</strong> JSON strings must use double quotes. <code>{'name': 'Ash'}</code> is invalid; <code>{"name": "Ash"}</code> is correct.</li>

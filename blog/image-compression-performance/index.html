@@ -262,10 +262,10 @@
 </div>
 <article class="blog-post-content">
 <p class="lead" style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 2rem; line-height: 1.8;">
-                                Images typically account for over half of a web page's total weight — and oversized images are the number one cause of slow websites. The good news: smart compression can cut image weight by 70–90% with no visible quality loss, directly improving Core Web Vitals, SEO rankings and conversion rates. Here is exactly how it works.
+                                Images typically account for a large share of a web page's total weight, and oversized images slow down page loads. Converting large photos to modern formats like <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types#webp_image" target="_blank" rel="noopener">WebP (MDN)</a> and adjusting quality can significantly reduce file size while improving Core Web Vitals. Here is how it works.
                             </p>
 <h2>1. Why Image Weight Rules Web Performance</h2>
-<p>Google's research is blunt: as page load time rises from one to three seconds, the probability of a visitor bouncing increases by 32%; at five seconds it jumps by 90%. Since images dominate page weight, they dominate load time too. Worse, Google now ranks pages partly on <strong>Core Web Vitals</strong> — and the largest image on screen usually determines the LCP (Largest Contentful Paint) score. A four-megabyte hero photo straight from a phone camera is an anchor tied to your search rankings.</p>
+<p>Large, unoptimized images directly delay <a href="https://web.dev/articles/lcp" target="_blank" rel="noopener">Largest Contentful Paint (web.dev)</a>, one of Google's Core Web Vitals. A multi-megabyte hero photo straight from a phone camera slows down rendering for mobile visitors.</p>
 <h2>2. Lossy vs Lossless: Choosing the Right Trade-Off</h2>
 <p><strong>Lossless</strong> compression (PNG, lossless WebP) shrinks files by finding patterns in the data while keeping every pixel mathematically identical. It is ideal for screenshots, logos and graphics with sharp text. <strong>Lossy</strong> compression (JPEG, lossy WebP, AVIF) permanently discards detail the human eye barely notices, achieving far bigger savings — typically 60–80% at quality settings of 75–85. For photographs on the web, lossy is almost always the right answer; viewers cannot tell the difference, but your bandwidth bill can.</p>
 <blockquote>
