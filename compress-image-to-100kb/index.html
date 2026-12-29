@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0b0d19"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Compress Image to 100KB: Free, No Upload, No Sign-Up</title>
+<meta name="description" content="Compress JPG, PNG or WebP to 20, 50, 100 or 200KB for forms and portals. Free, no sign-up, nothing uploaded — it runs in your browser."/>
+<link href="https://www.omnitechtools.com/compress-image-to-100kb/" rel="canonical"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Compress Image to 100KB: Free, No Upload, No Sign-Up"/>
+<meta property="og:description" content="Hit an exact KB limit for forms and portals. Free, no sign-up, nothing uploaded."/>
+<meta property="og:url" content="https://www.omnitechtools.com/compress-image-to-100kb/"/>
+<meta property="og:image" content="https://www.omnitechtools.com/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="/style.css?v=2.2" rel="stylesheet"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://www.omnitechtools.com/compress-image-to-100kb/#app","name":"Compress Image to 100KB","url":"https://www.omnitechtools.com/compress-image-to-100kb/","description":"Compress an image to an exact target size in KB in your browser. Nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","browserRequirements":"Requires JavaScript. Requires HTML5.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","@id":"https://www.omnitechtools.com/compress-image-to-100kb/#faq","mainEntity":[
+{"@type":"Question","name":"How do I compress an image to exactly 100KB?","acceptedAnswer":{"@type":"Answer","text":"Choose your image, keep the target at 100KB and press Compress. The tool searches JPEG quality, and reduces dimensions only if needed, until the file is at or just under 100KB, then shows the exact final size before you download."}},
+{"@type":"Question","name":"Is my photo uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Compression runs on your device with the browser Canvas API. Standard analytics and ads scripts load on the page, but your image file is never sent anywhere."}},
+{"@type":"Question","name":"Why is my PNG converted to JPG?","acceptedAnswer":{"@type":"Answer","text":"PNG cannot hit a small exact KB target reliably because it is lossless. JPEG quality can be tuned precisely, so the output is JPG. Transparency becomes white."}},
+{"@type":"Question","name":"What if the target is too small for my photo?","acceptedAnswer":{"@type":"Answer","text":"The tool lowers quality first, then shrinks dimensions step by step. Very small targets like 20KB on a detailed photo will look soft — that is the honest trade-off, and the final size and dimensions are shown before download."}}
+]}]}
+</script>
+<style>
+.kb-wrap{max-width:920px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.kb-drop{border:2px dashed rgba(255,255,255,.25);border-radius:14px;padding:2rem 1rem;text-align:center;cursor:pointer}
+.kb-drop.drag{border-color:#00f2fe}
+.kb-presets{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.kb-presets button{padding:.55rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;cursor:pointer;font-size:1rem}
+.kb-presets button.on{background:#00f2fe;color:#04222b;font-weight:700;border-color:#00f2fe}
+.kb-row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.kb-row input[type=number]{width:110px;padding:.6rem;border-radius:8px;font-size:1rem}
+.kb-go{padding:.8rem 1.6rem;border-radius:10px;border:0;background:#00f2fe;color:#04222b;font-weight:800;font-size:1.05rem;cursor:pointer}
+.kb-go:disabled{opacity:.5;cursor:wait}
+.kb-err{color:#ff8a8a;min-height:1.4em}
+.kb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin:1rem 0}
+.kb-stat{background:rgba(255,255,255,.05);border-radius:10px;padding:.9rem}
+.kb-stat span{display:block;opacity:.75;font-size:.85rem}
+.kb-stat strong{font-size:1.25rem}
+.kb-img{max-width:100%;max-height:420px;border-radius:12px;display:none;margin:1rem auto}
+.kb-dl{display:none;text-align:center;padding:.9rem;border-radius:10px;background:#22c55e;color:#04150a;font-weight:800;text-decoration:none;font-size:1.05rem}
+.kb-links a{margin-right:1rem}
+table.kb-t{width:100%;border-collapse:collapse;margin:1rem 0}
+table.kb-t td,table.kb-t th{border:1px solid rgba(255,255,255,.15);padding:.55rem;text-align:left}
+</style>
+</head>
+<body>
+<main class="kb-wrap">
+<p><a href="/">← OmniTechTools</a></p>
+<h1>Compress Image to 100KB — Free, No Upload</h1>
+<p><strong>Quick answer:</strong> pick your photo, choose 20, 50, 100 or 200KB (or type any target), and this tool compresses it to <strong>at or just under</strong> that size for application forms, ID uploads and portals with strict limits. It runs entirely in your browser — <strong>nothing is uploaded</strong> and there is no sign-up or watermark.</p>
+
+<div class="kb-drop" id="drop" role="button" tabindex="0" aria-label="Choose an image to compress">
+<p style="font-size:1.15rem;margin:.2rem">Click to choose an image, or drag &amp; drop it here</p>
+<p style="opacity:.75;margin:.2rem">JPG, PNG or WebP · max 25MB · stays on your device</p>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden/>
+</div>
+<p id="fileInfo" aria-live="polite"></p>
+
+<div class="kb-presets" role="group" aria-label="Target size presets">
+<button type="button" data-kb="20">20KB</button>
+<button type="button" data-kb="50">50KB</button>
+<button type="button" data-kb="100" class="on">100KB</button>
+<button type="button" data-kb="200">200KB</button>
+</div>
+<div class="kb-row">
+<label for="target">Target size (KB)</label>
+<input type="number" id="target" value="100" min="5" max="10240" step="1"/>
+<button class="kb-go" id="go" type="button">Compress to target</button>
+</div>
+<p class="kb-err" id="err" role="alert"></p>
+<img class="kb-img" id="preview" alt="Compressed image preview"/>
+<div class="kb-stats" id="stats" hidden>
+<div class="kb-stat"><span>Original</span><strong id="sOrig">–</strong></div>
+<div class="kb-stat"><span>Compressed</span><strong id="sNew">–</strong></div>
+<div class="kb-stat"><span>Saved</span><strong id="sSave">–</strong></div>
+<div class="kb-stat"><span>Final dimensions</span><strong id="sDim">–</strong></div>
+</div>
+<a class="kb-dl" id="dl" download="compressed-100kb.jpg">Download compressed JPG</a>
+
+<section>
+<h2>How it works</h2>
+<ol>
+<li>Choose a JPG, PNG or WebP image. It is read locally — never uploaded.</li>
+<li>Pick a preset (20/50/100/200KB) or type your portal's exact limit.</li>
+<li>Press <strong>Compress to target</strong>. The tool binary-searches JPEG quality to land at or just under your target; only if quality alone cannot get there does it shrink the dimensions, step by step.</li>
+<li>Check the exact final size shown, then download.</li>
+</ol>
+<h2>Which target do forms usually want?</h2>
+<table class="kb-t">
+<tr><th>Target</th><th>Typical use</th><th>What to expect</th></tr>
+<tr><td>20KB</td><td>Strict signature / thumbprint uploads</td><td>Small dimensions, soft detail</td></tr>
+<tr><td>50KB</td><td>Passport-style photo fields</td><td>Fine for a head-and-shoulders photo</td></tr>
+<tr><td>100KB</td><td>Most application &amp; exam portals</td><td>Good balance of clarity and size</td></tr>
+<tr><td>200KB</td><td>Document scans, certificates</td><td>Text usually stays readable</td></tr>
+</table>
+<h2>Honest limits</h2>
+<p>Output is always JPG, because JPEG quality can be tuned to an exact size and PNG cannot; transparency becomes white. If your image is already smaller than the target, it is returned as-is at high quality — never inflated. A very small target on a detailed photo must lose detail or dimensions; the tool shows you the final size and dimensions before you download, so there are no surprises. Very large photos (over 25MB) are rejected to protect your browser's memory.</p>
+<h2>Frequently asked questions</h2>
+<p><strong>How do I compress an image to exactly 100KB?</strong> Keep the target at 100KB, press Compress, and the tool searches quality — then dimensions only if needed — until the file is at or just under 100KB.</p>
+<p><strong>Is my photo uploaded?</strong> No. Everything runs on your device with the Canvas API. Analytics and ads scripts load on the page, but your image is never sent anywhere.</p>
+<p><strong>Will it work on my phone?</strong> Yes — the tool is mobile-friendly and needs no app or account.</p>
+<p class="kb-links"><strong>Related tools:</strong> <a href="/image-compressor/">Image Compressor</a> <a href="/heic-to-jpg/">HEIC to JPG</a> <a href="/image-resizer/">Image Resizer</a></p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var file=null,bitmap=null,objectUrl=null;
+var $=function(id){return document.getElementById(id)};
+var drop=$("drop"),input=$("file"),err=$("err");
+function fmt(b){return b>=1048576?(b/1048576).toFixed(2)+" MB":(b/1024).toFixed(1)+" KB"}
+function fail(m){err.textContent=m}
+drop.addEventListener("click",function(){input.click()});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}});
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("drag")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("drag")})});
+drop.addEventListener("drop",function(e){if(e.dataTransfer.files.length)accept(e.dataTransfer.files[0])});
+input.addEventListener("change",function(){if(input.files.length)accept(input.files[0])});
+document.querySelectorAll(".kb-presets button").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll(".kb-presets button").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");$("target").value=b.dataset.kb;
+ });
+});
+function accept(f){
+ fail("");
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)){fail("That file is not a JPG, PNG or WebP image. For iPhone HEIC photos, use our HEIC to JPG tool first.");return}
+ if(f.size>25*1024*1024){fail("That image is over 25MB. Please choose a smaller file so your browser does not run out of memory.");return}
+ file=f;bitmap=null;
+ $("fileInfo").textContent=f.name+" · "+fmt(f.size);
+}
+function loadBitmap(){
+ if(bitmap)return Promise.resolve(bitmap);
+ return createImageBitmap(file).then(function(b){bitmap=b;return b});
+}
+function encode(bmp,w,h,q){
+ return new Promise(function(res,rej){
+  var c=document.createElement("canvas");c.width=w;c.height=h;
+  var ctx=c.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);
+  ctx.drawImage(bmp,0,0,w,h);
+  c.toBlob(function(blob){blob?res(blob):rej(new Error("encode"))},"image/jpeg",q);
+ });
+}
+async function compressToTarget(bmp,targetBytes){
+ var scale=1;
+ for(var attempt=0;attempt<14;attempt++){
+  var w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale));
+  var hi=await encode(bmp,w,h,0.95);
+  if(hi.size<=targetBytes)return{blob:hi,w:w,h:h};
+  var lo=0.05,high=0.95,best=null;
+  for(var i=0;i<12;i++){
+   var mid=(lo+high)/2,blob=await encode(bmp,w,h,mid);
+   if(blob.size<=targetBytes){best=blob;lo=mid}else{high=mid}
+  }
+  if(best)return{blob:best,w:w,h:h};
+  scale*=0.8;
+ }
+ var w2=Math.max(1,Math.round(bmp.width*scale)),h2=Math.max(1,Math.round(bmp.height*scale));
+ return{blob:await encode(bmp,w2,h2,0.05),w:w2,h:h2};
+}
+$("go").addEventListener("click",async function(){
+ fail("");
+ if(!file){fail("Choose an image first.");return}
+ var kb=Number($("target").value);
+ if(!isFinite(kb)||kb<5||kb>10240){fail("Enter a target between 5KB and 10240KB.");return}
+ var btn=$("go");btn.disabled=true;btn.textContent="Compressing…";
+ try{
+  var bmp=await loadBitmap();
+  var out=await compressToTarget(bmp,Math.floor(kb*1024));
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  objectUrl=URL.createObjectURL(out.blob);
+  var img=$("preview");img.src=objectUrl;img.style.display="block";
+  $("stats").hidden=false;
+  $("sOrig").textContent=fmt(file.size);
+  $("sNew").textContent=fmt(out.blob.size);
+  $("sSave").textContent=file.size>out.blob.size?Math.round((1-out.blob.size/file.size)*100)+"%":"already under target";
+  $("sDim").textContent=out.w+"×"+out.h;
+  var dl=$("dl");dl.href=objectUrl;dl.download=file.name.replace(/\.[^.]+$/,"")+"-"+kb+"kb.jpg";dl.style.display="block";
+  dl.textContent="Download compressed JPG ("+fmt(out.blob.size)+")";
+ }catch(e){
+  fail("Sorry — this image could not be processed in your browser. Try a different JPG/PNG, or a smaller file.");
+ }finally{btn.disabled=false;btn.textContent="Compress to target"}
+});
+})();
+</script>
+</body>
+</html>

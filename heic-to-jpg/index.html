@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0b0d19"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>HEIC to JPG Converter: Free, No Upload, No Sign-Up</title>
+<meta name="description" content="Convert iPhone HEIC photos to JPG free in your browser. No upload, no sign-up, no watermark — your photos never leave your device."/>
+<link href="https://www.omnitechtools.com/heic-to-jpg/" rel="canonical"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="HEIC to JPG Converter: Free, No Upload, No Sign-Up"/>
+<meta property="og:description" content="Convert iPhone HEIC photos to JPG in your browser. Nothing is uploaded."/>
+<meta property="og:url" content="https://www.omnitechtools.com/heic-to-jpg/"/>
+<meta property="og:image" content="https://www.omnitechtools.com/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="/style.css?v=2.2" rel="stylesheet"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://www.omnitechtools.com/heic-to-jpg/#app","name":"HEIC to JPG Converter","url":"https://www.omnitechtools.com/heic-to-jpg/","description":"Convert HEIC and HEIF photos to JPG in your browser. Nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","browserRequirements":"Requires JavaScript. Requires HTML5.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","@id":"https://www.omnitechtools.com/heic-to-jpg/#faq","mainEntity":[
+{"@type":"Question","name":"Are my HEIC photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Conversion runs on your device. Safari decodes HEIC natively; other browsers load a decoder library once, then convert locally. Your photo file is never sent to a server."}},
+{"@type":"Question","name":"Why is the JPG bigger than the HEIC?","acceptedAnswer":{"@type":"Answer","text":"HEIC compresses more efficiently than JPEG, so the same photo as JPG is usually larger. That is normal — you are trading size for compatibility. Use the Compress to 100KB tool afterwards if a form has a size limit."}},
+{"@type":"Question","name":"Does it keep my photo metadata?","acceptedAnswer":{"@type":"Answer","text":"No. The JPG is created fresh from the decoded pixels, so EXIF location and camera metadata are not copied. Many people prefer that for privacy when sharing."}},
+{"@type":"Question","name":"Can I convert several HEIC photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes — select multiple files and each is converted one at a time on your device, with its own download button. One at a time keeps phone memory safe."}}
+]}]}
+</script>
+<style>
+.kb-wrap{max-width:920px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.kb-drop{border:2px dashed rgba(255,255,255,.25);border-radius:14px;padding:2rem 1rem;text-align:center;cursor:pointer}
+.kb-drop.drag{border-color:#00f2fe}
+.kb-row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.kb-go{padding:.8rem 1.6rem;border-radius:10px;border:0;background:#00f2fe;color:#04222b;font-weight:800;font-size:1.05rem;cursor:pointer}
+.kb-go:disabled{opacity:.5;cursor:wait}
+.kb-err{color:#ff8a8a;min-height:1.4em}
+.kb-item{background:rgba(255,255,255,.05);border-radius:12px;padding:1rem;margin:1rem 0}
+.kb-item img{max-width:100%;max-height:360px;border-radius:10px;display:block;margin:.75rem auto}
+.kb-dl{display:inline-block;padding:.8rem 1.4rem;border-radius:10px;background:#22c55e;color:#04150a;font-weight:800;text-decoration:none}
+.kb-links a{margin-right:1rem}
+select{padding:.6rem;border-radius:8px;font-size:1rem}
+</style>
+</head>
+<body>
+<main class="kb-wrap">
+<p><a href="/">← OmniTechTools</a></p>
+<h1>HEIC to JPG Converter — Free, No Upload</h1>
+<p><strong>Quick answer:</strong> choose one or more iPhone <strong>.heic</strong> photos and convert them to JPG right here. The conversion happens <strong>on your device</strong> — nothing is uploaded, there is no sign-up and no watermark. JPG opens everywhere: Windows, Android, forms and portals that reject HEIC.</p>
+
+<div class="kb-drop" id="drop" role="button" tabindex="0" aria-label="Choose HEIC photos to convert">
+<p style="font-size:1.15rem;margin:.2rem">Click to choose HEIC photos, or drag &amp; drop them here</p>
+<p style="opacity:.75;margin:.2rem">.heic / .heif · up to 10 files, 50MB each · stays on your device</p>
+<input type="file" id="file" accept=".heic,.heif,image/heic,image/heif" multiple hidden/>
+</div>
+<p id="fileInfo" aria-live="polite"></p>
+<div class="kb-row">
+<label for="quality">JPG quality</label>
+<select id="quality">
+<option value="0.92" selected>High (92%)</option>
+<option value="0.85">Balanced (85%)</option>
+<option value="0.75">Smaller file (75%)</option>
+</select>
+<button class="kb-go" id="go" type="button">Convert to JPG</button>
+</div>
+<p class="kb-err" id="err" role="alert"></p>
+<div id="results"></div>
+
+<section>
+<h2>How it works</h2>
+<ol>
+<li>Choose your .heic photos from your iPhone, Files app or computer.</li>
+<li>Press <strong>Convert to JPG</strong>. Safari decodes HEIC natively; Chrome, Edge and Firefox load a small decoder library once, then convert locally.</li>
+<li>Preview each JPG and download it. Files are converted one at a time so phone memory stays safe.</li>
+</ol>
+<h2>Good to know</h2>
+<p><strong>The JPG will usually be bigger than the HEIC</strong> — HEIC is simply a more efficient format. You are trading size for compatibility. If a form then rejects the JPG for being too large, run it through <a href="/compress-image-to-100kb/">Compress Image to 100KB</a>.</p>
+<p><strong>Metadata is not copied.</strong> The JPG is built fresh from the decoded pixels, so EXIF location and camera details are dropped — handy for privacy when sharing.</p>
+<p><strong>Honest limit:</strong> a small number of very new iPhone HEIC variants may fail in the browser decoder. If that happens the tool tells you plainly instead of producing a broken file; on iPhone you can also share the photo to yourself as JPG via Settings → Camera → Formats → Most Compatible for future shots.</p>
+<h2>Frequently asked questions</h2>
+<p><strong>Are my photos uploaded?</strong> No — conversion is local. Analytics and ads scripts load on the page, but your photo files are never sent anywhere.</p>
+<p><strong>Why won't Windows open my HEIC?</strong> HEIC uses the HEVC codec, which Windows and most browsers cannot decode without extra software. JPG has no such problem.</p>
+<p class="kb-links"><strong>Related tools:</strong> <a href="/compress-image-to-100kb/">Compress to 100KB</a> <a href="/image-compressor/">Image Compressor</a> <a href="/image-resizer/">Image Resizer</a></p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var files=[];
+var $=function(id){return document.getElementById(id)};
+var drop=$("drop"),input=$("file"),err=$("err");
+function fmt(b){return b>=1048576?(b/1048576).toFixed(2)+" MB":(b/1024).toFixed(1)+" KB"}
+function fail(m){err.textContent=m}
+drop.addEventListener("click",function(){input.click()});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}});
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("drag")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("drag")})});
+drop.addEventListener("drop",function(e){accept(e.dataTransfer.files)});
+input.addEventListener("change",function(){accept(input.files)});
+function accept(list){
+ fail("");files=[];
+ var arr=Array.prototype.slice.call(list||[]);
+ if(arr.length>10){fail("Please choose at most 10 photos at a time.");return}
+ for(var i=0;i<arr.length;i++){
+  var f=arr[i];
+  if(!/\.(heic|heif)$/i.test(f.name)&&!/image\/hei[cf]/.test(f.type)){fail(f.name+" is not a HEIC/HEIF photo. JPG/PNG files do not need converting.");files=[];return}
+  if(f.size>50*1024*1024){fail(f.name+" is over 50MB and was skipped for memory safety.");continue}
+  files.push(f);
+ }
+ $("fileInfo").textContent=files.length?files.length+" photo(s) ready: "+files.map(function(f){return f.name+" ("+fmt(f.size)+")"}).join(", "):"";
+}
+var decoderPromise=null;
+function loadDecoder(){
+ if(window.heic2any)return Promise.resolve(window.heic2any);
+ if(!decoderPromise){
+  decoderPromise=new Promise(function(res,rej){
+   var s=document.createElement("script");
+   s.src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+   s.onload=function(){window.heic2any?res(window.heic2any):rej(new Error("decoder"))};
+   s.onerror=function(){rej(new Error("decoder-load"))};
+   document.head.appendChild(s);
+  });
+ }
+ return decoderPromise;
+}
+async function nativeConvert(file,q){
+ var bmp=await createImageBitmap(file);
+ var c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;
+ var ctx=c.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,c.width,c.height);
+ ctx.drawImage(bmp,0,0);
+ return new Promise(function(res,rej){c.toBlob(function(b){b&&b.type==="image/jpeg"?res(b):rej(new Error("native"))},"image/jpeg",q)});
+}
+async function convertOne(file,q){
+ try{return await nativeConvert(file,q)}catch(e){/* fall through to decoder */}
+ var heic2any=await loadDecoder();
+ var out=await heic2any({blob:file,toType:"image/jpeg",quality:q});
+ return Array.isArray(out)?out[0]:out;
+}
+$("go").addEventListener("click",async function(){
+ fail("");
+ if(!files.length){fail("Choose at least one HEIC photo first.");return}
+ var btn=$("go"),q=Number($("quality").value);
+ btn.disabled=true;btn.textContent="Converting…";
+ var box=$("results");box.innerHTML="";
+ try{
+  for(var i=0;i<files.length;i++){
+   var f=files[i];
+   btn.textContent="Converting "+(i+1)+" of "+files.length+"…";
+   try{
+    var blob=await convertOne(f,q);
+    var url=URL.createObjectURL(blob);
+    var name=f.name.replace(/\.[^.]+$/,"")+".jpg";
+    var div=document.createElement("div");div.className="kb-item";
+    div.innerHTML="<strong></strong><p></p><img alt='Converted JPG preview'/><a class='kb-dl'>Download JPG</a>";
+    div.querySelector("strong").textContent=name;
+    div.querySelector("p").textContent="HEIC "+fmt(f.size)+" → JPG "+fmt(blob.size);
+    div.querySelector("img").src=url;
+    var a=div.querySelector("a");a.href=url;a.download=name;
+    box.appendChild(div);
+   }catch(e){
+    var d2=document.createElement("div");d2.className="kb-item";
+    d2.textContent=f.name+": this HEIC variant could not be decoded in your browser. Try Safari, or share the photo from your iPhone as JPG.";
+    box.appendChild(d2);
+   }
+  }
+ }finally{btn.disabled=false;btn.textContent="Convert to JPG"}
+});
+})();
+</script>
+</body>
+</html>
